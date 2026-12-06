@@ -82,7 +82,6 @@ FEEDS = {
     "The Drive": "https://www.thedrive.com/feed",
     "Motor Authority": "https://www.motorauthority.com/rss",
     "Jalopnik": "https://jalopnik.com/rss",
-    "Autoblog": "https://www.autoblog.com/rss.xml",
     "CarNewsChina": "https://carnewschina.com/feed/",
 }
 
@@ -92,14 +91,13 @@ UKRAINE_FEEDS = {
         "розмитнення авто OR акциз авто OR ціни на авто Україна OR авторинок України "
         "OR ввезення авто OR вживані авто з Європи"), False),
     "Google News: ПДР і штрафи": (_gnews(
-        "ПДР зміни OR штрафи для водіїв OR техогляд авто OR автоцивілка OR водійські посвідчення "
-        "OR сервісний центр МВС авто"), False),
+        "ПДР OR штраф водіям OR водії OR автоцивілка OR техогляд OR водійське посвідчення "
+        "OR сервісний центр МВС OR патрульна поліція водії"), False),
     "Google News: електромобілі Україна": (_gnews(
         "електромобілі Україна OR розмитнення електромобілів OR зарядні станції Україна"), False),
     "Google News: EU car rules": (_gnews(
         "EU car ban 2035 OR EU tariffs Chinese electric cars OR Euro 7 OR EU CO2 cars "
         "OR European car market", "en"), False),
-    "Економічна правда": ("https://www.epravda.com.ua/rss/", True),
 }
 UKRAINE_MAX_AGE_HOURS = 72
 AUTO_WORDS = re.compile(r"авто|машин|воді|пдр|розмитн|акциз|електромоб|дизел|бензин|пальн|"
@@ -180,10 +178,44 @@ def image_from_entry(entry):
     return html.unescape(found.group(1)) if found and found.group(1).startswith("http") else ""
 
 
+def decode_google_link(url):
+    """Раскрывает ссылку Google News (news.google.com/rss/articles/…) в настоящий адрес статьи.
+    Google прячет адрес: берём подпись со страницы новости и спрашиваем у Google сам адрес."""
+    found = re.search(r"/articles/([^/?#]+)", url)
+    if not found:
+        return ""
+    gid = found.group(1)
+    for page_url in (f"https://news.google.com/articles/{gid}", f"https://news.google.com/rss/articles/{gid}"):
+        try:
+            page = requests.get(page_url, headers=BROWSER_HEADERS, timeout=20).text
+            sig = re.search(r'data-n-a-sg="([^"]+)"', page)
+            ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+            if not sig or not ts:
+                continue
+            inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+                     f'"X","X",1,[1,1,1],1,1,null,0,0,null,0],"{gid}",{ts.group(1)},"{sig.group(1)}"]')
+            r = requests.post("https://news.google.com/_/DotsSplashUi/data/batchexecute",
+                              headers={**BROWSER_HEADERS,
+                                       "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+                              data={"f.req": json.dumps([[["Fbv4je", inner]]])}, timeout=20)
+            r.raise_for_status()
+            chunk = r.text.split("\n\n", 1)[1]
+            data = json.loads(chunk)
+            real = json.loads(data[0][2])[1]
+            if isinstance(real, str) and real.startswith("http") and "news.google.com" not in real:
+                return real
+        except Exception as e:
+            print(f"[!] Не удалось раскрыть ссылку Google News ({page_url[:40]}…): {e}")
+    return ""
+
+
 def resolve_google_link(url):
     """Google News даёт ссылку-переадресацию — пробуем узнать настоящий адрес статьи."""
     if "news.google.com" not in url:
         return url
+    real = decode_google_link(url)
+    if real:
+        return real
     try:
         r = requests.get(url, headers=BROWSER_HEADERS, timeout=20, allow_redirects=True)
         if "news.google.com" not in r.url:
@@ -234,13 +266,16 @@ def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
                 src_tag = entry.get("source") or {}
                 real_source = src_tag.get("title") or source
                 summary = title  # у Google News описание — это просто заголовок
+                image = ""       # картинка в ленте Google — это значок Google, берём из самой статьи
+            else:
+                image = image_from_entry(entry)
             items.append({
                 "source": real_source,
                 "title": title,
                 "link": link,
                 "summary": summary,
                 "rss_text": clean_text(content or entry.get("summary") or "", ARTICLE_CHARS),
-                "image": image_from_entry(entry),
+                "image": image,
                 "age_h": age_h,
             })
             count += 1
@@ -343,7 +378,7 @@ def ask_gemini(prompt, required_field):
                 raise RuntimeError(f"Gemini не ответил вовремя: {last_error}")
             try:
                 r = requests.post(f"{GEMINI_API}/models/{model}:generateContent",
-                                  params={"key": GEMINI_KEY}, json=body, timeout=60)
+                                  params={"key": GEMINI_KEY}, json=body, timeout=120)
                 if r.status_code == 404:
                     models.remove(model)
                     raise LookupError(f"модель {model} недоступна")
@@ -450,8 +485,9 @@ LIVELY_TASK = """Напиши КОРОТКИЙ ЖИВИЙ пост {lang} — я
 - заголовок — коротка яскрава фраза з іронією або інтригою, в кінці одне доречне емодзі;
 - далі 4-6 ДУЖЕ коротких абзаців по 1-2 речення, розділених порожнім рядком;
 - спочатку суть простими словами, потім реакція автора: легкий гумор, іронія, здивування
-  (наприклад «Ну що, автопроме, знову здивував…»), можна 1-2 емодзі в тексті, але без перебору;
-- остання фраза — проста жива концовка від себе (наприклад, що будеш стежити далі).
+  своїми словами, щоразу по-новому; можна 1-2 емодзі в тексті, але без перебору;
+- остання фраза — проста жива концовка від себе, щоразу інша.
+НЕ повторюй дослівно фрази з цієї інструкції і шаблонні звороти — кожен пост має звучати свіжо.
 Без хештегів у самому тексті, без посилань, без реклами.
 Не копіюй чужі пости — пиши своїми словами.
 Поверни ТІЛЬКИ JSON такого вигляду:
@@ -599,39 +635,50 @@ def main():
 
     items = prepare(all_items)
     recent_titles = [p["headline"] for p in state["posted"] if p.get("headline")][-20:]
-    try:
-        pick = None
-        if style == "ukraine":
-            ua_pool = prepare(ua_items + relevant)
-            if ua_pool:
-                pick = ask_gemini(pick_prompt(ua_pool, recent_titles, "ukraine"), "index")
-                if isinstance(pick.get("index"), int) and 0 <= pick["index"] < len(ua_pool):
-                    items = ua_pool
-                else:
-                    pick = None
-            if pick is None:
-                print("[..] Свежих новостей для украинцев нет — публикую обычную новость")
-                style = "news"
-        if not items:
-            print("Новых новостей не нашлось — пропускаем этот раз.")
-            return
-        if pick is None:
-            pick = ask_gemini(pick_prompt(items, recent_titles, style), "index")
+    def choose(pool, kind):
+        """ИИ выбирает новость из pool; бот открывает статью. Возвращает (item, related, текст, картинка)
+        или None, если ИИ не нашёл подходящей новости."""
+        pick = ask_gemini(pick_prompt(pool, recent_titles, kind), "index")
         index = pick.get("index")
-        if not isinstance(index, int) or not 0 <= index < len(items):
+        if not isinstance(index, int) or not 0 <= index < len(pool):
+            if kind == "ukraine":
+                return None
             raise ValueError(f"неверный номер новости: {index}")
-        item = items[index]
+        item = pool[index]
+        print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
         if "news.google.com" in item["link"]:
             item["link"] = resolve_google_link(item["link"])
             print(f"[ok] Настоящая ссылка: {item['link']}")
-        related = [items[j] for j in pick.get("related", [])
-                   if isinstance(j, int) and 0 <= j < len(items) and j != index]
-        print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
+        related = [pool[j] for j in pick.get("related", [])
+                   if isinstance(j, int) and 0 <= j < len(pool) and j != index]
+        text, page_image = load_article(item["link"])
+        if len(text) < 300 and len(item.get("rss_text", "")) > len(text):
+            text = item["rss_text"]
+        print(f"[ok] Текст статьи: {len(text)} символов")
+        return item, related, text, page_image
 
-        article_text, page_image = load_article(item["link"])
-        if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
-            article_text = item["rss_text"]
-        print(f"[ok] Текст статьи: {len(article_text)} символов")
+    try:
+        chosen = None
+        if style == "ukraine":
+            ua_pool = prepare(ua_items + relevant)
+            for attempt in range(3):  # если статью не удалось прочитать — берём другую новость
+                if not ua_pool:
+                    break
+                chosen = choose(ua_pool, "ukraine")
+                if chosen is None or len(chosen[2]) >= 300:
+                    break
+                print("[..] Текст статьи не удалось получить — выбираю другую новость для рубрики")
+                ua_pool = [it for it in ua_pool if it is not chosen[0]]
+                chosen = None
+            if chosen is None:
+                print("[..] Подходящих новостей для украинцев нет — публикую обычную новость")
+                style = "news"
+        if chosen is None:
+            if not items:
+                print("Новых новостей не нашлось — пропускаем этот раз.")
+                return
+            chosen = choose(items, style)
+        item, related, article_text, page_image = chosen
 
         choice = ask_gemini(write_prompt(item, related, article_text, style),
                             "body" if style == "lively" else "news")
