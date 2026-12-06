@@ -1,0 +1,61 @@
+name: Auto news to Telegram
+
+on:
+  schedule:
+    # Время в UTC. Бот сам проверяет берлинское время и постит только в нужные слоты:
+    # 📰 9:00, 15:00, 18:00, 21:00 · 🇺🇦 12:00 · 😁 10:30, 13:30, 16:30, 19:30, 21:30.
+    # Два запуска на каждый слот — чтобы работало и зимой, и летом (переход на летнее время).
+    - cron: "3 7,8,10,11,13,14,16,17,19,20 * * *"
+    - cron: "33 8,9,11,12,14,15,17,18,19,20 * * *"
+  workflow_dispatch:   # кнопка «Run workflow» — опубликовать пост прямо сейчас
+    inputs:
+      style:
+        description: "Вид поста"
+        type: choice
+        options: [news, ukraine, lively]
+        default: news
+      dry_run:
+        description: "Пробный запуск: показать пост в логе, в канал НЕ публиковать"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-news
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить библиотеки
+        run: pip install -r requirements.txt
+
+      - name: Собрать новости и опубликовать
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          PYTHONUNBUFFERED: "1"
+          POST_STYLE: ${{ inputs.style || 'news' }}
+        run: python bot.py
+
+      - name: Запомнить опубликованные новости
+        run: |
+          if [[ -n "$(git status --porcelain posted.json)" ]]; then
+            git config user.name "auto-news-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add posted.json
+            git commit -m "Опубликована новость"
+            git push
+          fi

@@ -1,0 +1,661 @@
+"""
+Автоновостной бот для Telegram-канала @CarlifeAvtonov.
+
+Расписание (по Берлину) — 10 постов в день:
+  📰 9:00, 15:00, 18:00, 21:00          — новость: сухой факт + живое обсуждение
+  🇺🇦 12:00                              — рубрика для украинцев: авторынок Украины и ЕС
+                                           (растаможка, цены, законы, ПДР, штрафы, правила ЕС)
+  😁 10:30, 13:30, 16:30, 19:30, 21:30   — короткий живой пост с иронией
+
+Как работает:
+  1. Собирает свежие новости (последние 24 часа) из RSS мировых автосайтов.
+  2. Gemini выбирает ОДНУ самую обсуждаемую историю, которой ещё не было в канале.
+  3. Бот открывает саму статью и даёт Gemini её полный текст — так меньше неточностей.
+  4. Gemini пишет пост на украинском; бот публикует его с картинкой из статьи
+     и запоминает в posted.json, чтобы не повторяться.
+"""
+
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+from urllib.parse import quote_plus
+from zoneinfo import ZoneInfo
+
+import feedparser
+import requests
+
+# ----------------------------- НАСТРОЙКИ -----------------------------
+
+TIMEZONE = ZoneInfo(os.getenv("TIMEZONE", "Europe/Berlin"))
+
+
+def _times(name, default):
+    return [t.strip() for t in os.getenv(name, default).split(",") if t.strip()]
+
+
+# Время постов (по Берлину), формат ЧЧ:ММ через запятую.
+NEWS_TIMES = _times("NEWS_TIMES", "9:00,15:00,18:00,21:00")
+# Рубрика для украинцев: авторынок Украины и ЕС
+UKRAINE_TIMES = _times("UKRAINE_TIMES", "12:00")
+LIVELY_TIMES = _times("LIVELY_TIMES", "10:30,13:30,16:30,19:30,21:30")
+STYLES = ("news", "ukraine", "lively")
+MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: news, ukraine или lively
+SLOT_WINDOW_MIN = 55  # GitHub иногда запускает с опозданием — допускаем до 55 минут
+LANGUAGE = os.getenv("POST_LANGUAGE", "українською мовою")
+
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHANNEL = os.getenv("TELEGRAM_CHANNEL", "")  # @CarlifeAvtonov
+GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # можно задать вручную; иначе бот выберет сам
+GEMINI_API = "https://generativelanguage.googleapis.com/v1beta"
+PREFERRED_MODELS = [m.strip() for m in os.getenv("PREFERRED_MODELS", "gemini-3.6-flash").split(",") if m.strip()]
+GEMINI_TIME_BUDGET = 6 * 60  # не дольше 6 минут на один запрос к ИИ
+
+FORCE = os.getenv("FORCE", "false").lower() == "true"     # запуск вручную — постить сразу
+DRY_RUN = os.getenv("DRY_RUN", "false").lower() == "true"  # не отправлять, только показать
+
+STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "posted.json")
+MAX_AGE_HOURS = 24
+MAX_ITEMS_FOR_AI = 80
+ARTICLE_CHARS = 6000  # сколько текста статьи отдаём ИИ
+
+
+def _gnews(query, lang="uk"):
+    """Лента Google News по запросу за последние 3 дня."""
+    region = {"uk": "hl=uk&gl=UA&ceid=UA:uk", "en": "hl=en&gl=DE&ceid=DE:en"}[lang]
+    return f"https://news.google.com/rss/search?q={quote_plus(query + ' when:3d')}&{region}"
+
+
+# Мировые автоновости
+FEEDS = {
+    "Motor1": "https://www.motor1.com/rss/news/all/",
+    "Carscoops": "https://www.carscoops.com/feed/",
+    "Autocar": "https://www.autocar.co.uk/rss",
+    "Car and Driver": "https://www.caranddriver.com/rss/all.xml/",
+    "Electrek": "https://electrek.co/feed/",
+    "InsideEVs": "https://insideevs.com/rss/news/all/",
+    "autoevolution": "https://www.autoevolution.com/rss/backend.xml",
+    "The Drive": "https://www.thedrive.com/feed",
+    "Motor Authority": "https://www.motorauthority.com/rss",
+    "Jalopnik": "https://jalopnik.com/rss",
+    "Autoblog": "https://www.autoblog.com/rss.xml",
+    "CarNewsChina": "https://carnewschina.com/feed/",
+}
+
+# Источники для рубрики 🇺🇦. True — брать только новости с авто-словами (общие ленты).
+UKRAINE_FEEDS = {
+    "Google News: розмитнення і ціни": (_gnews(
+        "розмитнення авто OR акциз авто OR ціни на авто Україна OR авторинок України "
+        "OR ввезення авто OR вживані авто з Європи"), False),
+    "Google News: ПДР і штрафи": (_gnews(
+        "ПДР зміни OR штрафи для водіїв OR техогляд авто OR автоцивілка OR водійські посвідчення "
+        "OR сервісний центр МВС авто"), False),
+    "Google News: електромобілі Україна": (_gnews(
+        "електромобілі Україна OR розмитнення електромобілів OR зарядні станції Україна"), False),
+    "Google News: EU car rules": (_gnews(
+        "EU car ban 2035 OR EU tariffs Chinese electric cars OR Euro 7 OR EU CO2 cars "
+        "OR European car market", "en"), False),
+    "Економічна правда": ("https://www.epravda.com.ua/rss/", True),
+}
+UKRAINE_MAX_AGE_HOURS = 72
+AUTO_WORDS = re.compile(r"авто|машин|воді|пдр|розмитн|акциз|електромоб|дизел|бензин|пальн|"
+                        r"car\b|cars\b|vehicle|automotive", re.I)
+UKRAINE_WORDS = re.compile(r"україн|украин|ukrain|\beu\b|europe|європ|єс\b|brussels|euro 7|"
+                           r"tariff|ban\b|2035|emission|co2|regulat|закон|розмитн|акциз|пдр|штраф", re.I)
+
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AutoNewsBot/1.0)"}
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/140.0 Safari/537.36",
+    "Accept-Language": "en-US,en;q=0.9,uk;q=0.8",
+}
+
+
+# ----------------------------- СОСТОЯНИЕ -----------------------------
+
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            state = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        state = {}
+    state.setdefault("posted", [])
+    state.setdefault("slots", [])
+    return state
+
+
+def save_state(state):
+    state["posted"] = state["posted"][-400:]
+    state["slots"] = state["slots"][-60:]
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+
+def current_slot(now=None):
+    """Возвращает (метка слота, вид поста) или (None, None), если сейчас не время поста.
+    Если подходят несколько слотов (например 21:00 и 21:30), берётся самый поздний."""
+    now = now or dt.datetime.now(TIMEZONE)
+    if FORCE:
+        style = MANUAL_STYLE if MANUAL_STYLE in STYLES else "news"
+        return now.strftime("%Y-%m-%d %H:%M manual"), style
+    minutes_now = now.hour * 60 + now.minute
+    best = None
+    for times, style in ((NEWS_TIMES, "news"), (UKRAINE_TIMES, "ukraine"), (LIVELY_TIMES, "lively")):
+        for t in times:
+            h, m = (int(x) for x in t.split(":"))
+            start = h * 60 + m
+            if start <= minutes_now < start + SLOT_WINDOW_MIN and (best is None or start > best[0]):
+                best = (start, now.strftime("%Y-%m-%d ") + f"{h:02d}:{m:02d}", style)
+    return (best[1], best[2]) if best else (None, None)
+
+
+# ----------------------------- НОВОСТИ -----------------------------
+
+def clean_text(raw, limit=300):
+    text = re.sub(r"<[^>]+>", " ", raw or "")
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:limit]
+
+
+IMG_RE = re.compile(r"<img[^>]+src=[\"']([^\"']+)", re.I)
+
+
+def image_from_entry(entry):
+    """Ищет картинку новости прямо в RSS."""
+    for key in ("media_content", "media_thumbnail"):
+        for media in entry.get(key) or []:
+            url = media.get("url", "")
+            if url.startswith("http") and media.get("medium", "image") == "image":
+                return url
+    for enc in entry.get("enclosures") or []:
+        if str(enc.get("type", "")).startswith("image") and enc.get("href", "").startswith("http"):
+            return enc["href"]
+    raw = " ".join([entry.get("summary") or ""] + [c.get("value", "") for c in entry.get("content") or []])
+    found = IMG_RE.search(raw)
+    return html.unescape(found.group(1)) if found and found.group(1).startswith("http") else ""
+
+
+def resolve_google_link(url):
+    """Google News даёт ссылку-переадресацию — пробуем узнать настоящий адрес статьи."""
+    if "news.google.com" not in url:
+        return url
+    try:
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=20, allow_redirects=True)
+        if "news.google.com" not in r.url:
+            return r.url
+        for pattern in (r'data-n-au="(https?://[^"]+)"', r'<a[^>]+href="(https?://(?!news\.google|www\.google)[^"]+)"'):
+            found = re.search(pattern, r.text)
+            if found:
+                return html.unescape(found.group(1))
+    except Exception as e:
+        print(f"[!] Не удалось раскрыть ссылку Google News: {e}")
+    return url
+
+
+def fetch_news(feeds=None, max_age_hours=MAX_AGE_HOURS):
+    """feeds: {имя: url} или {имя: (url, только_авто_новости)}."""
+    now = dt.datetime.now(dt.timezone.utc)
+    items = []
+    for source, cfg in (feeds or FEEDS).items():
+        url, auto_only = cfg if isinstance(cfg, tuple) else (cfg, False)
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=20)
+            resp.raise_for_status()
+            feed = feedparser.parse(resp.content)
+        except Exception as e:  # один сломанный сайт не должен ломать всё
+            print(f"[!] {source}: не удалось загрузить ({e})")
+            continue
+
+        count = 0
+        for entry in feed.entries[:40]:
+            title = clean_text(entry.get("title"), 200)
+            link = entry.get("link", "").strip()
+            if not title or not link:
+                continue
+            stamp = entry.get("published_parsed") or entry.get("updated_parsed")
+            if stamp:
+                published = dt.datetime(*stamp[:6], tzinfo=dt.timezone.utc)
+                age_h = (now - published).total_seconds() / 3600
+                if age_h > max_age_hours or age_h < -2:
+                    continue
+            else:
+                age_h = None
+            content = " ".join(c.get("value", "") for c in entry.get("content") or [])
+            summary = clean_text(entry.get("summary") or entry.get("description"))
+            if auto_only and not AUTO_WORDS.search(title + " " + summary):
+                continue
+            real_source = source
+            if "news.google.com" in url:
+                src_tag = entry.get("source") or {}
+                real_source = src_tag.get("title") or source
+                summary = title  # у Google News описание — это просто заголовок
+            items.append({
+                "source": real_source,
+                "title": title,
+                "link": link,
+                "summary": summary,
+                "rss_text": clean_text(content or entry.get("summary") or "", ARTICLE_CHARS),
+                "image": image_from_entry(entry),
+                "age_h": age_h,
+            })
+            count += 1
+        print(f"[ok] {source}: {count} свежих новостей (всего в ленте {len(feed.entries)})")
+    return items
+
+
+def normalize_link(link):
+    return link.split("?")[0].rstrip("/").lower()
+
+
+def load_article(url):
+    """Открывает статью: возвращает (полный текст, картинка og:image)."""
+    try:
+        r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
+        r.raise_for_status()
+        page = r.text[:800000]
+    except Exception as e:
+        print(f"[!] Не удалось открыть статью: {e}")
+        return "", ""
+
+    image = ""
+    for prop in ("og:image", "twitter:image"):
+        for pattern in (rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]+content=["\']([^"\']+)',
+                        rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}["\']'):
+            found = re.search(pattern, page, re.I)
+            if found and found.group(1).startswith("http"):
+                image = html.unescape(found.group(1))
+                break
+        if image:
+            break
+
+    body = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", page)
+    article = re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
+    if article:
+        body = article.group(1)
+    paragraphs = [clean_text(p, 2000) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", body)]
+    paragraphs = [p for p in paragraphs if len(p) > 40]
+    text = "\n".join(paragraphs)[:ARTICLE_CHARS]
+    return text, image
+
+
+# ----------------------------- GEMINI -----------------------------
+
+def list_gemini_models():
+    """Спрашивает у Google, какие модели доступны прямо сейчас, и сортирует их: лучшие — первыми."""
+    if GEMINI_MODEL:
+        return [GEMINI_MODEL]
+    names = []
+    try:
+        r = requests.get(f"{GEMINI_API}/models", params={"key": GEMINI_KEY, "pageSize": 200}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            if "flash" not in name or any(bad in name for bad in (
+                    "image", "tts", "audio", "live", "embed", "thinking", "learnlm", "robotics", "computer")):
+                continue
+            names.append(name)
+    except Exception as e:
+        print(f"[!] Не удалось получить список моделей Gemini: {e}")
+
+    def rank(name):
+        version = re.search(r"gemini-(\d+(?:\.\d+)?)", name)
+        v = float(version.group(1)) if version else (50.0 if "latest" in name else 0.0)
+        unstable = any(w in name for w in ("preview", "exp"))
+        return (unstable, "lite" in name, re.search(r"-\d{3}$", name) is not None, -v)
+
+    names = sorted(set(names), key=rank)
+    # Модели, которые у нас стабильно отвечают, — в начало очереди
+    for preferred in reversed(PREFERRED_MODELS):
+        if preferred in names:
+            names.remove(preferred)
+            names.insert(0, preferred)
+    names = names[:5]
+    if not names:  # если список получить не вышло — пробуем известные имена
+        names = ["gemini-flash-latest", "gemini-flash-lite-latest"]
+    print(f"[ok] Модели Gemini по порядку: {', '.join(names)}")
+    return names
+
+
+_MODELS_CACHE = []
+
+
+def ask_gemini(prompt, required_field):
+    """Пробует модели по очереди; при перегрузке Google ждёт и повторяет. Возвращает JSON-ответ."""
+    if not _MODELS_CACHE:
+        _MODELS_CACHE.extend(list_gemini_models())
+    models = _MODELS_CACHE
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
+    }
+    deadline = time.time() + GEMINI_TIME_BUDGET
+    last_error = None
+    for round_no in range(1, 5):
+        for model in list(models):
+            if time.time() > deadline:
+                raise RuntimeError(f"Gemini не ответил вовремя: {last_error}")
+            try:
+                r = requests.post(f"{GEMINI_API}/models/{model}:generateContent",
+                                  params={"key": GEMINI_KEY}, json=body, timeout=60)
+                if r.status_code == 404:
+                    models.remove(model)
+                    raise LookupError(f"модель {model} недоступна")
+                r.raise_for_status()
+                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
+                result = json.loads(text)
+                if not result.get(required_field) and result.get(required_field) != 0:
+                    raise ValueError(f"в ответе нет поля «{required_field}»")
+                print(f"[ok] Gemini ({model}) ответил")
+                # удачную модель ставим первой для следующих запросов
+                models.remove(model)
+                models.insert(0, model)
+                return result
+            except Exception as e:
+                last_error = e
+                print(f"[!] Gemini {model}, круг {round_no}: {e}")
+        if not models:
+            break
+        pause = 20 + 10 * round_no
+        print(f"[..] Google перегружен — ждём {pause} сек и пробуем снова")
+        time.sleep(pause)
+    raise RuntimeError(f"Gemini не ответил: {last_error}")
+
+
+def news_list(items):
+    lines = []
+    for i, it in enumerate(items):
+        age = f"{it['age_h']:.0f} год. тому" if it["age_h"] is not None else "нещодавно"
+        lines.append(f"[{i}] ({it['source']}, {age}) {it['title']} — {it['summary'][:200]}")
+    return "\n".join(lines)
+
+
+def pick_prompt(items, recent_titles, style):
+    recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
+    if style == "ukraine":
+        return f"""Ти — редактор українського Telegram-каналу про автомобілі.
+Обери ОДНУ свіжу новину, найважливішу саме для УКРАЇНЦІВ-АВТОМОБІЛІСТІВ (в Україні та в ЄС), на одну з тем:
+- розмитнення, акциз, ввезення авто з-за кордону, ціни на нові та вживані авто в Україні;
+- авторинок України: продажі, популярні моделі, електромобілі, пальне;
+- ПДР, штрафи, техогляд, автоцивілка, водійські посвідчення, реєстрація авто;
+- правила ЄС для автомобілів: заборона ДВЗ з 2035 року, Euro 7, норми CO2, мита на китайські електромобілі,
+  ціни та ринок авто в Європі;
+- що змінюється для українців, які живуть в ЄС і мають авто (реєстрація, страховка, в'їзд).
+Новина має бути саме про ці теми. Уникай реклами.
+Якщо жодна новина не підходить — поверни {{"index": -1, "related": []}}.
+
+ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі.
+Вже опубліковано:
+{recent}
+
+Новини:
+{news_list(items)}
+
+Поверни ТІЛЬКИ JSON:
+{{"index": <номер новини або -1>, "related": [<номери інших новин про ту саму історію>]}}"""
+    if style == "lively":
+        what = ("історію з емоцією, яку зараз обговорюють: дивний дизайн, курйоз, скандал, масове відкликання авто, "
+                "рекорд, гучна заява керівника автоконцерну, несподівана ціна")
+    else:
+        what = ("історію, яку зараз найбільше обговорюють: її пишуть кілька різних джерел, вона важлива "
+                "або дуже цікава автомобілістам (прем'єри нових моделей, електромобілі, рішення великих "
+                "автоконцернів, ціни, відкликання авто, нові технології, тренди авторинку)")
+    return f"""Ти — редактор популярного Telegram-каналу про автомобілі.
+Нижче — свіжі новини з різних автомобільних сайтів за останню добу.
+Обери ОДНУ {what}. Уникай рекламних, дрібних і суто технічних новин, а також оглядів-порівнянь «що купити».
+
+ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі (навіть якщо про неї пише інше джерело).
+Вже опубліковано:
+{recent}
+
+Новини:
+{news_list(items)}
+
+Поверни ТІЛЬКИ JSON:
+{{"index": <номер головної новини>, "related": [<номери інших новин про ту саму історію>]}}"""
+
+
+TAGS_RULE = """ТЕГИ (англійською, щоб розуміли автолюбителі з усього світу):
+- "hashtags": 2-4 тематичні хештеги англійською в стилі CamelCase без пробілів:
+  марка авто, якщо вона є в новині, і тема (наприклад "#Toyota", "#BMW", "#Tesla", "#EV",
+  "#NewCar", "#Recall", "#Hybrid", "#CarPrices", "#AutoIndustry")."""
+
+NEWS_TASK = """Напиши пост {lang} з двох частин:
+1) "news" — сама новина СУХОЮ, ОФІЦІЙНОЮ мовою, як в інформаційному агентстві:
+   2-4 речення, лише факти — що сталося, хто, коли, які цифри (ціна, потужність, запас ходу тощо). Без емоцій і оцінок.
+2) "discussion" — обговорення ЖИВОЮ розмовною мовою, ніби автор каналу пояснює другові:
+   2 короткі абзаци (розділи їх порожнім рядком), 4-6 речень разом — що ця новина
+   означає для звичайних водіїв і покупців авто, на що звернути увагу.
+   Не давай прямих порад «купуй/продавай» і не рекламуй конкретні магазини.
+Поверни ТІЛЬКИ JSON такого вигляду:
+{{
+  "emoji": "<одне доречне емодзі>",
+  "headline": "<короткий заголовок, до 90 символів>",
+  "news": "<суха новина>",
+  "discussion": "<обговорення>",
+  "hashtags": ["#Toyota", "..."]
+}}
+""" + TAGS_RULE
+
+LIVELY_TASK = """Напиши КОРОТКИЙ ЖИВИЙ пост {lang} — як автор популярного автоканалу,
+що ділиться новиною з підписниками від себе.
+Стиль:
+- заголовок — коротка яскрава фраза з іронією або інтригою, в кінці одне доречне емодзі;
+- далі 4-6 ДУЖЕ коротких абзаців по 1-2 речення, розділених порожнім рядком;
+- спочатку суть простими словами, потім реакція автора: легкий гумор, іронія, здивування
+  (наприклад «Ну що, автопроме, знову здивував…»), можна 1-2 емодзі в тексті, але без перебору;
+- остання фраза — проста жива концовка від себе (наприклад, що будеш стежити далі).
+Без хештегів у самому тексті, без посилань, без реклами.
+Не копіюй чужі пости — пиши своїми словами.
+Поверни ТІЛЬКИ JSON такого вигляду:
+{{
+  "headline": "<заголовок з емодзі в кінці, до 80 символів>",
+  "body": "<короткі абзаци, розділені порожнім рядком>",
+  "hashtags": ["#Tesla", "..."]
+}}
+""" + TAGS_RULE
+
+UKRAINE_EXTRA = """
+ОСОБЛИВІСТЬ: це рубрика для українців. В обговоренні простими словами поясни,
+що ця новина означає САМЕ для українських водіїв (в Україні або тих, хто живе в ЄС):
+чи змінюються ціни, розмитнення, штрафи, документи, страховка; що варто перевірити чи зробити.
+Не давай юридичних порад як остаточних — радь уточнювати деталі в офіційних джерелах.
+У "hashtags" додай доречні теги, наприклад "#Ukraine", "#EU", "#CarImport", "#TrafficRules", "#CarPrices"."""
+
+
+def write_prompt(main_item, related, article_text, style):
+    others = "\n".join(f"- ({it['source']}) {it['title']} — {it['summary'][:200]}" for it in related[:4])
+    task = (LIVELY_TASK if style == "lively" else NEWS_TASK).format(lang=LANGUAGE)
+    if style == "ukraine":
+        task += UKRAINE_EXTRA
+    return f"""Ти — автор популярного українського Telegram-каналу про автомобілі.
+
+Головна новина ({main_item['source']}): {main_item['title']}
+Короткий опис: {main_item['summary']}
+
+Текст статті:
+{article_text or '(текст статті недоступний — спирайся на заголовок і опис)'}
+
+Інші джерела про цю ж історію:
+{others or '- (немає)'}
+
+ВАЖЛИВО: використовуй лише факти з цих матеріалів. Нічого не вигадуй —
+ні цифр, ні цитат, ні подробиць, яких тут немає. Назви марок і моделей пиши латиницею, як в оригіналі.
+
+{task}"""
+
+
+# ----------------------------- TELEGRAM -----------------------------
+
+CHANNEL_TAG = os.getenv("CHANNEL_HASHTAG", "#CarNews")
+
+
+def tag_line(hashtags):
+    """Строка тегов в конце поста: #Toyota #EV #CarNews (только латиница)."""
+    channel = re.sub(r"[^A-Za-z0-9_]", "", CHANNEL_TAG)
+    seen, out = {channel.lower()}, []
+    for h in list(hashtags or [])[:4]:
+        h = re.sub(r"[^A-Za-z0-9_]", "", str(h))
+        if len(h) > 1 and not h.isdigit() and h.lower() not in seen:
+            seen.add(h.lower())
+            out.append(f"#{h}")
+    out.append(f"#{channel}")
+    return " ".join(out)
+
+
+def format_post(choice, item, style="news"):
+    esc = lambda s: html.escape(str(s or "").strip())
+    tags = tag_line(choice.get("hashtags"))
+    if style == "lively":
+        return f"<b>{esc(choice.get('headline'))}</b>\n\n{esc(choice.get('body'))}\n\n{esc(tags)}"
+    emoji = choice.get("emoji") or "🚗"
+    if style == "ukraine":
+        emoji = "🇺🇦"
+    parts = [
+        f"{esc(emoji)} <b>{esc(choice.get('headline'))}</b>".strip(),
+        esc(choice.get("news")),
+        f"💬 {esc(choice.get('discussion'))}" if str(choice.get("discussion") or "").strip() else "",
+        f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>',
+        esc(tags),
+    ]
+    return "\n\n".join(p for p in parts if p)
+
+
+def send_to_telegram(text, image=""):
+    """Картинка показывается НАД текстом; превью-баннер сайта не показывается."""
+    if image:
+        preview = {"url": image, "show_above_text": True, "prefer_large_media": True}
+    else:
+        preview = {"is_disabled": True}
+    payload = {"chat_id": TELEGRAM_CHANNEL, "text": text, "parse_mode": "HTML",
+               "link_preview_options": preview}
+    data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+                         json=payload, timeout=30).json()
+    if not data.get("ok") and image:
+        print(f"[!] С картинкой не получилось ({data.get('description')}), отправляю без неё")
+        payload["link_preview_options"] = {"is_disabled": True}
+        data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
+                             json=payload, timeout=30).json()
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram ответил ошибкой: {data}")
+    print("[ok] Пост опубликован в канале")
+
+
+def publish(text, image):
+    print("\n----- ПОСТ -----\n" + text + "\n----------------\n")
+    print(f"[ok] Картинка: {image or 'нет'}")
+    if DRY_RUN:
+        print("DRY_RUN: в Telegram не отправляем.")
+        return False
+    send_to_telegram(text, image)
+    return True
+
+
+# ----------------------------- ГЛАВНОЕ -----------------------------
+
+STYLE_NAMES = {"news": "новость + обсуждение", "lively": "живой короткий", "ukraine": "рубрика для украинцев"}
+
+
+def main():
+    slot, style = current_slot()
+    if not slot:
+        print("Сейчас не время для поста — выходим.")
+        return
+    print(f"Слот: {slot}, вид: {STYLE_NAMES[style]}" + (" (пробный запуск, без публикации)" if DRY_RUN else ""))
+    state = load_state()
+    if slot in state["slots"]:
+        print(f"В слоте {slot} пост уже был — выходим.")
+        return
+
+    if not DRY_RUN and (not TELEGRAM_TOKEN or not TELEGRAM_CHANNEL):
+        sys.exit("Не заданы TELEGRAM_BOT_TOKEN или TELEGRAM_CHANNEL")
+    if not GEMINI_KEY:
+        sys.exit("Не задан GEMINI_API_KEY")
+
+    all_items = fetch_news()
+    if style == "ukraine" or DRY_RUN:
+        ua_items = fetch_news(UKRAINE_FEEDS, UKRAINE_MAX_AGE_HOURS)
+        relevant = [it for it in all_items if UKRAINE_WORDS.search(it["title"] + " " + it["summary"])]
+        print(f"[ok] Для рубрики 🇺🇦: {len(ua_items)} из спец-лент + {len(relevant)} подходящих из общих")
+
+    posted_links = {normalize_link(p["link"]) for p in state["posted"]}
+    posted_titles = {p.get("source_title", "").lower() for p in state["posted"]}
+
+    def prepare(raw):
+        seen, out = set(), []
+        for it in raw:
+            key = normalize_link(it["link"])
+            if key not in seen and key not in posted_links and it["title"].lower() not in posted_titles:
+                seen.add(key)
+                out.append(it)
+        return sorted(out, key=lambda x: x["age_h"] if x["age_h"] is not None else 99)[:MAX_ITEMS_FOR_AI]
+
+    items = prepare(all_items)
+    recent_titles = [p["headline"] for p in state["posted"] if p.get("headline")][-20:]
+    try:
+        pick = None
+        if style == "ukraine":
+            ua_pool = prepare(ua_items + relevant)
+            if ua_pool:
+                pick = ask_gemini(pick_prompt(ua_pool, recent_titles, "ukraine"), "index")
+                if isinstance(pick.get("index"), int) and 0 <= pick["index"] < len(ua_pool):
+                    items = ua_pool
+                else:
+                    pick = None
+            if pick is None:
+                print("[..] Свежих новостей для украинцев нет — публикую обычную новость")
+                style = "news"
+        if not items:
+            print("Новых новостей не нашлось — пропускаем этот раз.")
+            return
+        if pick is None:
+            pick = ask_gemini(pick_prompt(items, recent_titles, style), "index")
+        index = pick.get("index")
+        if not isinstance(index, int) or not 0 <= index < len(items):
+            raise ValueError(f"неверный номер новости: {index}")
+        item = items[index]
+        if "news.google.com" in item["link"]:
+            item["link"] = resolve_google_link(item["link"])
+            print(f"[ok] Настоящая ссылка: {item['link']}")
+        related = [items[j] for j in pick.get("related", [])
+                   if isinstance(j, int) and 0 <= j < len(items) and j != index]
+        print(f"[ok] Выбрана новость: ({item['source']}) {item['title']}")
+
+        article_text, page_image = load_article(item["link"])
+        if len(article_text) < 300 and len(item.get("rss_text", "")) > len(article_text):
+            article_text = item["rss_text"]
+        print(f"[ok] Текст статьи: {len(article_text)} символов")
+
+        choice = ask_gemini(write_prompt(item, related, article_text, style),
+                            "body" if style == "lively" else "news")
+    except Exception as e:
+        # Без ИИ не публикуем (иначе пост вышел бы на английском) — ждём следующего раза.
+        print(f"[!] ИИ не ответил, этот пост пропускаем: {e}")
+        return
+
+    text = format_post(choice, item, style)
+    image = item.get("image") or page_image
+    if not publish(text, image):
+        return
+
+    today = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
+    for it in [item] + related:
+        state["posted"].append({
+            "date": today,
+            "link": it["link"],
+            "headline": choice.get("headline") if it is item else "",
+            "source_title": it["title"],
+        })
+    state["slots"].append(slot)
+    save_state(state)
+
+
+if __name__ == "__main__":
+    main()
