@@ -17,11 +17,36 @@
       "link": "https://www.motor1.com/news/817946/mercedes-employees-longer-hours-same-pay/",
       "headline": "Працювати більше без доплат? У Mercedes знайшли рецепт порятунку 😅",
       "source_title": "Mercedes Employees Agree To Work More Without Extra Pay To Save Factories"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://insideevs.com/news/817998/tesla-spacex-merger-dead-sec/",
+      "headline": "Tesla та SpaceX офіційно припинили переговори про злиття",
+      "source_title": "Tesla And SpaceX Aren't Merging After All"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://www.autoevolution.com/news/tesla-spacex-merger-talks-end-as-abruptly-as-they-started-sending-tesla-stock-into-a-tailspin-279561.html",
+      "headline": "",
+      "source_title": "Tesla-SpaceX Merger Talks End As Abruptly as They Started, Sending Tesla Stock Into a Tailspin"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://www.jalopnik.com/2337859/tesla-spacex-merger-collapses-after-valuation-deadlock/",
+      "headline": "",
+      "source_title": "Tesla, SpaceX Give Up On Merger Talks Over Valuation Deadlock"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/",
+      "headline": "",
+      "source_title": "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse"
     }
   ],
   "slots": [
     "2026-12-06 19:13 manual",
     "2026-12-07 09:00",
-    "2026-12-07 13:30"
+    "2026-12-07 13:30",
+    "2026-12-07 21:00"
   ]
 }
