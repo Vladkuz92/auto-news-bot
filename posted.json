@@ -41,12 +41,19 @@
       "link": "https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/",
       "headline": "",
       "source_title": "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://www.carscoops.com/2338517/fiat-fastback-zero-stars-brazil/",
+      "headline": "Stellantis вважає, що нуль зірок — це теж результат 🙈",
+      "source_title": "Brazilian Fiat Fastback Bombs Crash Test With Zero Stars, Stellantis Says It's Safe Anyway"
     }
   ],
   "slots": [
     "2026-12-06 19:13 manual",
     "2026-12-07 09:00",
     "2026-12-07 13:30",
-    "2026-12-07 21:00"
+    "2026-12-07 21:00",
+    "2026-12-07 21:30"
   ]
 }
