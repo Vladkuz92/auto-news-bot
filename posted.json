@@ -5,9 +5,16 @@
       "link": "https://insideevs.com/news/817915/mercedes-patents-ev-exhaust-flames/",
       "headline": "Mercedes запатентував імітацію вогню з вихлопних труб для електромобілів",
       "source_title": "Mercedes Wants Its EVs To Shoot Flames. No Gas Needed"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://www.autoevolution.com/news/2027-nissan-skyline-v38-gets-a-surprise-drive-through-reveal-by-ceo-ivan-espinosa-at-nismo-festival-279498.html",
+      "headline": "Nissan Skyline V38",
+      "source_title": "2027 Nissan Skyline V38 Gets a Surprise Drive-Through Reveal by CEO Ivan Espinosa at Nismo Festival"
     }
   ],
   "slots": [
-    "2026-12-06 19:13 manual"
+    "2026-12-06 19:13 manual",
+    "2026-12-07 09:00"
   ]
 }
