@@ -11,10 +11,17 @@
       "link": "https://www.autoevolution.com/news/2027-nissan-skyline-v38-gets-a-surprise-drive-through-reveal-by-ceo-ivan-espinosa-at-nismo-festival-279498.html",
       "headline": "Nissan Skyline V38",
       "source_title": "2027 Nissan Skyline V38 Gets a Surprise Drive-Through Reveal by CEO Ivan Espinosa at Nismo Festival"
+    },
+    {
+      "date": "2026-12-07",
+      "link": "https://www.motor1.com/news/817946/mercedes-employees-longer-hours-same-pay/",
+      "headline": "Працювати більше без доплат? У Mercedes знайшли рецепт порятунку 😅",
+      "source_title": "Mercedes Employees Agree To Work More Without Extra Pay To Save Factories"
     }
   ],
   "slots": [
     "2026-12-06 19:13 manual",
-    "2026-12-07 09:00"
+    "2026-12-07 09:00",
+    "2026-12-07 13:30"
   ]
 }
