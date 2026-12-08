@@ -65,6 +65,12 @@
       "link": "https://carnewschina.com/2026/12/08/chery-jaecoo-6-ev-loses-rear-wheel-on-hong-kong-road-as-company-faces-scrutiny-over-axle-failures/",
       "headline": "Колеса виявилися опцією? Chery Jaecoo 6 загубив колесо 🛞",
       "source_title": "Chery Jaecoo 6 EV loses rear wheel on Hong Kong road as company faces scrutiny over axle failures"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.motor1.com/news/818046/2026-dodge-durango-recall-engine/",
+      "headline": "У Dodge випустили кросовери не з тим двигуном 🤦‍♂️",
+      "source_title": "Dodge Recalls 15 Durangos With The Wrong Engine, Risking Sudden Power Loss"
     }
   ],
   "slots": [
@@ -74,6 +80,7 @@
     "2026-12-07 21:00",
     "2026-12-07 21:30",
     "2026-12-08 09:00",
-    "2026-12-08 10:30"
+    "2026-12-08 10:30",
+    "2026-12-08 13:30"
   ]
 }
