@@ -59,6 +59,12 @@
       "link": "https://www.motor1.com/news/818007/bmw-ix-production-ends-2026/",
       "headline": "",
       "source_title": "BMW iX Production To 'Cease At The End Of 2026'"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://carnewschina.com/2026/12/08/chery-jaecoo-6-ev-loses-rear-wheel-on-hong-kong-road-as-company-faces-scrutiny-over-axle-failures/",
+      "headline": "Колеса виявилися опцією? Chery Jaecoo 6 загубив колесо 🛞",
+      "source_title": "Chery Jaecoo 6 EV loses rear wheel on Hong Kong road as company faces scrutiny over axle failures"
     }
   ],
   "slots": [
@@ -67,6 +73,7 @@
     "2026-12-07 13:30",
     "2026-12-07 21:00",
     "2026-12-07 21:30",
-    "2026-12-08 09:00"
+    "2026-12-08 09:00",
+    "2026-12-08 10:30"
   ]
 }
