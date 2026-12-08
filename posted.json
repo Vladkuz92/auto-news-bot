@@ -101,6 +101,24 @@
       "link": "https://www.motor1.com/news/818051/ferrari-boss-regrets-luce-color/",
       "headline": "",
       "source_title": "Ferrari Boss Claims They Picked The Wrong Color For The Luce"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.caranddriver.com/news/a74640595/maserati-new-design-language-concept-teaser/",
+      "headline": "Maserati тизерить новий концепт і оголосить нову стратегію 10 грудня",
+      "source_title": "Maserati Teases New Design Language Ahead of December 10 Reveal"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.autoevolution.com/news/mysterious-concept-car-teaser-announces-that-a-new-chapter-begins-at-maserati-emotional-modernity-279576.html",
+      "headline": "",
+      "source_title": "Mysterious Concept Car Teaser Announces That \"A New Chapter Begins\" at Maserati: Emotional Modernity"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.carscoops.com/2338993/maserati-day-teaser/",
+      "headline": "",
+      "source_title": "Maserati Teases Mystery Sports Car Ahead Of Crucial Reset"
     }
   ],
   "slots": [
@@ -113,6 +131,7 @@
     "2026-12-08 10:30",
     "2026-12-08 13:30",
     "2026-12-08 15:00",
-    "2026-12-08 16:30"
+    "2026-12-08 16:30",
+    "2026-12-08 18:00"
   ]
 }
