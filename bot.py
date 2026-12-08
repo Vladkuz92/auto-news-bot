@@ -287,6 +287,42 @@ def normalize_link(link):
     return link.split("?")[0].rstrip("/").lower()
 
 
+# ---- защита от повторов по смыслу заголовка (как у пражского бота, 8.12.2026) ----
+REPEAT_DAYS = 3          # сколько дней помнить опубликованные истории
+REPEAT_SIMILARITY = 0.6  # доля общих слов, при которой заголовки считаются одной историей
+
+
+def title_words(title):
+    """Значимые слова заголовка: без хвоста « - Источник», без коротких слов, в нижнем регистре."""
+    t = str(title or "")
+    parts = re.split(r"\s+[-–—|]\s+", t)
+    if len(parts) > 1 and len(parts[-1]) <= 40:  # хвост с названием сайта (« - Cointelegraph»)
+        t = " ".join(parts[:-1])
+    return {w[:6] for w in re.findall(r"[^\W\d_]{4,}", t.lower())}
+
+
+def same_story(a, b):
+    wa, wb = title_words(a), title_words(b)
+    if len(wa) < 3 or len(wb) < 3:
+        return False
+    common = len(wa & wb)
+    return common >= 4 and common / min(len(wa), len(wb)) >= REPEAT_SIMILARITY
+
+
+def recent_posted(state, days=REPEAT_DAYS):
+    border = (dt.datetime.now(TIMEZONE) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    return [p for p in state["posted"] if p.get("date", "") >= border]
+
+
+def already_posted(item_title, link, state):
+    """True, если эта статья (по ссылке — за всё время) или эта же история (за REPEAT_DAYS дней) уже выходили."""
+    key = normalize_link(link)
+    if any(normalize_link(p["link"]) == key for p in state["posted"]):
+        return True
+    return any(same_story(item_title, p.get("source_title")) or same_story(item_title, p.get("headline"))
+               for p in recent_posted(state))
+
+
 def load_article(url):
     """Открывает статью: возвращает (полный текст, картинка og:image)."""
     try:
@@ -426,8 +462,10 @@ def pick_prompt(items, recent_titles, style):
 Новина має бути саме про ці теми. Уникай реклами.
 Якщо жодна новина не підходить — поверни {{"index": -1, "related": []}}.
 
-ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі.
-Вже опубліковано:
+ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі — навіть якщо про неї пише інше джерело
+або заголовок звучить інакше (та сама подія, той самий закон, те саме рішення = та сама історія).
+Виняток — НОВИЙ ЕТАП історії (закон ухвалили/підписали, нові конкретні цифри чи дати) — тоді це нова новина.
+Вже опубліковано за останні дні (наші заголовки й заголовки статей):
 {recent}
 
 Новини:
@@ -446,8 +484,10 @@ def pick_prompt(items, recent_titles, style):
 Нижче — свіжі новини з різних автомобільних сайтів за останню добу.
 Обери ОДНУ {what}. Уникай рекламних, дрібних і суто технічних новин, а також оглядів-порівнянь «що купити».
 
-ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі (навіть якщо про неї пише інше джерело).
-Вже опубліковано:
+ДУЖЕ ВАЖЛИВО: не обирай історію, яка вже була в каналі — навіть якщо про неї пише інше джерело
+або заголовок звучить інакше (та сама подія, той самий закон, те саме рішення = та сама історія).
+Виняток — НОВИЙ ЕТАП історії (закон ухвалили/підписали, нові конкретні цифри чи дати) — тоді це нова новина.
+Вже опубліковано за останні дні (наші заголовки й заголовки статей):
 {recent}
 
 Новини:
@@ -628,14 +668,19 @@ def main():
         seen, out = set(), []
         for it in raw:
             key = normalize_link(it["link"])
-            if key not in seen and key not in posted_links and it["title"].lower() not in posted_titles:
-                seen.add(key)
-                out.append(it)
+            if key in seen:
+                continue
+            seen.add(key)
+            if key in posted_links or already_posted(it["title"], it["link"], state):
+                continue
+            out.append(it)
         return sorted(out, key=lambda x: x["age_h"] if x["age_h"] is not None else 99)[:MAX_ITEMS_FOR_AI]
 
     items = prepare(all_items)
-    recent_titles = [p["headline"] for p in state["posted"] if p.get("headline")][-20:]
-    def choose(pool, kind):
+    recent = recent_posted(state)
+    recent_titles = ([p["headline"] for p in recent if p.get("headline")][-20:]
+                     + [p["source_title"] for p in recent if p.get("source_title")][-20:])
+    def choose(pool, kind, retry=False):
         """ИИ выбирает новость из pool; бот открывает статью. Возвращает (item, related, текст, картинка)
         или None, если ИИ не нашёл подходящей новости."""
         pick = ask_gemini(pick_prompt(pool, recent_titles, kind), "index")
@@ -649,6 +694,13 @@ def main():
         if "news.google.com" in item["link"]:
             item["link"] = resolve_google_link(item["link"])
             print(f"[ok] Настоящая ссылка: {item['link']}")
+        # ссылка Google News раскрывается только теперь — проверяем, не было ли этой статьи в канале
+        if already_posted(item["title"], item["link"], state):
+            print(f"[!] Это уже было в канале: {item['link']} — выбираем другую новость")
+            pool.remove(item)
+            if retry or not pool:
+                raise RuntimeError("подходящей новой новости не нашлось")
+            return choose(pool, kind, retry=True)
         related = [pool[j] for j in pick.get("related", [])
                    if isinstance(j, int) and 0 <= j < len(pool) and j != index]
         text, page_image = load_article(item["link"])
