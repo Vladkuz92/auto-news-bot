@@ -125,6 +125,18 @@
       "link": "https://www.motor1.com/news/818043/bugatti-mistral-vincero-price/",
       "headline": "Mansory дісталися до Bugatti Mistral і просять $15 млн 💸",
       "source_title": "Buy Mansory's $15M Bugatti Mistral, If You're Brave Enough"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.autoevolution.com/news/evs-take-almost-40-of-new-car-registrations-in-europe-s-three-biggest-markets-279615.html",
+      "headline": "Частка електромобілів на трьох найбільших ринках Європи досягла майже 40%",
+      "source_title": "EVs Take Almost 40% of New Car Registrations in Europe's Three Biggest Markets"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.motor1.com/news/818059/europe-bev-market-share-context/",
+      "headline": "",
+      "source_title": "Europe’s EV Boom Hits New Milestone With Record Market Share"
     }
   ],
   "slots": [
@@ -139,6 +151,7 @@
     "2026-12-08 15:00",
     "2026-12-08 16:30",
     "2026-12-08 18:00",
-    "2026-12-08 19:30"
+    "2026-12-08 19:30",
+    "2026-12-08 21:00"
   ]
 }
