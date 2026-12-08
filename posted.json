@@ -71,6 +71,18 @@
       "link": "https://www.motor1.com/news/818046/2026-dodge-durango-recall-engine/",
       "headline": "У Dodge випустили кросовери не з тим двигуном 🤦‍♂️",
       "source_title": "Dodge Recalls 15 Durangos With The Wrong Engine, Risking Sudden Power Loss"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.caranddriver.com/news/a74632781/2028-lucid-cosmos-and-earth-confirmed/",
+      "headline": "Lucid анонсувала чотири нові електромобілі: седан Cosmos та кросовер Earth",
+      "source_title": "2028 Lucid Cosmos and Lucid Earth Confirmed, Along with Two Other Models Yet to Be Named"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.thedrive.com/news/lucids-next-battery-rewires-itself-to-charge-faster-its-coming-to-sub-50000-model-y-rivals",
+      "headline": "",
+      "source_title": "Lucid’s Next Battery Rewires Itself to Charge Faster. It’s Coming to Sub-$50,000 Model Y Rivals"
     }
   ],
   "slots": [
@@ -81,6 +93,7 @@
     "2026-12-07 21:30",
     "2026-12-08 09:00",
     "2026-12-08 10:30",
-    "2026-12-08 13:30"
+    "2026-12-08 13:30",
+    "2026-12-08 15:00"
   ]
 }
