@@ -137,6 +137,12 @@
       "link": "https://www.motor1.com/news/818059/europe-bev-market-share-context/",
       "headline": "",
       "source_title": "Europe’s EV Boom Hits New Milestone With Record Market Share"
+    },
+    {
+      "date": "2026-12-08",
+      "link": "https://www.jalopnik.com/2339388/nyc-worst-speeder-has-tickets-paid-parents/",
+      "headline": "32-річна «дитина» наїздила штрафів на $71 000 за рахунок батьків 🤦‍♂️",
+      "source_title": "'He's Still A Teenager' NYC's Worst Speeder Has $71,460 In Tickets Paid For By His Parents Even Though He's 32"
     }
   ],
   "slots": [
@@ -152,6 +158,7 @@
     "2026-12-08 16:30",
     "2026-12-08 18:00",
     "2026-12-08 19:30",
-    "2026-12-08 21:00"
+    "2026-12-08 21:00",
+    "2026-12-08 21:30"
   ]
 }
