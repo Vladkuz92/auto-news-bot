@@ -239,6 +239,36 @@
       "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNX05UTDV5cFp1d3ExZ0E3cEEtS3h0Wll6amt6bHhTS1haZjVDc1RhQnl0UG1CR3FRcnJNSl9qbHhBUXByd3YtMFFZNXU4YlVFOTk5eXo0czltMGxVeW56U2FJNGx6WDVDUElrTXpYa2hra0FpdlZsNWpjMmZndFZyV0kwUTg0aWtQZzBlVmdyclhBenRkMFBTNkI0dG9ldW90TUNfM01QQXdjaWdlNDluUTM2U1g3MEwzOW5LZTJuR2w1bkdfMGNRaFVMT1ZEM2NvOERQWGt6U0NGWnA0QXpZa3pZeW5ROV9nQkJqLXlhdzU1Ykg1TmlzTmlwYVRPbVZuUDNodnRGcEZiUdIBjgJBVV95cUxPYnpaRzBXQ0FiYkpNTHVtX0t6a0NtRl9xRk9hZF9wUnZqdDc0OXFCM25zLXAyei1jcWF5TlBjSG9Nb3haWWg2dHFXWV9MTERxeG5WM29TeVlUMGhTcXR4SEswQkpQZWZSNWRWZVpWM1hRSDRHdS14bFBUaGMxZWlWZl9aRVRQOHJwWG9sS3EzNkZ0ZFB5dERMM1g3RXZoelFTYUdnNFhsT2JnRjlqbEZuMzU2dGZLd1BfQS1fbTZPbW1NdXdnU3V1WVFHMkFNZWQyYkhCRFRUa2diY25CTmJ4bWkxWE9ETjBHejhXMElUUnN1WWNmV3o3aS1fOG5tYUhvYm1RTzUwWEx4NWxkWEE?oc=5",
       "headline": "",
       "source_title": "Для авто з ЄС запровадять нові правила розмитнення: що зміниться для українців та коли - OBOZ.UA"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.motor1.com/news/818139/2028-hyundai-santa-fe-photos/",
+      "headline": "Hyundai представила оновлений Santa Fe з новим дизайном та версією EREV",
+      "source_title": "2028 Hyundai Santa Fe Revealed With Massive Design Changes"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/hyundai-santa-fe-gets-chunky-new-look-major-update",
+      "headline": "",
+      "source_title": "Hyundai Santa Fe gets chunky new look in major update"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.autoevolution.com/news/2028-hyundai-santa-fe-breaks-cover-erev-version-confirmed-for-the-us-279636.html",
+      "headline": "",
+      "source_title": "2028 Hyundai Santa Fe Breaks Cover, EREV Version Confirmed for the U.S."
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.carscoops.com/2340448/hyundai-santa-fe-facelift/",
+      "headline": "",
+      "source_title": "2028 Hyundai Santa Fe Ditches Its Weirdest Design Quirk And Adds More Tech"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.caranddriver.com/news/a74645203/2028-hyundai-santa-fe-revealed/",
+      "headline": "",
+      "source_title": "Hyundai Shows Refreshed 2028 Santa Fe with a Completely Different Rear End"
     }
   ],
   "slots": [
@@ -258,6 +288,7 @@
     "2026-12-08 21:30",
     "2026-12-09 09:00",
     "2026-12-09 10:30",
-    "2026-12-09 12:00"
+    "2026-12-09 12:00",
+    "2026-12-09 15:00"
   ]
 }
