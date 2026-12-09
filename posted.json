@@ -143,6 +143,54 @@
       "link": "https://www.jalopnik.com/2339388/nyc-worst-speeder-has-tickets-paid-parents/",
       "headline": "32-річна «дитина» наїздила штрафів на $71 000 за рахунок батьків 🤦‍♂️",
       "source_title": "'He's Still A Teenager' NYC's Worst Speeder Has $71,460 In Tickets Paid For By His Parents Even Though He's 32"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.motor1.com/news/818107/mercedes-amg-c53-ev-horsepower-price-details-revealed/",
+      "headline": "Mercedes-AMG представив електричний седан C53 потужністю 671 к. с.",
+      "source_title": "Mercedes-AMG C53 Electric Revealed With 671 HP And Fake Gearshifts"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.autoevolution.com/news/mercedes-amg-c-53-electric-packs-up-to-671-hp-along-with-simulated-gears-and-six-cylinder-sound-279626.html",
+      "headline": "",
+      "source_title": "Mercedes-AMG C 53 Electric Packs up to 671 HP Along With Simulated Gears and Six-Cylinder 'Sound'"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.caranddriver.com/news/a74643693/2028-mercedes-amg-c53-ev-revealed/",
+      "headline": "",
+      "source_title": "2028 Mercedes-AMG C53 EV Packs as Much Power as the Last C63"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.caranddriver.com/photos/a74642314/2028-mercedes-amg-c53-ev-revealed-interior-gallery/",
+      "headline": "",
+      "source_title": "View Interior Photos of the 2028 Mercedes-AMG C53 EV"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.caranddriver.com/photos/a74642308/2028-mercedes-amg-c53-ev-revealed-exterior-gallery/",
+      "headline": "",
+      "source_title": "View Exterior Photos of the 2028 Mercedes-AMG C53 EV"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.caranddriver.com/mercedes-amg/c53-ev-2028",
+      "headline": "",
+      "source_title": "2028 Mercedes-AMG C53 EV"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://insideevs.com/news/818128/c53-amg-launch-ev-sedan/",
+      "headline": "",
+      "source_title": "The Mercedes-AMG C 53 Electric Is A 671-HP Rocket"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.jalopnik.com/2340241/2028-mercedes-amg-c53-electric-reveal-specs-details/",
+      "headline": "",
+      "source_title": "2028 Mercedes-AMG C53 Electric Will Hit 60 MPH Quicker Than Any C-Class Before It"
     }
   ],
   "slots": [
@@ -159,6 +207,7 @@
     "2026-12-08 18:00",
     "2026-12-08 19:30",
     "2026-12-08 21:00",
-    "2026-12-08 21:30"
+    "2026-12-08 21:30",
+    "2026-12-09 09:00"
   ]
 }
