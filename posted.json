@@ -281,6 +281,48 @@
       "link": "https://www.motor1.com/news/818169/volkswagen-ag-sprint-bonus-program/",
       "headline": "",
       "source_title": "Volkswagen Offers Employees $54,000 Bonus To Quit"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/",
+      "headline": "Rivian представила роботаксі D2 та систему автономного водіння Point to Point",
+      "source_title": "Rivian unveils D2, its lidar-equipped Uber set to debut in 2028"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://electrek.co/2026/12/09/rivians-point-to-point-autonomy-is-shockingly-close-to-tesla-fsd/",
+      "headline": "",
+      "source_title": "Rivian’s Point-to-Point autonomy is shockingly close to Tesla FSD"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.carscoops.com/2340872/rivian-r2-d2-point-to-point-robotaxi/",
+      "headline": "",
+      "source_title": "Rivian Debuts D2 Robotaxi Based On R2 SUV, Also Point-To-Point Hands-Free"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://insideevs.com/news/818135/rivian-point-to-point-fsd-drive/",
+      "headline": "",
+      "source_title": "Rivian's Rival To Tesla Full Self-Driving Is Here. It's Smooth, But Still Learning"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.caranddriver.com/news/a74645082/rivian-point-to-point-hands-free-navigation-details/",
+      "headline": "",
+      "source_title": "Rivian Announces Point to Point Hands-Free Navigation Starting This Month"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://insideevs.com/news/818161/rivian-d2-r2-autonomous-uber-rides/",
+      "headline": "",
+      "source_title": "The New Rivian D2 Is An R2 Purpose-Built For Driverless Uber Rides"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.thedrive.com/news/rivian-rolls-out-point-to-point-hands-free-driving-and-yes-the-r2-robotaxi-is-called-d2",
+      "headline": "",
+      "source_title": "Rivian Rolls Out Point-to-Point Hands-Free Driving. And Yes, the R2 Robotaxi Is Called D2"
     }
   ],
   "slots": [
@@ -302,6 +344,7 @@
     "2026-12-09 10:30",
     "2026-12-09 12:00",
     "2026-12-09 15:00",
-    "2026-12-09 16:30"
+    "2026-12-09 16:30",
+    "2026-12-09 18:00"
   ]
 }
