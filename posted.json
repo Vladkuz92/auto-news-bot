@@ -191,6 +191,12 @@
       "link": "https://www.jalopnik.com/2340241/2028-mercedes-amg-c53-electric-reveal-specs-details/",
       "headline": "",
       "source_title": "2028 Mercedes-AMG C53 Electric Will Hit 60 MPH Quicker Than Any C-Class Before It"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.motor1.com/news/818147/hyundai-nexo-hydrogen-range-record/",
+      "headline": "1468 км на одному баку: Hyundai встановила рекорд! 🤯",
+      "source_title": "Hyundai Nexo Sets Hydrogen Range Record By Driving 912 Miles On A Single Tank"
     }
   ],
   "slots": [
@@ -208,6 +214,7 @@
     "2026-12-08 19:30",
     "2026-12-08 21:00",
     "2026-12-08 21:30",
-    "2026-12-09 09:00"
+    "2026-12-09 09:00",
+    "2026-12-09 10:30"
   ]
 }
