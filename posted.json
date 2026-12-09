@@ -269,6 +269,18 @@
       "link": "https://www.caranddriver.com/news/a74645203/2028-hyundai-santa-fe-revealed/",
       "headline": "",
       "source_title": "Hyundai Shows Refreshed 2028 Santa Fe with a Completely Different Rear End"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.autoevolution.com/news/volkswagen-to-pay-non-production-employees-up-to-50000-extra-to-leave-by-february-28-2027-279665.html",
+      "headline": "Volkswagen доплачує €50 000 за швидке звільнення 🏃‍♂️",
+      "source_title": "Volkswagen To Pay Non-Production Employees up to €50,000 Extra To Leave by February 28, 2027"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.motor1.com/news/818169/volkswagen-ag-sprint-bonus-program/",
+      "headline": "",
+      "source_title": "Volkswagen Offers Employees $54,000 Bonus To Quit"
     }
   ],
   "slots": [
@@ -289,6 +301,7 @@
     "2026-12-09 09:00",
     "2026-12-09 10:30",
     "2026-12-09 12:00",
-    "2026-12-09 15:00"
+    "2026-12-09 15:00",
+    "2026-12-09 16:30"
   ]
 }
