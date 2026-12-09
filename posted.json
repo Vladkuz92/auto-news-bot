@@ -323,6 +323,12 @@
       "link": "https://www.thedrive.com/news/rivian-rolls-out-point-to-point-hands-free-driving-and-yes-the-r2-robotaxi-is-called-d2",
       "headline": "",
       "source_title": "Rivian Rolls Out Point-to-Point Hands-Free Driving. And Yes, the R2 Robotaxi Is Called D2"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.jalopnik.com/2341150/47-temerarios-recalled-leaky-fire-starting-fuel-lines/",
+      "headline": "Ремонт із вогником від Lamborghini 🔥",
+      "source_title": "Lamborghini Recalls 47 Temerarios For Leaky, Fire-Starting Fuel Lines Caused By Botched Warranty Repair"
     }
   ],
   "slots": [
@@ -345,6 +351,7 @@
     "2026-12-09 12:00",
     "2026-12-09 15:00",
     "2026-12-09 16:30",
-    "2026-12-09 18:00"
+    "2026-12-09 18:00",
+    "2026-12-09 19:30"
   ]
 }
