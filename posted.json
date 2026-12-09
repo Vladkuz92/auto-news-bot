@@ -329,6 +329,18 @@
       "link": "https://www.jalopnik.com/2341150/47-temerarios-recalled-leaky-fire-starting-fuel-lines/",
       "headline": "Ремонт із вогником від Lamborghini 🔥",
       "source_title": "Lamborghini Recalls 47 Temerarios For Leaky, Fire-Starting Fuel Lines Caused By Botched Warranty Repair"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.autoevolution.com/news/porsche-718-electric-twinned-2028-audi-electric-sports-car-shows-concept-c-styling-cues-279669.html",
+      "headline": "Audi вивела на тести новий електричний спорткар C-Sport",
+      "source_title": "Porsche 718 Electric-Twinned 2028 Audi Electric Sports Car Shows Concept C Styling Cues"
+    },
+    {
+      "date": "2026-12-09",
+      "link": "https://www.carscoops.com/2340579/audi-baby-r8-first-spy-shots/",
+      "headline": "",
+      "source_title": "This Baby Audi R8 Is The Porsche Boxster's Secret Brother"
     }
   ],
   "slots": [
@@ -352,6 +364,7 @@
     "2026-12-09 15:00",
     "2026-12-09 16:30",
     "2026-12-09 18:00",
-    "2026-12-09 19:30"
+    "2026-12-09 19:30",
+    "2026-12-09 21:00"
   ]
 }
