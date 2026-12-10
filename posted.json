@@ -359,6 +359,12 @@
       "link": "https://carnewschina.com/2026/12/10/us-chinese-car-ban-bill-clears-house-testing-fords-catl-deal-and-waymos-zeekr-robotaxis/",
       "headline": "",
       "source_title": "US Chinese car ban bill clears House, testing Ford’s CATL deal and Waymo’s Zeekr robotaxis"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://carnewschina.com/2026/12/10/chinese-evs-could-be-practically-worthless-in-five-years-warns-ex-volkswagen-chief-diess/",
+      "headline": "Колишній очільник VW попередив про ризики купівлі китайських електромобілів",
+      "source_title": "Chinese EVs could be “practically worthless” in five years, warns ex-Volkswagen chief Diess"
     }
   ],
   "slots": [
@@ -385,6 +391,7 @@
     "2026-12-09 19:30",
     "2026-12-09 21:00",
     "2026-12-09 21:30",
-    "2026-12-10 09:00"
+    "2026-12-10 09:00",
+    "2026-12-10 12:00"
   ]
 }
