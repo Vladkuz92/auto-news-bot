@@ -347,6 +347,18 @@
       "link": "https://www.jalopnik.com/2341366/elon-musk-lewis-hamilton-argument-starving-kids-charitable-giving/",
       "headline": "Ілон Маск здивувався, що у світі хтось голодує 🤷‍♂️",
       "source_title": "'Where Are They Starving, Bro?' Musk Asks After Lewis Hamilton Expresses Desire To Help The 35 Million Children Suffering Malnutrition Worldwide"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.motor1.com/news/818295/house-chinese-car-ban-bill/",
+      "headline": "Палата представників США ухвалила заборону китайських авто до 2042 року",
+      "source_title": "US House Passes Chinese Car Ban Until 2042 As Senate Fight Looms"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://carnewschina.com/2026/12/10/us-chinese-car-ban-bill-clears-house-testing-fords-catl-deal-and-waymos-zeekr-robotaxis/",
+      "headline": "",
+      "source_title": "US Chinese car ban bill clears House, testing Ford’s CATL deal and Waymo’s Zeekr robotaxis"
     }
   ],
   "slots": [
@@ -372,6 +384,7 @@
     "2026-12-09 18:00",
     "2026-12-09 19:30",
     "2026-12-09 21:00",
-    "2026-12-09 21:30"
+    "2026-12-09 21:30",
+    "2026-12-10 09:00"
   ]
 }
