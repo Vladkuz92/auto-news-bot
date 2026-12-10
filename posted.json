@@ -443,6 +443,12 @@
       "link": "https://www.motor1.com/news/818223/maserati-tridente-engine-interiors-design/",
       "headline": "",
       "source_title": "Maserati Is Bringing Back The V8, And This Concept Previews What's Next"
+    },
+    {
+      "date": "2026-12-10",
+      "link": "https://www.jalopnik.com/2341599/tesla-full-self-driving-comes-to-china-already-crashing/",
+      "headline": "Tesla FSD нарешті дістався Китаю і одразу пішов у рознос 🤦‍♂️",
+      "source_title": "Tesla 'Full Self-Driving' Finally Comes To China, And It's Already Crashing Into Things"
     }
   ],
   "slots": [
@@ -471,6 +477,7 @@
     "2026-12-09 21:30",
     "2026-12-10 09:00",
     "2026-12-10 12:00",
-    "2026-12-10 21:00"
+    "2026-12-10 21:00",
+    "2026-12-10 21:30"
   ]
 }
