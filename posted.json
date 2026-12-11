@@ -473,6 +473,12 @@
       "link": "https://www.autoevolution.com/news/lucid-recalls-27826-air-electric-sedans-over-passenger-airbag-safety-issue-279742.html",
       "headline": "Люксовий седан за всі гроші із сюрпризом для пасажира 🫣",
       "source_title": "Lucid Recalls 27,826 Air Electric Sedans Over Passenger Airbag Safety Issue"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.thedrive.com/news/the-electric-porsche-718-boxsters-gearbox-is-fake-but-its-rev-limiter-is-very-real",
+      "headline": "Коробка фейкова, але відсічка справжня: магія від Porsche 🏎️",
+      "source_title": "The Electric Porsche 718 Boxster’s Gearbox Is Fake, but Its Rev Limiter Is Very Real"
     }
   ],
   "slots": [
@@ -504,6 +510,7 @@
     "2026-12-10 21:00",
     "2026-12-10 21:30",
     "2026-12-11 09:00",
-    "2026-12-11 10:30"
+    "2026-12-11 10:30",
+    "2026-12-11 13:30"
   ]
 }
