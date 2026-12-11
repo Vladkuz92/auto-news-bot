@@ -575,6 +575,12 @@
       "link": "https://www.jalopnik.com/2343761/volvo-faces-critical-situation-cutting-cost-turnaround-plan/",
       "headline": "",
       "source_title": "Volvo Faces A 'Critical' Situation While Cutting Costs Further As Part Of A Turnaround Plan"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://electrek.co/2026/12/11/tesla-cybercab-janky-test-dolls-milk-crates/",
+      "headline": "Високі технології: як Tesla тестує безпілотники лялькою на ящику 📦",
+      "source_title": "Tesla caught running janky Cybercab test with dolls on milk crates"
     }
   ],
   "slots": [
@@ -612,6 +618,7 @@
     "2026-12-11 16:30",
     "2026-12-11 18:00",
     "2026-12-11 19:30",
-    "2026-12-11 21:00"
+    "2026-12-11 21:00",
+    "2026-12-11 21:30"
   ]
 }
