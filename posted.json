@@ -557,6 +557,12 @@
       "link": "https://www.motor1.com/news/818452/audi-q9-us-plant-decision/",
       "headline": "",
       "source_title": "Audi’s $4 Billion US Factory Hits Roadblock As VW Delays Decision"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.caranddriver.com/news/a74676077/mercedes-fake-flame-shooting-exhaust-patent/",
+      "headline": "Mercedes запатентували фальшивий вогонь з вихлопної 💥",
+      "source_title": "Mercedes Patents Simulated Exhaust System That Fakes Flames"
     }
   ],
   "slots": [
@@ -592,6 +598,7 @@
     "2026-12-11 13:30",
     "2026-12-11 15:00",
     "2026-12-11 16:30",
-    "2026-12-11 18:00"
+    "2026-12-11 18:00",
+    "2026-12-11 19:30"
   ]
 }
