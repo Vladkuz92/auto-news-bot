@@ -467,6 +467,12 @@
       "link": "https://electrek.co/2026/12/10/byd-launches-controversial-defender-clone-cheaper-price-uk/",
       "headline": "",
       "source_title": "BYD launches its controversial ‘Defender clone’ in the UK at a cheaper price"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.autoevolution.com/news/lucid-recalls-27826-air-electric-sedans-over-passenger-airbag-safety-issue-279742.html",
+      "headline": "Люксовий седан за всі гроші із сюрпризом для пасажира 🫣",
+      "source_title": "Lucid Recalls 27,826 Air Electric Sedans Over Passenger Airbag Safety Issue"
     }
   ],
   "slots": [
@@ -497,6 +503,7 @@
     "2026-12-10 12:00",
     "2026-12-10 21:00",
     "2026-12-10 21:30",
-    "2026-12-11 09:00"
+    "2026-12-11 09:00",
+    "2026-12-11 10:30"
   ]
 }
