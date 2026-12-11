@@ -563,6 +563,18 @@
       "link": "https://www.caranddriver.com/news/a74676077/mercedes-fake-flame-shooting-exhaust-patent/",
       "headline": "Mercedes запатентували фальшивий вогонь з вихлопної 💥",
       "source_title": "Mercedes Patents Simulated Exhaust System That Fakes Flames"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://insideevs.com/news/818583/volvo-critical-situation-financially/",
+      "headline": "Volvo опинилася в «критичній» фінансовій ситуації через падіння продажів",
+      "source_title": "Volvo CEO Reportedly Tells Staff It Faces A 'Critical' Situation"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.jalopnik.com/2343761/volvo-faces-critical-situation-cutting-cost-turnaround-plan/",
+      "headline": "",
+      "source_title": "Volvo Faces A 'Critical' Situation While Cutting Costs Further As Part Of A Turnaround Plan"
     }
   ],
   "slots": [
@@ -599,6 +611,7 @@
     "2026-12-11 15:00",
     "2026-12-11 16:30",
     "2026-12-11 18:00",
-    "2026-12-11 19:30"
+    "2026-12-11 19:30",
+    "2026-12-11 21:00"
   ]
 }
