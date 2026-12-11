@@ -479,6 +479,54 @@
       "link": "https://www.thedrive.com/news/the-electric-porsche-718-boxsters-gearbox-is-fake-but-its-rev-limiter-is-very-real",
       "headline": "Коробка фейкова, але відсічка справжня: магія від Porsche 🏎️",
       "source_title": "The Electric Porsche 718 Boxster’s Gearbox Is Fake, but Its Rev Limiter Is Very Real"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.autoevolution.com/news/nissan-teases-revived-xterra-new-frontier-as-it-announces-14-billion-investment-in-us-production-279745.html",
+      "headline": "Nissan інвестує $1,4 млрд у заводи в США та повертає модель Xterra",
+      "source_title": "Nissan Teases Revived Xterra & New Frontier as It Announces $1.4 Billion Investment in US Production"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://electrek.co/2026/12/11/nissan-1-4-billion-us-manufacturing-investment-no-evs/",
+      "headline": "",
+      "source_title": "Nissan invests $1.4 billion in US factories — and not a single EV"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.thedrive.com/news/the-new-nissan-xterra-just-got-pushed-to-summer-2029",
+      "headline": "",
+      "source_title": "The New Nissan Xterra Just Got Delayed to Summer 2029"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.carscoops.com/2342753/new-nissan-xterra-frontier-suv-mississippi/",
+      "headline": "",
+      "source_title": "Nissan Teases 2029 Xterra, Frontier, And Unnamed Body-On-Frame SUV As Part Of U.S. Investment"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.carscoops.com/2342799/infiniti-e-power-body-on-frame/",
+      "headline": "",
+      "source_title": "Infiniti Prepping Rogue Hybrid-Based E-Power Variant Plus Two Dedicated Body-On-Frame SUVs"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.caranddriver.com/news/a74667128/nissan-us-production-investment-trucks-suvs/",
+      "headline": "",
+      "source_title": "Nissan Is Pouring Money into U.S. Production of New Trucks and SUVs"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.thedrive.com/news/dont-look-now-but-infiniti-is-getting-its-own-xterra",
+      "headline": "",
+      "source_title": "Infiniti Shows Off New Body-on-Frame SUVs as the Fancy Xterra Is a Lock for Production"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.thedrive.com/news/nissans-new-hardbody-era-3-row-xterra-and-new-frontier-put-new-spin-on-an-old-design",
+      "headline": "",
+      "source_title": "Nissan’s New Hardbody Era: 3-Row Xterra and New Frontier Put New Spin on an Old Design"
     }
   ],
   "slots": [
@@ -511,6 +559,7 @@
     "2026-12-10 21:30",
     "2026-12-11 09:00",
     "2026-12-11 10:30",
-    "2026-12-11 13:30"
+    "2026-12-11 13:30",
+    "2026-12-11 15:00"
   ]
 }
