@@ -527,6 +527,18 @@
       "link": "https://www.thedrive.com/news/nissans-new-hardbody-era-3-row-xterra-and-new-frontier-put-new-spin-on-an-old-design",
       "headline": "",
       "source_title": "Nissan’s New Hardbody Era: 3-Row Xterra and New Frontier Put New Spin on an Old Design"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.motor1.com/news/818460/swindon-s24r-porsche-911-engine/",
+      "headline": "Двигун дорожчий за цілий Porsche? Легко! 🤯",
+      "source_title": "Classic Porsche 911s Get An 11,000-RPM Upgrade With New Crate Engine"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.autoevolution.com/news/british-made-porsche-crate-engine-is-more-expensive-than-porsche-cars-cranks-out-395-hp-279746.html",
+      "headline": "",
+      "source_title": "British-Made Porsche Crate Engine Is More Expensive Than Porsche Cars, Cranks Out 395 HP"
     }
   ],
   "slots": [
@@ -560,6 +572,7 @@
     "2026-12-11 09:00",
     "2026-12-11 10:30",
     "2026-12-11 13:30",
-    "2026-12-11 15:00"
+    "2026-12-11 15:00",
+    "2026-12-11 16:30"
   ]
 }
