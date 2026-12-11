@@ -449,6 +449,24 @@
       "link": "https://www.jalopnik.com/2341599/tesla-full-self-driving-comes-to-china-already-crashing/",
       "headline": "Tesla FSD нарешті дістався Китаю і одразу пішов у рознос 🤦‍♂️",
       "source_title": "Tesla 'Full Self-Driving' Finally Comes To China, And It's Already Crashing Into Things"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.motor1.com/news/818439/byd-ti-7-britain-eu/",
+      "headline": "BYD розпочала продажі позашляховика Ti 7 у Великій Британії попри заборону в ЄС",
+      "source_title": "Controversial BYD Ti 7 Launches In JLR Home Market Despite EU Sales Ban"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.carscoops.com/2342370/byd-ti7-ev-suv-mexico/",
+      "headline": "",
+      "source_title": "Defender-Like BYD Ti7 Finds Market In Mexico After EU And US Bans"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://electrek.co/2026/12/10/byd-launches-controversial-defender-clone-cheaper-price-uk/",
+      "headline": "",
+      "source_title": "BYD launches its controversial ‘Defender clone’ in the UK at a cheaper price"
     }
   ],
   "slots": [
@@ -478,6 +496,7 @@
     "2026-12-10 09:00",
     "2026-12-10 12:00",
     "2026-12-10 21:00",
-    "2026-12-10 21:30"
+    "2026-12-10 21:30",
+    "2026-12-11 09:00"
   ]
 }
