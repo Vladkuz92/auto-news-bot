@@ -539,6 +539,24 @@
       "link": "https://www.autoevolution.com/news/british-made-porsche-crate-engine-is-more-expensive-than-porsche-cars-cranks-out-395-hp-279746.html",
       "headline": "",
       "source_title": "British-Made Porsche Crate Engine Is More Expensive Than Porsche Cars, Cranks Out 395 HP"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.jalopnik.com/2343342/vw-postpones-decision-georgie-plant/",
+      "headline": "VW відклав рішення щодо нового заводу Audi у США за $4 мільярди",
+      "source_title": "VW Postpones Decision On Georgia Plant That Could Determine Audi's U.S. Fate"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.thedrive.com/news/volkswagen-just-delayed-its-final-decision-on-audis-georgia-plant-tds",
+      "headline": "",
+      "source_title": "Volkswagen Just Delayed Its Final Decision on Audi’s Georgia Plant: TDS"
+    },
+    {
+      "date": "2026-12-11",
+      "link": "https://www.motor1.com/news/818452/audi-q9-us-plant-decision/",
+      "headline": "",
+      "source_title": "Audi’s $4 Billion US Factory Hits Roadblock As VW Delays Decision"
     }
   ],
   "slots": [
@@ -573,6 +591,7 @@
     "2026-12-11 10:30",
     "2026-12-11 13:30",
     "2026-12-11 15:00",
-    "2026-12-11 16:30"
+    "2026-12-11 16:30",
+    "2026-12-11 18:00"
   ]
 }
