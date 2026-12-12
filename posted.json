@@ -593,6 +593,12 @@
       "link": "https://www.carscoops.com/2343371/ford-frontline/",
       "headline": "",
       "source_title": "Ford Working On New Global Affordable Work-Focused Truck Called Frontline"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://www.carscoops.com/2340189/hyundai-kia-car-run-away-fire/",
+      "headline": "Ваш Hyundai сам утече, якщо поруч спалахне пожежа 🏃",
+      "source_title": "Hyundai And Kia Want Your Parked Car To Run Away When Another Car Catches Fire"
     }
   ],
   "slots": [
@@ -632,6 +638,7 @@
     "2026-12-11 19:30",
     "2026-12-11 21:00",
     "2026-12-11 21:30",
-    "2026-12-12 09:00"
+    "2026-12-12 09:00",
+    "2026-12-12 10:30"
   ]
 }
