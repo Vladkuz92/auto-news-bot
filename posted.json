@@ -599,6 +599,12 @@
       "link": "https://www.carscoops.com/2340189/hyundai-kia-car-run-away-fire/",
       "headline": "Ваш Hyundai сам утече, якщо поруч спалахне пожежа 🏃",
       "source_title": "Hyundai And Kia Want Your Parked Car To Run Away When Another Car Catches Fire"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://eauto.org.ua/news/101366-polshcha-hoche-zminiti-reyestraciyu-avto-zi-ssha-kitayu-ta-inshih-krajin-poza-yes",
+      "headline": "Польща готує нові правила для авто на українських номерах: реєстрація та податки",
+      "source_title": "Розмитнення авто з України в Польщі: вартість, податки та правила реєс... - Інститут досліджень авторинку"
     }
   ],
   "slots": [
@@ -639,6 +645,7 @@
     "2026-12-11 21:00",
     "2026-12-11 21:30",
     "2026-12-12 09:00",
-    "2026-12-12 10:30"
+    "2026-12-12 10:30",
+    "2026-12-12 12:00"
   ]
 }
