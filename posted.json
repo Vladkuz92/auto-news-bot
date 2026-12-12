@@ -611,6 +611,12 @@
       "link": "https://www.carscoops.com/2343144/vw-job-cuts-54000-severance-offer/",
       "headline": "Звільнитися з VW за €50 000? Німці виплачують щедрі бонуси 💸",
       "source_title": "Would You Quit Your Job For $54k? VW Hopes Thousands Of German Workers Will"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://electrek.co/2026/12/11/fully-electric-cars-just-outsold-ice-cars-in-china-over-12-months/",
+      "headline": "У Китаї електромобілі вперше обігнали авто з ДВЗ за продажами за рік",
+      "source_title": "Fully electric cars just outsold ICE cars in China over 12 months"
     }
   ],
   "slots": [
@@ -653,6 +659,7 @@
     "2026-12-12 09:00",
     "2026-12-12 10:30",
     "2026-12-12 12:00",
-    "2026-12-12 13:30"
+    "2026-12-12 13:30",
+    "2026-12-12 15:00"
   ]
 }
