@@ -617,6 +617,12 @@
       "link": "https://electrek.co/2026/12/11/fully-electric-cars-just-outsold-ice-cars-in-china-over-12-months/",
       "headline": "У Китаї електромобілі вперше обігнали авто з ДВЗ за продажами за рік",
       "source_title": "Fully electric cars just outsold ICE cars in China over 12 months"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://www.carscoops.com/2344085/harley-davidson-livewire-bankruptcy/",
+      "headline": "Приїхали: бренд електробайків від Harley-Davidson збанкрутував ⚡",
+      "source_title": "Harley-Davidson's LiveWire Electric Bike Spinoff Goes Bankrupt"
     }
   ],
   "slots": [
@@ -660,6 +666,7 @@
     "2026-12-12 10:30",
     "2026-12-12 12:00",
     "2026-12-12 13:30",
-    "2026-12-12 15:00"
+    "2026-12-12 15:00",
+    "2026-12-12 16:30"
   ]
 }
