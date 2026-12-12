@@ -605,6 +605,12 @@
       "link": "https://eauto.org.ua/news/101366-polshcha-hoche-zminiti-reyestraciyu-avto-zi-ssha-kitayu-ta-inshih-krajin-poza-yes",
       "headline": "Польща готує нові правила для авто на українських номерах: реєстрація та податки",
       "source_title": "Розмитнення авто з України в Польщі: вартість, податки та правила реєс... - Інститут досліджень авторинку"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://www.carscoops.com/2343144/vw-job-cuts-54000-severance-offer/",
+      "headline": "Звільнитися з VW за €50 000? Німці виплачують щедрі бонуси 💸",
+      "source_title": "Would You Quit Your Job For $54k? VW Hopes Thousands Of German Workers Will"
     }
   ],
   "slots": [
@@ -646,6 +652,7 @@
     "2026-12-11 21:30",
     "2026-12-12 09:00",
     "2026-12-12 10:30",
-    "2026-12-12 12:00"
+    "2026-12-12 12:00",
+    "2026-12-12 13:30"
   ]
 }
