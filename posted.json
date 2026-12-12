@@ -581,6 +581,18 @@
       "link": "https://electrek.co/2026/12/11/tesla-cybercab-janky-test-dolls-milk-crates/",
       "headline": "Високі технології: як Tesla тестує безпілотники лялькою на ящику 📦",
       "source_title": "Tesla caught running janky Cybercab test with dolls on milk crates"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://www.caranddriver.com/news/a74678505/2027-ford-frontline-work-truck-teaser/",
+      "headline": "Ford анонсував новий бюджетний пікап Frontline для глобальних ринків",
+      "source_title": "Ford’s New Frontline Pickup Will Be a No-Frills Work Truck Sold Overseas"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://www.carscoops.com/2343371/ford-frontline/",
+      "headline": "",
+      "source_title": "Ford Working On New Global Affordable Work-Focused Truck Called Frontline"
     }
   ],
   "slots": [
@@ -619,6 +631,7 @@
     "2026-12-11 18:00",
     "2026-12-11 19:30",
     "2026-12-11 21:00",
-    "2026-12-11 21:30"
+    "2026-12-11 21:30",
+    "2026-12-12 09:00"
   ]
 }
