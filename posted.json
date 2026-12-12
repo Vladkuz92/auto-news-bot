@@ -623,6 +623,18 @@
       "link": "https://www.carscoops.com/2344085/harley-davidson-livewire-bankruptcy/",
       "headline": "Приїхали: бренд електробайків від Harley-Davidson збанкрутував ⚡",
       "source_title": "Harley-Davidson's LiveWire Electric Bike Spinoff Goes Bankrupt"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://insideevs.com/news/818636/rivian-autonomy-day-all-announcements/",
+      "headline": "Rivian представив аналог Tesla FSD за $49.99 на місяць під час Autonomy Day",
+      "source_title": "Rivian Had Its Big Autonomy Day. Here's What We Learned"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://electrek.co/2026/12/11/podcast-rivian-autonomy-lucid-gravity-gt-s-tesla-spacex-merger-fails-and-more/",
+      "headline": "",
+      "source_title": "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX merger fails, and more"
     }
   ],
   "slots": [
@@ -667,6 +679,7 @@
     "2026-12-12 12:00",
     "2026-12-12 13:30",
     "2026-12-12 15:00",
-    "2026-12-12 16:30"
+    "2026-12-12 16:30",
+    "2026-12-12 18:00"
   ]
 }
