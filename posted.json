@@ -641,6 +641,12 @@
       "link": "https://www.carscoops.com/2343919/mclaren-f1-race-car-auction/",
       "headline": "Купити болід за $9 мільйонів, якого ще навіть не існує? Легко! 🏎️",
       "source_title": "Someone Just Paid $9 Million To Get One Of McLaren's 2027 F1 Race Cars"
+    },
+    {
+      "date": "2026-12-12",
+      "link": "https://carnewschina.com/2026/12/12/china-summons-gm-over-proposed-us-ban-on-chinese-cars/",
+      "headline": "Міністерство торгівлі Китаю викликало GM через можливу заборону китайських авто в США",
+      "source_title": "China summons GM over proposed US ban on Chinese cars"
     }
   ],
   "slots": [
@@ -687,6 +693,7 @@
     "2026-12-12 15:00",
     "2026-12-12 16:30",
     "2026-12-12 18:00",
-    "2026-12-12 19:30"
+    "2026-12-12 19:30",
+    "2026-12-12 21:00"
   ]
 }
