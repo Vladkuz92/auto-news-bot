@@ -743,6 +743,12 @@
       "link": "https://www.autoevolution.com/news/a-group-of-indonesian-engineers-create-the-fastest-electric-moped-ever-hits-186-mph-in-seconds-279817.html",
       "headline": "В Індонезії кастомний електричний мопед розігнали до 300 км/год",
       "source_title": "A Custom EV Garage Has Created the Fastest Electric Moped Ever – Hits 186 Mph in Seconds"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://carnewschina.com/2026/12/12/byd-delivers-its-150000th-car-in-the-uk-adding-50000-in-six-months/",
+      "headline": "BYD передала 150-тисячний автомобіль у Великій Британії",
+      "source_title": "BYD delivers its 150,000th car in the UK, adding 50,000 in six months"
     }
   ],
   "slots": [
@@ -799,6 +805,7 @@
     "2026-12-13 15:00",
     "2026-12-13 16:30",
     "2026-12-13 18:00",
-    "2026-12-13 19:30"
+    "2026-12-13 19:30",
+    "2026-12-13 21:00"
   ]
 }
