@@ -665,6 +665,18 @@
       "link": "https://www.carscoops.com/2344136/v8-ford-focus-rear-wheel-drive/",
       "headline": "",
       "source_title": "Do You Need A Rear-Wheel-Drive V8-Powered Ford Focus In Your Life?"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.autoevolution.com/news/android-auto-beta-program-now-open-for-everybody-as-major-update-officially-launched-279808.html",
+      "headline": "Google відкрила бета-програму Android Auto для всіх користувачів",
+      "source_title": "Android Auto Beta Program Now Open for Everybody As Major Update Officially Launched"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.autoevolution.com/news/google-starts-rolling-out-youtube-on-android-auto-279807.html",
+      "headline": "",
+      "source_title": "Google Starts Rolling Out YouTube on Android Auto"
     }
   ],
   "slots": [
@@ -713,6 +725,7 @@
     "2026-12-12 18:00",
     "2026-12-12 19:30",
     "2026-12-12 21:00",
-    "2026-12-12 21:30"
+    "2026-12-12 21:30",
+    "2026-12-13 09:00"
   ]
 }
