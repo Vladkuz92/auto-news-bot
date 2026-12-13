@@ -707,6 +707,24 @@
       "link": "https://www.thedrive.com/news/michael-schumacher-had-a-sneaky-workaround-to-drive-this-carrera-gt",
       "headline": "Контракт із Ferrari не завадив Шумахеру ганяти на Porsche 🤫",
       "source_title": "Michael Schumacher Had a Sneaky Workaround to Drive This Porsche Carrera GT"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.jalopnik.com/2341761/consumer-reports-hybrids-still-more-reliable-phev-ev/",
+      "headline": "Consumer Reports: гібриди виявилися надійнішими за електромобілі та плагін-гібриди",
+      "source_title": "Are Hybrids Still More Reliable Than PHEVs And EVs? Consumer Reports Has The Answer"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.jalopnik.com/2340864/10-least-reliable-cars-2027-consumer-reports-predictions/",
+      "headline": "",
+      "source_title": "These Are The 10 Least Reliable Cars For 2027 According To Consumer Reports' Predictions"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.carscoops.com/2337709/consumer-reports-most-reliable-car-vs-brand-subaru-toyota/",
+      "headline": "",
+      "source_title": "Consumer Reports' Most Reliable Car Isn't From The Most Reliable Brand"
     }
   ],
   "slots": [
@@ -759,6 +777,7 @@
     "2026-12-13 09:00",
     "2026-12-13 10:30",
     "2026-12-13 12:00",
-    "2026-12-13 13:30"
+    "2026-12-13 13:30",
+    "2026-12-13 15:00"
   ]
 }
