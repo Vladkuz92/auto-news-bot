@@ -701,6 +701,12 @@
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iQlhwNUFsZ0tKeXVKNmNJYm1rRzB3cFR6NHBsOC03c2hESWpjN01uSV9ON0lnV1FsalBnTVhZTjFGSW9WdlFhQ1E1RUJ1NXlhaEJVZFE1dzF2QdIBX0FVX3lxTFBsNWNjNmxWX0h4bkNKaWdUbDdwNkRRSmg5YU45SWdzem9RWnFlMGVfNHktUHhCNXAyRlduTTVNai1QNHQ1VUwzYmYtUGtkXzlJVEJwREdfM1FnU2lrdVVv?oc=5",
       "headline": "",
       "source_title": "Україна переходить на європейські митні правила: що зміниться для імпортерів та експортерів - Мінфін"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.thedrive.com/news/michael-schumacher-had-a-sneaky-workaround-to-drive-this-carrera-gt",
+      "headline": "Контракт із Ferrari не завадив Шумахеру ганяти на Porsche 🤫",
+      "source_title": "Michael Schumacher Had a Sneaky Workaround to Drive This Porsche Carrera GT"
     }
   ],
   "slots": [
@@ -752,6 +758,7 @@
     "2026-12-12 21:30",
     "2026-12-13 09:00",
     "2026-12-13 10:30",
-    "2026-12-13 12:00"
+    "2026-12-13 12:00",
+    "2026-12-13 13:30"
   ]
 }
