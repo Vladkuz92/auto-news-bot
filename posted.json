@@ -737,6 +737,12 @@
       "link": "https://www.autoevolution.com/news/90-year-old-bad-boy-bill-hits-832k-miles-in-his-1976-porsche-911-wouldn-t-trade-it-for-a-new-one-279821.html",
       "headline": "90-річний канадець проїхав понад 1,33 млн км на Porsche 911 Turbo 1976 року",
       "source_title": "90-Year-Old 'Bad Boy Bill' Hits 832k Miles in His 1976 Porsche 911, Wouldn't Trade It for a New One"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.autoevolution.com/news/a-group-of-indonesian-engineers-create-the-fastest-electric-moped-ever-hits-186-mph-in-seconds-279817.html",
+      "headline": "В Індонезії кастомний електричний мопед розігнали до 300 км/год",
+      "source_title": "A Custom EV Garage Has Created the Fastest Electric Moped Ever – Hits 186 Mph in Seconds"
     }
   ],
   "slots": [
@@ -792,6 +798,7 @@
     "2026-12-13 13:30",
     "2026-12-13 15:00",
     "2026-12-13 16:30",
-    "2026-12-13 18:00"
+    "2026-12-13 18:00",
+    "2026-12-13 19:30"
   ]
 }
