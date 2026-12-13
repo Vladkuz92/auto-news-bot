@@ -749,6 +749,12 @@
       "link": "https://carnewschina.com/2026/12/12/byd-delivers-its-150000th-car-in-the-uk-adding-50000-in-six-months/",
       "headline": "BYD передала 150-тисячний автомобіль у Великій Британії",
       "source_title": "BYD delivers its 150,000th car in the UK, adding 50,000 in six months"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.motor1.com/news/818571/dodge-challenger-hellcat-dune-jump/",
+      "headline": "Dodge Challenger Hellcat стрибнув на 65 футів через дюну та продовжив рух",
+      "source_title": "This Dodge Challenger Hellcat Flew 65 Feet Through the Air. It Somehow Survived"
     }
   ],
   "slots": [
@@ -806,6 +812,7 @@
     "2026-12-13 16:30",
     "2026-12-13 18:00",
     "2026-12-13 19:30",
-    "2026-12-13 21:00"
+    "2026-12-13 21:00",
+    "2026-12-13 21:30"
   ]
 }
