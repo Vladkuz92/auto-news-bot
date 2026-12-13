@@ -725,6 +725,12 @@
       "link": "https://www.carscoops.com/2337709/consumer-reports-most-reliable-car-vs-brand-subaru-toyota/",
       "headline": "",
       "source_title": "Consumer Reports' Most Reliable Car Isn't From The Most Reliable Brand"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://www.jalopnik.com/2343804/driver-trapped-log-truck-cargo/",
+      "headline": "Водій Volkswagen Golf R провів 96 хвилин під колодами лісовоза у США",
+      "source_title": "Driver Trapped For Over 90 Minutes After Log Truck's Cargo Crushes Golf R"
     }
   ],
   "slots": [
@@ -778,6 +784,7 @@
     "2026-12-13 10:30",
     "2026-12-13 12:00",
     "2026-12-13 13:30",
-    "2026-12-13 15:00"
+    "2026-12-13 15:00",
+    "2026-12-13 16:30"
   ]
 }
