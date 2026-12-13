@@ -677,6 +677,12 @@
       "link": "https://www.autoevolution.com/news/google-starts-rolling-out-youtube-on-android-auto-279807.html",
       "headline": "",
       "source_title": "Google Starts Rolling Out YouTube on Android Auto"
+    },
+    {
+      "date": "2026-12-13",
+      "link": "https://carnewschina.com/2026/12/13/lynk-co-900l-launched-in-china-with-979-hp-at-43390-usd/",
+      "headline": "Майже 1000 сил за $43 тисячі: у Китаї вийшов новий гібрид 🤯",
+      "source_title": "Lynk & Co 900L launched in China with 979 hp at 43,390 USD"
     }
   ],
   "slots": [
@@ -726,6 +732,7 @@
     "2026-12-12 19:30",
     "2026-12-12 21:00",
     "2026-12-12 21:30",
-    "2026-12-13 09:00"
+    "2026-12-13 09:00",
+    "2026-12-13 10:30"
   ]
 }
