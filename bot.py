@@ -22,11 +22,13 @@ import os
 import re
 import sys
 import time
-from urllib.parse import quote_plus
+from io import BytesIO
+from urllib.parse import quote_plus, urljoin
 from zoneinfo import ZoneInfo
 
 import feedparser
 import requests
+from PIL import Image
 
 # ----------------------------- НАСТРОЙКИ -----------------------------
 
@@ -323,26 +325,67 @@ def already_posted(item_title, link, state):
                for p in recent_posted(state))
 
 
+IMG_ATTR_RE = re.compile(r'(?:src|data-src|data-lazy-src|data-original)=["\']([^"\']+)["\']', re.I)
+SRCSET_RE = re.compile(r'(?:srcset|data-srcset)=["\']([^"\']+)["\']', re.I)
+BAD_IMG_WORDS = re.compile(r"logo|icon|avatar|sprite|favicon|placeholder|blank|pixel|banner|badge|author|"
+                           r"emoji|gravatar|doubleclick|/ads?/|advert|tracking|spacer|\.svg|\.gif", re.I)
+
+
+def _best_from_srcset(srcset):
+    """Из srcset берём самый большой вариант картинки."""
+    best, best_w = "", -1
+    for part in srcset.split(","):
+        bits = part.strip().split()
+        if not bits:
+            continue
+        w = int(re.sub(r"\D", "", bits[1]) or 0) if len(bits) > 1 else 0
+        if w > best_w:
+            best, best_w = bits[0], w
+    return best
+
+
+def article_image_urls(page, url):
+    """Все кандидаты в картинки статьи: og:image, JSON-LD, фото внутри текста статьи и её галереи."""
+    found = []
+    for prop in ("og:image", "twitter:image"):
+        for pattern in (rf'<meta[^>]+(?:property|name)=["\']{prop}(?::url)?["\'][^>]+content=["\']([^"\']+)',
+                        rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}(?::url)?["\']'):
+            found += re.findall(pattern, page, re.I)
+    for block in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page):
+        found += re.findall(r'"(?:url|contentUrl)"\s*:\s*"(https?://[^"]+\.(?:jpe?g|png|webp)[^"]*)"', block, re.I)
+    body = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", page)
+    article = re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
+    for tag in re.findall(r"(?is)<img\b[^>]*>|<source\b[^>]*>", article.group(1) if article else body):
+        w = re.search(r'width=["\']?(\d+)', tag)
+        if w and int(w.group(1)) < 400:
+            continue
+        srcset = SRCSET_RE.search(tag)
+        if srcset:
+            found.append(_best_from_srcset(srcset.group(1)))
+        else:
+            found += IMG_ATTR_RE.findall(tag)[:1]
+    out, seen = [], set()
+    for u in found:
+        u = urljoin(url, html.unescape(u.strip()))
+        key = re.sub(r"\?.*$", "", u).lower()
+        if not u.startswith("http") or BAD_IMG_WORDS.search(u) or u.startswith("data:") or key in seen:
+            continue
+        seen.add(key)
+        out.append(u)
+    return out
+
+
 def load_article(url):
-    """Открывает статью: возвращает (полный текст, картинка og:image)."""
+    """Открывает статью: возвращает (полный текст, список адресов картинок)."""
     try:
         r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
         r.raise_for_status()
-        page = r.text[:800000]
+        page = r.text[:1500000]
     except Exception as e:
         print(f"[!] Не удалось открыть статью: {e}")
-        return "", ""
+        return "", []
 
-    image = ""
-    for prop in ("og:image", "twitter:image"):
-        for pattern in (rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]+content=["\']([^"\']+)',
-                        rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']{prop}["\']'):
-            found = re.search(pattern, page, re.I)
-            if found and found.group(1).startswith("http"):
-                image = html.unescape(found.group(1))
-                break
-        if image:
-            break
+    images = article_image_urls(page, r.url)
 
     body = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|aside|form)[^>]*>.*?</\1>", " ", page)
     article = re.search(r"(?is)<article[^>]*>(.*?)</article>", body)
@@ -351,7 +394,58 @@ def load_article(url):
     paragraphs = [clean_text(p, 2000) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", body)]
     paragraphs = [p for p in paragraphs if len(p) > 40]
     text = "\n".join(paragraphs)[:ARTICLE_CHARS]
-    return text, image
+    return text, images
+
+
+# ----------------------------- КАРТИНКИ (3 фото к посту, с 14.12.2026) -----------------------------
+
+PHOTOS_PER_POST = 3
+MIN_PHOTO_WIDTH = 500    # меньше — это значки, логотипы, превью
+MIN_PHOTO_HEIGHT = 280
+MAX_PHOTO_CANDIDATES = 12
+
+
+def _tiny_hash(img):
+    """Отпечаток картинки 8×8 — чтобы не взять одно и то же фото в двух размерах."""
+    small = img.convert("L").resize((8, 8))
+    px = list(small.getdata())
+    avg = sum(px) / len(px)
+    return sum(1 << i for i, v in enumerate(px) if v > avg)
+
+
+def download_photos(urls, limit=PHOTOS_PER_POST):
+    """Скачивает картинки, отсеивает мелкие и одинаковые, перекодирует в JPEG.
+    Возвращает список (адрес, байты JPEG)."""
+    photos, hashes = [], []
+    for url in urls[:MAX_PHOTO_CANDIDATES]:
+        if len(photos) >= limit:
+            break
+        try:
+            r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
+            r.raise_for_status()
+            if len(r.content) > 15_000_000:
+                continue
+            img = Image.open(BytesIO(r.content))
+            img.load()
+        except Exception as e:
+            print(f"[..] Картинка пропущена ({url[:80]}): {e}")
+            continue
+        w, h = img.size
+        if w < MIN_PHOTO_WIDTH or h < MIN_PHOTO_HEIGHT or w > 4 * h or h > 3 * w:
+            print(f"[..] Картинка пропущена — размер {w}×{h}: {url[:80]}")
+            continue
+        fp = _tiny_hash(img)
+        if any(bin(fp ^ other).count("1") <= 6 for other in hashes):
+            print(f"[..] Картинка пропущена — повтор: {url[:80]}")
+            continue
+        if max(w, h) > 2560:
+            img.thumbnail((2560, 2560))
+        out = BytesIO()
+        img.convert("RGB").save(out, "JPEG", quality=88)
+        hashes.append(fp)
+        photos.append((url, out.getvalue()))
+        print(f"[ok] Фото {len(photos)}: {w}×{h} {url[:100]}")
+    return photos
 
 
 # ----------------------------- GEMINI -----------------------------
@@ -521,11 +615,12 @@ STYLE_RULES = """ПРАВИЛА СТИЛЮ (обов'язково):
 
 NEWS_TASK = """Напиши пост {lang} з двох частин:
 1) "news" — сама новина СУХОЮ, ОФІЦІЙНОЮ мовою, як в інформаційному агентстві:
-   2-4 речення, лише факти — що сталося, хто, коли, які цифри (ціна, потужність, запас ходу тощо). Без емоцій і оцінок.
+   2-3 речення, лише факти — що сталося, хто, коли, які цифри (ціна, потужність, запас ходу тощо). Без емоцій і оцінок.
 2) "discussion" — спокійне пояснення простою мовою:
-   2 короткі абзаци (розділи їх порожнім рядком), 4-6 речень разом — що ця новина
+   2 короткі абзаци (розділи їх порожнім рядком), 3-4 речення разом — що ця новина
    означає для звичайних водіїв і покупців авто, на що звернути увагу.
    Не давай прямих порад «купуй/продавай» і не рекламуй конкретні магазини.
+ДОВЖИНА: "news" і "discussion" разом - НЕ БІЛЬШЕ 700 символів (пост іде підписом до фото, ліміт Telegram).
 """ + STYLE_RULES + """
 Поверни ТІЛЬКИ JSON такого вигляду:
 {{
@@ -540,8 +635,9 @@ LIVELY_TASK = """Напиши КОРОТКИЙ пост {lang} — як реда
 що спокійно розповідає підписникам яскраву новину.
 Формат:
 - заголовок — просто зміст події, без емодзі;
-- далі 3-5 коротких абзаців по 1-2 речення, розділених порожнім рядком:
-  суть простими словами, важливі деталі, що це означає для читачів.
+- далі 3-4 коротких абзаци по 1-2 речення, розділених порожнім рядком:
+  суть простими словами, важливі деталі, що це означає для читачів;
+- ДОВЖИНА "body" - НЕ БІЛЬШЕ 650 символів (пост іде підписом до фото, ліміт Telegram).
 Без хештегів у самому тексті, без посилань, без реклами.
 Не копіюй чужі пости — пиши своїми словами.
 """ + STYLE_RULES + """
@@ -605,13 +701,23 @@ def tag_line(hashtags):
     return " ".join(out)
 
 
-def format_post(choice, item, style="news"):
-    esc = lambda s: html.escape(str(s or "").strip())
+CAPTION_LIMIT = 1024  # лимит Telegram для подписи к фото и альбому
+
+
+def tg_len(text_html):
+    """Сколько символов Telegram насчитает в подписи (без HTML-тегов, эмодзи = 2)."""
+    plain = html.unescape(re.sub(r"<[^>]+>", "", text_html))
+    return len(plain.encode("utf-16-le")) // 2
+
+
+def _build_post(choice, item, style):
+    esc = lambda s: html.escape(str(s or "").strip().replace("—", "-").replace("–", "-"))
     tags = tag_line(choice.get("hashtags"))
+    headline = f"<b>{esc(EMOJI_RE.sub('', str(choice.get('headline') or '')))}</b>"
     if style == "lively":
-        return f"<b>{esc(EMOJI_RE.sub('', str(choice.get('headline') or '')))}</b>\n\n{esc(choice.get('body'))}\n\n{esc(tags)}"
+        return f"{headline}\n\n{esc(choice.get('body'))}\n\n{esc(tags)}"
     parts = [
-        f"<b>{esc(EMOJI_RE.sub('', str(choice.get('headline') or '')))}</b>",
+        headline,
         esc(choice.get("news")),
         esc(choice.get('discussion')) if str(choice.get("discussion") or "").strip() else "",
         f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>',
@@ -620,21 +726,59 @@ def format_post(choice, item, style="news"):
     return "\n\n".join(p for p in parts if p)
 
 
-def send_to_telegram(text, image=""):
-    """Картинка показывается НАД текстом; превью-баннер сайта не показывается."""
-    if image:
-        preview = {"url": image, "show_above_text": True, "prefer_large_media": True}
-    else:
-        preview = {"is_disabled": True}
-    payload = {"chat_id": TELEGRAM_CHANNEL, "text": text, "parse_mode": "HTML",
-               "link_preview_options": preview}
-    data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
-                         json=payload, timeout=30).json()
-    if not data.get("ok") and image:
-        print(f"[!] С картинкой не получилось ({data.get('description')}), отправляю без неё")
-        payload["link_preview_options"] = {"is_disabled": True}
-        data = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage",
-                             json=payload, timeout=30).json()
+def _drop_last_sentence(text):
+    """Убирает последнее предложение (или последний пустой абзац)."""
+    text = str(text or "").rstrip()
+    cut = max(text.rfind(". ", 0, len(text) - 1), text.rfind(".\n", 0, len(text) - 1),
+              text.rfind("\n\n"))
+    return text[:cut + 1].rstrip() if cut > 0 else ""
+
+
+def format_post(choice, item, style="news"):
+    """Собирает пост; если длиннее 1024 символов — подрезает целыми предложениями
+    (сначала пояснение/текст, потом сухую новость). Заголовок, ссылка и теги остаются."""
+    choice = dict(choice)
+    text = _build_post(choice, item, style)
+    order = ["body"] if style == "lively" else ["discussion", "news"]
+    for field in order:
+        while tg_len(text) > CAPTION_LIMIT and str(choice.get(field) or "").strip():
+            choice[field] = _drop_last_sentence(choice[field])
+            text = _build_post(choice, item, style)
+    if tg_len(text) > CAPTION_LIMIT:  # крайний случай: укоротить заголовок
+        choice["headline"] = str(choice.get("headline") or "")[:60]
+        text = _build_post(choice, item, style)
+    return text
+
+
+def _tg(method, **kwargs):
+    return requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/{method}", timeout=90, **kwargs).json()
+
+
+def send_to_telegram(text, photos):
+    """2-3 фото — альбом с подписью; 1 фото — фото с подписью; без фото — просто текст.
+    Если Telegram отказал — пробуем проще: одно фото, потом только текст."""
+    attempts = []
+    if len(photos) >= 2:
+        attempts.append(photos)
+    if photos:
+        attempts.append(photos[:1])
+    attempts.append([])
+    data = {}
+    for group in attempts:
+        if len(group) >= 2:
+            media = [{"type": "photo", "media": f"attach://p{i}"} for i in range(len(group))]
+            media[0].update(caption=text, parse_mode="HTML")
+            data = _tg("sendMediaGroup", data={"chat_id": TELEGRAM_CHANNEL, "media": json.dumps(media)},
+                       files={f"p{i}": (f"p{i}.jpg", b, "image/jpeg") for i, (_, b) in enumerate(group)})
+        elif group:
+            data = _tg("sendPhoto", data={"chat_id": TELEGRAM_CHANNEL, "caption": text, "parse_mode": "HTML"},
+                       files={"photo": ("p0.jpg", group[0][1], "image/jpeg")})
+        else:
+            data = _tg("sendMessage", json={"chat_id": TELEGRAM_CHANNEL, "text": text, "parse_mode": "HTML",
+                                            "link_preview_options": {"is_disabled": True}})
+        if data.get("ok"):
+            break
+        print(f"[!] Telegram отказал ({len(group)} фото): {data.get('description')} — пробую проще")
     if not data.get("ok"):
         raise RuntimeError(f"Telegram ответил ошибкой: {data}")
     print("[ok] Пост опубликован в канале")
@@ -643,14 +787,17 @@ def send_to_telegram(text, image=""):
 EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D\u2B00-\u2BFF]+")
 
 
-def publish(text, image):
-    text = text.replace("—", "-").replace("–", "-")  # длинное тире → дефис (правило 13.12.2026)
+def publish(text, photos):
+    # длинное тире → дефис (правило 13.12.2026) — уже сделано в format_post
     print("\n----- ПОСТ -----\n" + text + "\n----------------\n")
-    print(f"[ok] Картинка: {image or 'нет'}")
+    print(f"[ok] Длина подписи: {tg_len(text)} из {CAPTION_LIMIT}")
+    print(f"[ok] Фото к посту: {len(photos)}")
+    for url, _ in photos:
+        print(f"     {url}")
     if DRY_RUN:
         print("DRY_RUN: в Telegram не отправляем.")
         return False
-    send_to_telegram(text, image)
+    send_to_telegram(text, photos)
     return True
 
 
@@ -723,11 +870,11 @@ def main():
             return choose(pool, kind, retry=True)
         related = [pool[j] for j in pick.get("related", [])
                    if isinstance(j, int) and 0 <= j < len(pool) and j != index]
-        text, page_image = load_article(item["link"])
+        text, page_images = load_article(item["link"])
         if len(text) < 300 and len(item.get("rss_text", "")) > len(text):
             text = item["rss_text"]
         print(f"[ok] Текст статьи: {len(text)} символов")
-        return item, related, text, page_image
+        return item, related, text, page_images
 
     try:
         chosen = None
@@ -750,7 +897,7 @@ def main():
                 print("Новых новостей не нашлось — пропускаем этот раз.")
                 return
             chosen = choose(items, style)
-        item, related, article_text, page_image = chosen
+        item, related, article_text, page_images = chosen
 
         choice = ask_gemini(write_prompt(item, related, article_text, style),
                             "body" if style == "lively" else "news")
@@ -760,8 +907,9 @@ def main():
         return
 
     text = format_post(choice, item, style)
-    image = item.get("image") or page_image
-    if not publish(text, image):
+    candidates = ([item["image"]] if item.get("image") else []) + page_images
+    photos = download_photos(candidates)
+    if not publish(text, photos):
         return
 
     today = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
