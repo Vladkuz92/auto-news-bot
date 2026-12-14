@@ -797,6 +797,12 @@
       "link": "https://www.motor1.com/news/818672/german-politican-cybertruck-goverment-vehicle/",
       "headline": "У Німеччині політик хоче додати Tesla Cybertruck до урядового автопарку",
       "source_title": "German Politician Wants Tesla Cybertruck As Government Vehicle Despite Road-Legal Issues"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://eauto.org.ua/news/101359-elektromobili-vpershe-viperedili-gibridi-u-franciji",
+      "headline": "Ринок електромобілів Франції зріс та створює перспективи для імпорту в Україну",
+      "source_title": "Ринок електромобілів Франції у листопаді 2026 року та перспективи імпорту в Україну - Інститут досліджень авторинку"
     }
   ],
   "slots": [
@@ -857,6 +863,7 @@
     "2026-12-13 21:00",
     "2026-12-13 21:30",
     "2026-12-14 09:00",
-    "2026-12-14 10:30"
+    "2026-12-14 10:30",
+    "2026-12-14 12:00"
   ]
 }
