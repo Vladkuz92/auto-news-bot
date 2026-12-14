@@ -815,10 +815,21 @@
       "link": "https://electrek.co/2026/12/14/faraday-future-exits-ev-manufacturing-sells-car-business/",
       "headline": "Faraday Future закриває автобізнес після 4 млрд доларів інвестицій",
       "source_title": "Faraday Future calls it quits on EVs after $4 billion, tries to sell car business"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.carscoops.com/2345660/2028-bmw-m3-electric-debut-ces/",
+      "headline": "BMW представить електричний M3 на виставці CES 2027",
+      "source_title": "Electric BMW M3 To Debut At 2027 CES"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.autocar.co.uk/car-news/electric-cars/electric-bmw-m3-be-revealed-6-january",
+      "headline": "",
+      "source_title": "Electric BMW M3 to be revealed on 6 January"
     }
   ],
   "slots": [
-    "2026-12-07 09:00",
     "2026-12-07 13:30",
     "2026-12-07 21:00",
     "2026-12-07 21:30",
@@ -877,6 +888,7 @@
     "2026-12-14 10:30",
     "2026-12-14 12:00",
     "2026-12-14 13:30",
-    "2026-12-14 19:30"
+    "2026-12-14 19:30",
+    "2026-12-14 21:00"
   ]
 }
