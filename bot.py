@@ -512,6 +512,11 @@ def ask_gemini(prompt, required_field):
                 if r.status_code == 404:
                     models.remove(model)
                     raise LookupError(f"модель {model} недоступна")
+                if r.status_code == 429:
+                    # С 14.12.2026: лимит этой модели исчерпан — до конца запуска к ней не обращаемся,
+                    # чтобы не тратить попытки и время впустую.
+                    models.remove(model)
+                    raise LookupError(f"у модели {model} исчерпан лимит запросов — больше её не трогаем")
                 r.raise_for_status()
                 text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 text = re.sub(r"^```(?:json)?|```$", "", text.strip()).strip()
