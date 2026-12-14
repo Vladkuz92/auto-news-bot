@@ -827,10 +827,15 @@
       "link": "https://www.autocar.co.uk/car-news/electric-cars/electric-bmw-m3-be-revealed-6-january",
       "headline": "",
       "source_title": "Electric BMW M3 to be revealed on 6 January"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.motor1.com/news/818734/tesla-cybercab-cat-miami/",
+      "headline": "Tesla Cybercab зупинився через кота під час поїздки в Маямі",
+      "source_title": "Tesla Cybercab Gets Stumped By A Cat In Miami, Elon Musk Responds"
     }
   ],
   "slots": [
-    "2026-12-07 13:30",
     "2026-12-07 21:00",
     "2026-12-07 21:30",
     "2026-12-08 09:00",
@@ -889,6 +894,7 @@
     "2026-12-14 12:00",
     "2026-12-14 13:30",
     "2026-12-14 19:30",
-    "2026-12-14 21:00"
+    "2026-12-14 21:00",
+    "2026-12-14 21:30"
   ]
 }
