@@ -755,6 +755,42 @@
       "link": "https://www.motor1.com/news/818571/dodge-challenger-hellcat-dune-jump/",
       "headline": "Dodge Challenger Hellcat стрибнув на 65 футів через дюну та продовжив рух",
       "source_title": "This Dodge Challenger Hellcat Flew 65 Feet Through the Air. It Somehow Survived"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.thedrive.com/news/new-nissan-skyline-has-a-manual-rwd-and-r34-vibes-its-coming-to-america-as-an-infiniti",
+      "headline": "Nissan представила новий седан Skyline з двигуном V6 та механічною КПП",
+      "source_title": "The New Nissan Skyline Is Here: Manual, RWD, and R34 Vibes Mashed With Old-School Soul"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.caranddriver.com/photos/a74687379/2027-nissan-skyline-revealed-exterior-gallery/",
+      "headline": "",
+      "source_title": "See Exterior Photos of the New 2027 Nissan Skyline"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.caranddriver.com/news/a74687368/2027-nissan-skyline-revealed/",
+      "headline": "",
+      "source_title": "Nissan’s New Skyline Is Our First Look at Infiniti’s U.S.-Bound Sports Sedan"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.caranddriver.com/photos/a74687440/2027-nissan-skyline-revealed-interior-gallery/",
+      "headline": "",
+      "source_title": "See Interior Photos of the New 2027 Nissan Skyline"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.motor1.com/news/818662/2027-nissan-skyline-debut-livestream/",
+      "headline": "",
+      "source_title": "New Nissan Skyline Makes Its Debut: Livestream"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.autoevolution.com/news/all-new-2027-nissan-skyline-gets-virtually-compared-to-its-former-self-ahead-of-the-official-launch-279733.html",
+      "headline": "",
+      "source_title": "All-New 2027 Nissan Skyline Gets Virtually Compared to Its Former Self Ahead of the Official Launch"
     }
   ],
   "slots": [
@@ -813,6 +849,7 @@
     "2026-12-13 18:00",
     "2026-12-13 19:30",
     "2026-12-13 21:00",
-    "2026-12-13 21:30"
+    "2026-12-13 21:30",
+    "2026-12-14 09:00"
   ]
 }
