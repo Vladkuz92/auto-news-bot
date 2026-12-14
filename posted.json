@@ -809,10 +809,15 @@
       "link": "https://insideevs.com/news/818738/fiat-topolino-2026-recall-door-open/",
       "headline": "У США відкликають Fiat Topolino через двері, що можуть відчинятися на ходу",
       "source_title": "The Fiat Topolino’s Doors May Open While Driving, And There’s No Fix Yet"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://electrek.co/2026/12/14/faraday-future-exits-ev-manufacturing-sells-car-business/",
+      "headline": "Faraday Future закриває автобізнес після 4 млрд доларів інвестицій",
+      "source_title": "Faraday Future calls it quits on EVs after $4 billion, tries to sell car business"
     }
   ],
   "slots": [
-    "2026-12-06 19:13 manual",
     "2026-12-07 09:00",
     "2026-12-07 13:30",
     "2026-12-07 21:00",
@@ -871,6 +876,7 @@
     "2026-12-14 09:00",
     "2026-12-14 10:30",
     "2026-12-14 12:00",
-    "2026-12-14 13:30"
+    "2026-12-14 13:30",
+    "2026-12-14 19:30"
   ]
 }
