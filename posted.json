@@ -803,6 +803,12 @@
       "link": "https://eauto.org.ua/news/101359-elektromobili-vpershe-viperedili-gibridi-u-franciji",
       "headline": "Ринок електромобілів Франції зріс та створює перспективи для імпорту в Україну",
       "source_title": "Ринок електромобілів Франції у листопаді 2026 року та перспективи імпорту в Україну - Інститут досліджень авторинку"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://insideevs.com/news/818738/fiat-topolino-2026-recall-door-open/",
+      "headline": "У США відкликають Fiat Topolino через двері, що можуть відчинятися на ходу",
+      "source_title": "The Fiat Topolino’s Doors May Open While Driving, And There’s No Fix Yet"
     }
   ],
   "slots": [
@@ -864,6 +870,7 @@
     "2026-12-13 21:30",
     "2026-12-14 09:00",
     "2026-12-14 10:30",
-    "2026-12-14 12:00"
+    "2026-12-14 12:00",
+    "2026-12-14 13:30"
   ]
 }
