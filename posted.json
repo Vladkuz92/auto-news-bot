@@ -791,6 +791,12 @@
       "link": "https://www.autoevolution.com/news/all-new-2027-nissan-skyline-gets-virtually-compared-to-its-former-self-ahead-of-the-official-launch-279733.html",
       "headline": "",
       "source_title": "All-New 2027 Nissan Skyline Gets Virtually Compared to Its Former Self Ahead of the Official Launch"
+    },
+    {
+      "date": "2026-12-14",
+      "link": "https://www.motor1.com/news/818672/german-politican-cybertruck-goverment-vehicle/",
+      "headline": "У Німеччині політик хоче додати Tesla Cybertruck до урядового автопарку",
+      "source_title": "German Politician Wants Tesla Cybertruck As Government Vehicle Despite Road-Legal Issues"
     }
   ],
   "slots": [
@@ -850,6 +856,7 @@
     "2026-12-13 19:30",
     "2026-12-13 21:00",
     "2026-12-13 21:30",
-    "2026-12-14 09:00"
+    "2026-12-14 09:00",
+    "2026-12-14 10:30"
   ]
 }
