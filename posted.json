@@ -911,10 +911,27 @@
       "link": "https://www.jalopnik.com/2346136/2028-mercedes-amg-glc53-ev-reveal-details-specs/",
       "headline": "",
       "source_title": "2028 Mercedes-AMG GLC53 EV Is Quicker Than An Aston Martin Vanquish With A Twin-Turbo V12"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.jalopnik.com/2346609/tesla-full-self-driving-legal-europe/",
+      "headline": "Tesla отримала дозвіл на використання системи автопілота в Європі",
+      "source_title": "Tesla FSD Is Now Legal In Europe"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/tesla-wins-eu-approval-hands-free-driving-after-name-change",
+      "headline": "",
+      "source_title": "Tesla wins EU approval for hands-free driving after name change"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/",
+      "headline": "",
+      "source_title": "Tesla wins EU-wide approval vote for Assisted Driving, formerly ‘FSD’"
     }
   ],
   "slots": [
-    "2026-12-08 15:00",
     "2026-12-08 16:30",
     "2026-12-08 18:00",
     "2026-12-08 19:30",
@@ -973,7 +990,12 @@
     "2026-12-15 10:30",
     "2026-12-15 12:00",
     "2026-12-15 13:30",
-    "2026-12-15 15:00"
+    "2026-12-15 15:00",
+    "2026-12-15 16:30"
   ],
-  "photo_hashes": []
+  "photo_hashes": [
+    "553530228479",
+    "17994695023827935456",
+    "1695580596150046"
+  ]
 }
