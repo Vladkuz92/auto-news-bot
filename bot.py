@@ -330,7 +330,9 @@ def already_posted(item_title, link, state):
 IMG_ATTR_RE = re.compile(r'(?:src|data-src|data-lazy-src|data-original)=["\']([^"\']+)["\']', re.I)
 SRCSET_RE = re.compile(r'(?:srcset|data-srcset)=["\']([^"\']+)["\']', re.I)
 BAD_IMG_WORDS = re.compile(r"logo|icon|avatar|sprite|favicon|placeholder|blank|pixel|banner|badge|author|"
-                           r"emoji|gravatar|doubleclick|/ads?/|advert|tracking|spacer|\.svg|\.gif", re.I)
+                           r"emoji|gravatar|doubleclick|/ads?/|advert|tracking|spacer|\.svg|\.gif|"
+                           # с 15.12.2026: заглушки сайта (общая обложка для соцсетей) и вставки с чужих сайтов (фото автора)
+                           r"meta-image|default|fallback|share-image|og-image-default|/embed/", re.I)
 
 
 def _best_from_srcset(srcset):
@@ -405,6 +407,8 @@ PHOTOS_PER_POST = 3
 MIN_PHOTO_WIDTH = 500    # меньше — это значки, логотипы, превью
 MIN_PHOTO_HEIGHT = 280
 MAX_PHOTO_CANDIDATES = 12
+MIN_LANDSCAPE = 1.2      # с 15.12.2026: только горизонтальные фото (портреты авторов — квадратные/вертикальные)
+PHOTO_MEMORY = 150       # сколько отпечатков фото прошлых постов помнить (общие картинки сайта не повторяем)
 
 
 def _tiny_hash(img):
@@ -415,9 +419,14 @@ def _tiny_hash(img):
     return sum(1 << i for i, v in enumerate(px) if v > avg)
 
 
-def download_photos(urls, limit=PHOTOS_PER_POST):
-    """Скачивает картинки, отсеивает мелкие и одинаковые, перекодирует в JPEG.
-    Возвращает список (адрес, байты JPEG)."""
+def _same_photo(fp, hashes):
+    return any(bin(fp ^ int(other)).count("1") <= 6 for other in hashes)
+
+
+def download_photos(urls, used_hashes=(), limit=PHOTOS_PER_POST):
+    """Скачивает картинки, отсеивает мелкие, не горизонтальные, одинаковые и уже бывшие в прошлых постах,
+    перекодирует в JPEG. Возвращает список (адрес, байты JPEG, отпечаток).
+    Лучше меньше фото, чем чужие: если подходящее одно — в посте будет одно."""
     photos, hashes = [], []
     for url in urls[:MAX_PHOTO_CANDIDATES]:
         if len(photos) >= limit:
@@ -433,19 +442,22 @@ def download_photos(urls, limit=PHOTOS_PER_POST):
             print(f"[..] Картинка пропущена ({url[:80]}): {e}")
             continue
         w, h = img.size
-        if w < MIN_PHOTO_WIDTH or h < MIN_PHOTO_HEIGHT or w > 4 * h or h > 3 * w:
-            print(f"[..] Картинка пропущена — размер {w}×{h}: {url[:80]}")
+        if w < MIN_PHOTO_WIDTH or h < MIN_PHOTO_HEIGHT or w > 4 * h or w < MIN_LANDSCAPE * h:
+            print(f"[..] Картинка пропущена — размер {w}×{h} (нужна горизонтальная): {url[:80]}")
             continue
         fp = _tiny_hash(img)
-        if any(bin(fp ^ other).count("1") <= 6 for other in hashes):
+        if _same_photo(fp, hashes):
             print(f"[..] Картинка пропущена — повтор: {url[:80]}")
+            continue
+        if _same_photo(fp, used_hashes):
+            print(f"[..] Картинка пропущена — уже была в прошлых постах (общая картинка сайта): {url[:80]}")
             continue
         if max(w, h) > 2560:
             img.thumbnail((2560, 2560))
         out = BytesIO()
         img.convert("RGB").save(out, "JPEG", quality=88)
         hashes.append(fp)
-        photos.append((url, out.getvalue()))
+        photos.append((url, out.getvalue(), fp))
         print(f"[ok] Фото {len(photos)}: {w}×{h} {url[:100]}")
     return photos
 
@@ -783,7 +795,7 @@ def send_to_telegram(text, photos):
             media = [{"type": "photo", "media": f"attach://p{i}"} for i in range(len(group))]
             media[0].update(caption=text, parse_mode="HTML")
             data = _tg("sendMediaGroup", data={"chat_id": TELEGRAM_CHANNEL, "media": json.dumps(media)},
-                       files={f"p{i}": (f"p{i}.jpg", b, "image/jpeg") for i, (_, b) in enumerate(group)})
+                       files={f"p{i}": (f"p{i}.jpg", b, "image/jpeg") for i, (_, b, _h) in enumerate(group)})
         elif group:
             data = _tg("sendPhoto", data={"chat_id": TELEGRAM_CHANNEL, "caption": text, "parse_mode": "HTML"},
                        files={"photo": ("p0.jpg", group[0][1], "image/jpeg")})
@@ -806,7 +818,7 @@ def publish(text, photos):
     print("\n----- ПОСТ -----\n" + text + "\n----------------\n")
     print(f"[ok] Длина подписи: {tg_len(text)} из {CAPTION_LIMIT}")
     print(f"[ok] Фото к посту: {len(photos)}")
-    for url, _ in photos:
+    for url, _b, _h in photos:
         print(f"     {url}")
     if DRY_RUN:
         print("DRY_RUN: в Telegram не отправляем.")
@@ -922,7 +934,7 @@ def main():
 
     text = format_post(choice, item, style)
     candidates = ([item["image"]] if item.get("image") else []) + page_images
-    photos = download_photos(candidates)
+    photos = download_photos(candidates, state.get("photo_hashes", []))
     if not publish(text, photos):
         return
 
@@ -935,6 +947,7 @@ def main():
             "source_title": it["title"],
         })
     state["slots"].append(slot)
+    state["photo_hashes"] = (state.get("photo_hashes", []) + [str(fp) for _, _, fp in photos])[-PHOTO_MEMORY:]
     save_state(state)
 
 
