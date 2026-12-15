@@ -983,10 +983,15 @@
       "link": "https://insideevs.com/news/818952/rivian-r2-premium-trim-avaialble/",
       "headline": "",
       "source_title": "Rivian Opens Orders For The Cheaper, Longer-Range R2"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.thedrive.com/news/toyota-finally-recalls-122k-tundra-and-sequoia-hybrids-over-v6-main-bearing-failures",
+      "headline": "Toyota відкликає 122 тисячі гібридів Tundra та Sequoia через двигун V6",
+      "source_title": "Toyota Finally Recalls 122K Tundra and Sequoia Hybrids Over V6 Main Bearing Failures"
     }
   ],
   "slots": [
-    "2026-12-08 21:00",
     "2026-12-08 21:30",
     "2026-12-09 09:00",
     "2026-12-09 10:30",
@@ -1045,7 +1050,8 @@
     "2026-12-15 16:30",
     "2026-12-15 18:00",
     "2026-12-15 19:30",
-    "2026-12-15 21:00"
+    "2026-12-15 21:00",
+    "2026-12-15 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1053,6 +1059,7 @@
     "1695580596150046",
     "18414940706348274018",
     "18420003953006350343",
-    "251758014037147"
+    "251758014037147",
+    "18438160740625689600"
   ]
 }
