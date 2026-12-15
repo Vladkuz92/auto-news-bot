@@ -833,10 +833,27 @@
       "link": "https://www.motor1.com/news/818734/tesla-cybercab-cat-miami/",
       "headline": "Tesla Cybercab зупинився через кота під час поїздки в Маямі",
       "source_title": "Tesla Cybercab Gets Stumped By A Cat In Miami, Elon Musk Responds"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.carscoops.com/2346212/stellantis-idle-9-plants/",
+      "headline": "Stellantis зупинить 9 заводів у Північній Америці через надлишок авто",
+      "source_title": "Stellantis Idling 9 Plants To Help Reduce Inventory"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autoevolution.com/news/stellantis-north-america-to-idle-nine-vehicle-assembly-plants-during-q1-2027-279895.html",
+      "headline": "",
+      "source_title": "Stellantis North America To Idle Nine Vehicle Assembly Plants During Q1 2027"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.thedrive.com/news/chrysler-dodge-jeep-and-ram-will-pause-production-in-january-due-to-oversupply",
+      "headline": "",
+      "source_title": "Chrysler, Dodge, Jeep, and Ram Will Pause Production in January Due to Oversupply"
     }
   ],
   "slots": [
-    "2026-12-07 21:00",
     "2026-12-07 21:30",
     "2026-12-08 09:00",
     "2026-12-08 10:30",
@@ -895,6 +912,7 @@
     "2026-12-14 13:30",
     "2026-12-14 19:30",
     "2026-12-14 21:00",
-    "2026-12-14 21:30"
+    "2026-12-14 21:30",
+    "2026-12-15 09:00"
   ]
 }
