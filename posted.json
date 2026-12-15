@@ -851,10 +851,15 @@
       "link": "https://www.thedrive.com/news/chrysler-dodge-jeep-and-ram-will-pause-production-in-january-due-to-oversupply",
       "headline": "",
       "source_title": "Chrysler, Dodge, Jeep, and Ram Will Pause Production in January Due to Oversupply"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.carscoops.com/2344711/nyc-audi-a6-1200-speeding-tickets/",
+      "headline": "У Нью-Йорку водій Audi A6 отримав понад 1100 штрафів і зберіг права",
+      "source_title": "Bafflingly, New York City Man With Nearly 1,200 Speeding Tickets Still Has License And Car"
     }
   ],
   "slots": [
-    "2026-12-07 21:30",
     "2026-12-08 09:00",
     "2026-12-08 10:30",
     "2026-12-08 13:30",
@@ -913,6 +918,7 @@
     "2026-12-14 19:30",
     "2026-12-14 21:00",
     "2026-12-14 21:30",
-    "2026-12-15 09:00"
+    "2026-12-15 09:00",
+    "2026-12-15 10:30"
   ]
 }
