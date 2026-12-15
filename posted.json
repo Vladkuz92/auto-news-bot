@@ -869,10 +869,51 @@
       "link": "https://www.jalopnik.com/2345967/ford-replacing-carbon-monoxide-leaking-parts-owners-open-windows-self-tests/",
       "headline": "Ford тимчасово міняє дефектні деталі Bronco Sport та Escape на аналогічні",
       "source_title": "Ford Is Replacing Carbon Monoxide-Leaking Parts With The Same Faulty Components Because It Won't Have A Fix Until Next August, Telling Owners To Open Windows As They Turn To Self Tests"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autocar.co.uk/car-news/electric-cars/new-mercedes-amg-glc-53-electric-revealed-671bhp",
+      "headline": "Mercedes-AMG представила електричний SUV GLC 53 потужністю 671 к.с.",
+      "source_title": "New Mercedes-AMG GLC 53 Electric revealed with 671bhp"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autoevolution.com/news/all-electric-mercedes-amg-glc-53-is-here-you-can-make-it-sound-like-a-v6-279937.html",
+      "headline": "",
+      "source_title": "All-Electric Mercedes-AMG GLC 53 Is Here, You Can Make It Sound Like a V6"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.caranddriver.com/mercedes-amg/glc53-ev-2028",
+      "headline": "",
+      "source_title": "2028 Mercedes-AMG GLC53 EV"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.caranddriver.com/news/a74700480/2028-mercedes-amg-glc53-ev-revealed/",
+      "headline": "",
+      "source_title": "2028 Mercedes-AMG GLC53 EV Makes 671 HP and Fake Six-Cylinder Noises"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.caranddriver.com/photos/a74699625/2028-mercedes-amg-glc53-ev-revealed-exterior-gallery/",
+      "headline": "",
+      "source_title": "View Exterior Photos of the 2028 Mercedes-AMG GLC53 EV"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.caranddriver.com/photos/a74699626/2028-mercedes-amg-glc53-ev-revealed-interior-gallery/",
+      "headline": "",
+      "source_title": "View Interior Photos of the 2028 Mercedes-AMG GLC53 EV"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.jalopnik.com/2346136/2028-mercedes-amg-glc53-ev-reveal-details-specs/",
+      "headline": "",
+      "source_title": "2028 Mercedes-AMG GLC53 EV Is Quicker Than An Aston Martin Vanquish With A Twin-Turbo V12"
     }
   ],
   "slots": [
-    "2026-12-08 13:30",
     "2026-12-08 15:00",
     "2026-12-08 16:30",
     "2026-12-08 18:00",
@@ -931,6 +972,8 @@
     "2026-12-15 09:00",
     "2026-12-15 10:30",
     "2026-12-15 12:00",
-    "2026-12-15 13:30"
-  ]
+    "2026-12-15 13:30",
+    "2026-12-15 15:00"
+  ],
+  "photo_hashes": []
 }
