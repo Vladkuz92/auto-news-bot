@@ -929,10 +929,21 @@
       "link": "https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/",
       "headline": "",
       "source_title": "Tesla wins EU-wide approval vote for Assisted Driving, formerly ‘FSD’"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.thedrive.com/news/bmws-design-chief-of-18-years-is-retiring-tds",
+      "headline": "Adrian van Hooydonk йде з посади шеф-дизайнера BMW Group",
+      "source_title": "BMW’s Design Chief of 18 Years Is Retiring: TDS"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/van-hooydonk-be-replaced-bmw-group-design-boss-missoni",
+      "headline": "",
+      "source_title": "Van Hooydonk to be replaced as BMW Group design boss by Missoni"
     }
   ],
   "slots": [
-    "2026-12-08 16:30",
     "2026-12-08 18:00",
     "2026-12-08 19:30",
     "2026-12-08 21:00",
@@ -991,11 +1002,13 @@
     "2026-12-15 12:00",
     "2026-12-15 13:30",
     "2026-12-15 15:00",
-    "2026-12-15 16:30"
+    "2026-12-15 16:30",
+    "2026-12-15 18:00"
   ],
   "photo_hashes": [
     "553530228479",
     "17994695023827935456",
-    "1695580596150046"
+    "1695580596150046",
+    "18414940706348274018"
   ]
 }
