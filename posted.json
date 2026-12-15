@@ -941,10 +941,27 @@
       "link": "https://www.autocar.co.uk/car-news/new-cars/van-hooydonk-be-replaced-bmw-group-design-boss-missoni",
       "headline": "",
       "source_title": "Van Hooydonk to be replaced as BMW Group design boss by Missoni"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/microverdi-revealed-tiny-sub-%C2%A313k-4x4-suv-or-truck-bodies",
+      "headline": "Micro представила компактний позашляховик Microverdi",
+      "source_title": "Microverdi revealed as tiny, sub-£13k 4x4 with SUV or truck bodies"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.motor1.com/news/818924/microverdi-electric-suv-2028-price/",
+      "headline": "",
+      "source_title": "This Tiny Electric SUV Is Coming In 2028 For Under $18,000"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://insideevs.com/news/818868/microverdi-microlino-suv-official-specs-price/",
+      "headline": "",
+      "source_title": "The Microverdi Is Europe’s Tiny (And Cheap) Answer To The Slate Truck"
     }
   ],
   "slots": [
-    "2026-12-08 18:00",
     "2026-12-08 19:30",
     "2026-12-08 21:00",
     "2026-12-08 21:30",
@@ -1003,7 +1020,8 @@
     "2026-12-15 13:30",
     "2026-12-15 15:00",
     "2026-12-15 16:30",
-    "2026-12-15 18:00"
+    "2026-12-15 18:00",
+    "2026-12-15 19:30"
   ],
   "photo_hashes": [
     "553530228479",
