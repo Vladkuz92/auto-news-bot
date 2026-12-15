@@ -857,10 +857,15 @@
       "link": "https://www.carscoops.com/2344711/nyc-audi-a6-1200-speeding-tickets/",
       "headline": "У Нью-Йорку водій Audi A6 отримав понад 1100 штрафів і зберіг права",
       "source_title": "Bafflingly, New York City Man With Nearly 1,200 Speeding Tickets Still Has License And Car"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://yur-gazeta.com/publications/practice/inshe/nalezhniy-koristuvach-avto-shtraf-i-dtp-v-orendi-hto-platit-za-zakonom.html",
+      "headline": "Відповідальність за штрафи та ДТП при оренді авто за законом",
+      "source_title": "Належний користувач авто, штраф і ДТП в оренді: хто платить за законом - Юридична газета"
     }
   ],
   "slots": [
-    "2026-12-08 09:00",
     "2026-12-08 10:30",
     "2026-12-08 13:30",
     "2026-12-08 15:00",
@@ -919,6 +924,7 @@
     "2026-12-14 21:00",
     "2026-12-14 21:30",
     "2026-12-15 09:00",
-    "2026-12-15 10:30"
+    "2026-12-15 10:30",
+    "2026-12-15 12:00"
   ]
 }
