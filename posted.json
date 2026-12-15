@@ -863,10 +863,15 @@
       "link": "https://yur-gazeta.com/publications/practice/inshe/nalezhniy-koristuvach-avto-shtraf-i-dtp-v-orendi-hto-platit-za-zakonom.html",
       "headline": "Відповідальність за штрафи та ДТП при оренді авто за законом",
       "source_title": "Належний користувач авто, штраф і ДТП в оренді: хто платить за законом - Юридична газета"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.jalopnik.com/2345967/ford-replacing-carbon-monoxide-leaking-parts-owners-open-windows-self-tests/",
+      "headline": "Ford тимчасово міняє дефектні деталі Bronco Sport та Escape на аналогічні",
+      "source_title": "Ford Is Replacing Carbon Monoxide-Leaking Parts With The Same Faulty Components Because It Won't Have A Fix Until Next August, Telling Owners To Open Windows As They Turn To Self Tests"
     }
   ],
   "slots": [
-    "2026-12-08 10:30",
     "2026-12-08 13:30",
     "2026-12-08 15:00",
     "2026-12-08 16:30",
@@ -925,6 +930,7 @@
     "2026-12-14 21:30",
     "2026-12-15 09:00",
     "2026-12-15 10:30",
-    "2026-12-15 12:00"
+    "2026-12-15 12:00",
+    "2026-12-15 13:30"
   ]
 }
