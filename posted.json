@@ -959,10 +959,33 @@
       "link": "https://insideevs.com/news/818868/microverdi-microlino-suv-official-specs-price/",
       "headline": "",
       "source_title": "The Microverdi Is Europe’s Tiny (And Cheap) Answer To The Slate Truck"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.jalopnik.com/2346971/rivian-releases-cheaper-r2-premium-rwd-details-pricing/",
+      "headline": "Rivian відкрив прийом замовлень на доступну версію R2 Premium",
+      "source_title": "Rivian Releases Cheaper R2 Premium RWD Just In Time For Christmas"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.motor1.com/news/818956/rivian-r2-premium-price/",
+      "headline": "",
+      "source_title": "Rivian's Cheapest R2 Is Here. And It Gets 345 Miles Of Range"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://www.autoevolution.com/news/rivian-opens-the-order-books-for-the-365-hp-r2-premium-rwd-variant-starting-at-51990-279950.html",
+      "headline": "",
+      "source_title": "Rivian Opens the Order Books for the 365-HP R2 Premium RWD Variant Starting at $51,990"
+    },
+    {
+      "date": "2026-12-15",
+      "link": "https://insideevs.com/news/818952/rivian-r2-premium-trim-avaialble/",
+      "headline": "",
+      "source_title": "Rivian Opens Orders For The Cheaper, Longer-Range R2"
     }
   ],
   "slots": [
-    "2026-12-08 19:30",
     "2026-12-08 21:00",
     "2026-12-08 21:30",
     "2026-12-09 09:00",
@@ -1021,12 +1044,15 @@
     "2026-12-15 15:00",
     "2026-12-15 16:30",
     "2026-12-15 18:00",
-    "2026-12-15 19:30"
+    "2026-12-15 19:30",
+    "2026-12-15 21:00"
   ],
   "photo_hashes": [
     "553530228479",
     "17994695023827935456",
     "1695580596150046",
-    "18414940706348274018"
+    "18414940706348274018",
+    "18420003953006350343",
+    "251758014037147"
   ]
 }
