@@ -1025,10 +1025,21 @@
       "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGFUMEhhZ3draVhkQWtQZVZfaGZ5aV9uTmJLY2ZTLWRyYjVCOVNtQXd0aGJacUxZOHVaZ3kyVTNkaTYtaG5RcnFjMEVHUDdRMUJtVWttcW96Tk1IYW1UbWhMZVlETXo0VUIzdXhXb0UwVFktTG5mb2dMWm16eGVqR3htX2pzLVV4U0NIaUsyMXAwV2Y4T3Nta19Qak5mQQ?oc=5",
       "headline": "",
       "source_title": "Ціна останньої угоди: як новий Митний кодекс змінить розмитнення авто - Експерт"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.motor1.com/news/819042/renault-twingo-crash-test-two-stars/",
+      "headline": "Новий Renault Twingo отримав лише дві зірки у тестах Euro NCAP",
+      "source_title": "The New Twingo Gets Only Two Stars In Crash Test. Here's What Renault Says"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/renault-defends-twingo-city-car-receives-two-star-ncap-rating",
+      "headline": "",
+      "source_title": "Renault defends Twingo as city car receives two-star NCAP rating"
     }
   ],
   "slots": [
-    "2026-12-09 12:00",
     "2026-12-09 15:00",
     "2026-12-09 16:30",
     "2026-12-09 18:00",
@@ -1087,7 +1098,8 @@
     "2026-12-15 21:30",
     "2026-12-16 09:00",
     "2026-12-16 10:30",
-    "2026-12-16 12:00"
+    "2026-12-16 12:00",
+    "2026-12-16 13:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1102,6 +1114,9 @@
     "18010107254127763184",
     "4569830111576064",
     "4618577162129914880",
-    "17348010355223665983"
+    "17348010355223665983",
+    "13871510729116614655",
+    "268159567513599",
+    "14395632020146228735"
   ]
 }
