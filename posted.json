@@ -1073,10 +1073,15 @@
       "link": "https://www.autoevolution.com/news/bmw-debrecen-hits-ix3-production-milestone-279963.html",
       "headline": "",
       "source_title": "BMW Debrecen EV Plant Hits iX3 Production Milestone"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.thedrive.com/news/first-ssc-tuatara-aggressor-hypercar-built-burned-down-and-no-one-noticed",
+      "headline": "Перший гіперкар SSC Tuatara Aggressor згорів дотла в Болгарії",
+      "source_title": "First SSC Tuatara Aggressor Hypercar Built Burned Down and No One Noticed"
     }
   ],
   "slots": [
-    "2026-12-09 19:30",
     "2026-12-09 21:00",
     "2026-12-09 21:30",
     "2026-12-10 09:00",
@@ -1135,7 +1140,8 @@
     "2026-12-16 13:30",
     "2026-12-16 15:00",
     "2026-12-16 16:30",
-    "2026-12-16 18:00"
+    "2026-12-16 18:00",
+    "2026-12-16 19:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1160,6 +1166,9 @@
     "18375534976029425663",
     "9476559330743673855",
     "14971997302674129792",
-    "1117320279409598367"
+    "1117320279409598367",
+    "9764656739791266299",
+    "23655874559",
+    "2315097568451814118"
   ]
 }
