@@ -1079,10 +1079,21 @@
       "link": "https://www.thedrive.com/news/first-ssc-tuatara-aggressor-hypercar-built-burned-down-and-no-one-noticed",
       "headline": "Перший гіперкар SSC Tuatara Aggressor згорів дотла в Болгарії",
       "source_title": "First SSC Tuatara Aggressor Hypercar Built Burned Down and No One Noticed"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://insideevs.com/news/819105/tesla-robotaxi-california-driverless-permit/",
+      "headline": "Tesla подала заявку на випробування роботаксі без водія в Каліфорнії",
+      "source_title": "Tesla Wants To Bring The Robotaxi Fight To Waymo's Home Turf"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://electrek.co/2026/12/16/tesla-california-driverless-testing-permit/",
+      "headline": "",
+      "source_title": "Tesla finally has the guts to seek a California driverless testing permit"
     }
   ],
   "slots": [
-    "2026-12-09 21:00",
     "2026-12-09 21:30",
     "2026-12-10 09:00",
     "2026-12-10 12:00",
@@ -1141,7 +1152,8 @@
     "2026-12-16 15:00",
     "2026-12-16 16:30",
     "2026-12-16 18:00",
-    "2026-12-16 19:30"
+    "2026-12-16 19:30",
+    "2026-12-16 21:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1169,6 +1181,9 @@
     "1117320279409598367",
     "9764656739791266299",
     "23655874559",
-    "2315097568451814118"
+    "2315097568451814118",
+    "506092008386838527",
+    "288256868524818175",
+    "559505425555135488"
   ]
 }
