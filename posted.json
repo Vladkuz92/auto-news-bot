@@ -1013,10 +1013,21 @@
       "link": "https://www.motor1.com/news/818945/eu-parliament-relaxation-combustion-engine-out/",
       "headline": "Європарламент проголосував за послаблення заборони ДВЗ з 2035 року",
       "source_title": "The EU Could Back Away From Its 2035 Gas Car Ban"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://minfin.com.ua/ua/2026/12/16/187907532/",
+      "headline": "Новий Митний кодекс: зміна правил розмитнення вживаних авто з 2028 року",
+      "source_title": "Митний кодекс прийнято: як зміняться правила та ціна розмитнення імпортних авто - Мінфін"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUGFUMEhhZ3draVhkQWtQZVZfaGZ5aV9uTmJLY2ZTLWRyYjVCOVNtQXd0aGJacUxZOHVaZ3kyVTNkaTYtaG5RcnFjMEVHUDdRMUJtVWttcW96Tk1IYW1UbWhMZVlETXo0VUIzdXhXb0UwVFktTG5mb2dMWm16eGVqR3htX2pzLVV4U0NIaUsyMXAwV2Y4T3Nta19Qak5mQQ?oc=5",
+      "headline": "",
+      "source_title": "Ціна останньої угоди: як новий Митний кодекс змінить розмитнення авто - Експерт"
     }
   ],
   "slots": [
-    "2026-12-09 10:30",
     "2026-12-09 12:00",
     "2026-12-09 15:00",
     "2026-12-09 16:30",
@@ -1075,7 +1086,8 @@
     "2026-12-15 21:00",
     "2026-12-15 21:30",
     "2026-12-16 09:00",
-    "2026-12-16 10:30"
+    "2026-12-16 10:30",
+    "2026-12-16 12:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1089,6 +1101,7 @@
     "1081013185441949695",
     "18010107254127763184",
     "4569830111576064",
-    "4618577162129914880"
+    "4618577162129914880",
+    "17348010355223665983"
   ]
 }
