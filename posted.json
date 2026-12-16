@@ -1007,10 +1007,15 @@
       "link": "https://www.autoevolution.com/news/bmw-s-next-internal-combustion-m3-and-i3-touring-take-shape-in-design-trademark-filings-279947.html",
       "headline": "",
       "source_title": "BMW's Next Internal Combustion M3 and i3 Touring Take Shape in Design Trademark Filings"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.motor1.com/news/818945/eu-parliament-relaxation-combustion-engine-out/",
+      "headline": "Європарламент проголосував за послаблення заборони ДВЗ з 2035 року",
+      "source_title": "The EU Could Back Away From Its 2035 Gas Car Ban"
     }
   ],
   "slots": [
-    "2026-12-09 09:00",
     "2026-12-09 10:30",
     "2026-12-09 12:00",
     "2026-12-09 15:00",
@@ -1069,7 +1074,8 @@
     "2026-12-15 19:30",
     "2026-12-15 21:00",
     "2026-12-15 21:30",
-    "2026-12-16 09:00"
+    "2026-12-16 09:00",
+    "2026-12-16 10:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1080,6 +1086,9 @@
     "251758014037147",
     "18438160740625689600",
     "15395259743484",
-    "1081013185441949695"
+    "1081013185441949695",
+    "18010107254127763184",
+    "4569830111576064",
+    "4618577162129914880"
   ]
 }
