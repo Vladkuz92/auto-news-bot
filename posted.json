@@ -1049,10 +1049,15 @@
       "link": "https://www.autoevolution.com/news/audis-to-be-made-in-the-usa-vw-cleared-georgia-as-the-home-of-the-4-billion-megasite-279995.html",
       "headline": "",
       "source_title": "Audis to Be Made in the USA, VW Cleared Georgia as the Home of the $4 Billion Megasite"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.thedrive.com/news/toyota-patents-frankly-insane-idea-to-sync-lane-change-assist-to-your-music",
+      "headline": "Toyota запатентувала систему синхронізації зміни смуги з ритмом музики",
+      "source_title": "Toyota Patents Frankly Insane Idea To Sync Lane Change Assist To Your Music"
     }
   ],
   "slots": [
-    "2026-12-09 16:30",
     "2026-12-09 18:00",
     "2026-12-09 19:30",
     "2026-12-09 21:00",
@@ -1111,7 +1116,8 @@
     "2026-12-16 10:30",
     "2026-12-16 12:00",
     "2026-12-16 13:30",
-    "2026-12-16 15:00"
+    "2026-12-16 15:00",
+    "2026-12-16 16:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1132,6 +1138,7 @@
     "14395632020146228735",
     "212072482533375",
     "10124233277603512319",
-    "14375918296111507455"
+    "14375918296111507455",
+    "18375534976029425663"
   ]
 }
