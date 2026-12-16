@@ -1037,10 +1037,21 @@
       "link": "https://www.autocar.co.uk/car-news/new-cars/renault-defends-twingo-city-car-receives-two-star-ncap-rating",
       "headline": "",
       "source_title": "Renault defends Twingo as city car receives two-star NCAP rating"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.motor1.com/news/819057/audi-us-factory-georgia-approval/",
+      "headline": "Audi побудує перший завод у США вартістю 4 мільярди доларів",
+      "source_title": "Audi Just Got The Green Light For Its First US Factory"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.autoevolution.com/news/audis-to-be-made-in-the-usa-vw-cleared-georgia-as-the-home-of-the-4-billion-megasite-279995.html",
+      "headline": "",
+      "source_title": "Audis to Be Made in the USA, VW Cleared Georgia as the Home of the $4 Billion Megasite"
     }
   ],
   "slots": [
-    "2026-12-09 15:00",
     "2026-12-09 16:30",
     "2026-12-09 18:00",
     "2026-12-09 19:30",
@@ -1099,7 +1110,8 @@
     "2026-12-16 09:00",
     "2026-12-16 10:30",
     "2026-12-16 12:00",
-    "2026-12-16 13:30"
+    "2026-12-16 13:30",
+    "2026-12-16 15:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1117,6 +1129,9 @@
     "17348010355223665983",
     "13871510729116614655",
     "268159567513599",
-    "14395632020146228735"
+    "14395632020146228735",
+    "212072482533375",
+    "10124233277603512319",
+    "14375918296111507455"
   ]
 }
