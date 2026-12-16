@@ -1091,10 +1091,15 @@
       "link": "https://electrek.co/2026/12/16/tesla-california-driverless-testing-permit/",
       "headline": "",
       "source_title": "Tesla finally has the guts to seek a California driverless testing permit"
+    },
+    {
+      "date": "2026-12-16",
+      "link": "https://www.motor1.com/news/819023/byd-ti7-defender-design-rights/",
+      "headline": "BYD судиться з JLR у Британії через права на дизайн Defender",
+      "source_title": "BYD Fights JLR Over Defender Design In Escalating Legal Battle"
     }
   ],
   "slots": [
-    "2026-12-09 21:30",
     "2026-12-10 09:00",
     "2026-12-10 12:00",
     "2026-12-10 21:00",
@@ -1153,7 +1158,8 @@
     "2026-12-16 16:30",
     "2026-12-16 18:00",
     "2026-12-16 19:30",
-    "2026-12-16 21:00"
+    "2026-12-16 21:00",
+    "2026-12-16 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1184,6 +1190,9 @@
     "2315097568451814118",
     "506092008386838527",
     "288256868524818175",
-    "559505425555135488"
+    "559505425555135488",
+    "9764227308935061407",
+    "18428941609861320959",
+    "18428563511505321984"
   ]
 }
