@@ -1097,10 +1097,21 @@
       "link": "https://www.motor1.com/news/819023/byd-ti7-defender-design-rights/",
       "headline": "BYD судиться з JLR у Британії через права на дизайн Defender",
       "source_title": "BYD Fights JLR Over Defender Design In Escalating Legal Battle"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.motor1.com/news/819155/subaru-mystery-tokyo-sports-car/",
+      "headline": "Subaru затизерила спецверсію BRZ для Tokyo Auto Salon 2027",
+      "source_title": "Subaru Teases Lightweight BRZ Special Edition Ahead Of Tokyo Debut"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.carscoops.com/2348903/subaru-teases-mystery-sports-car-tokyo/",
+      "headline": "",
+      "source_title": "Subaru Teases Mystery Sports Car For Tokyo, And We Might Know What It Is"
     }
   ],
   "slots": [
-    "2026-12-10 09:00",
     "2026-12-10 12:00",
     "2026-12-10 21:00",
     "2026-12-10 21:30",
@@ -1159,7 +1170,8 @@
     "2026-12-16 18:00",
     "2026-12-16 19:30",
     "2026-12-16 21:00",
-    "2026-12-16 21:30"
+    "2026-12-16 21:30",
+    "2026-12-17 09:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1193,6 +1205,9 @@
     "559505425555135488",
     "9764227308935061407",
     "18428941609861320959",
-    "18428563511505321984"
+    "18428563511505321984",
+    "2270799379169271807",
+    "18374828288722338047",
+    "217024970315206407"
   ]
 }
