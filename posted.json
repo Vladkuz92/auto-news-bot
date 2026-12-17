@@ -1217,10 +1217,15 @@
       "link": "https://www.autocar.co.uk/car-news/new-cars/official-audi-build-rugged-defender-rival-scout-platform",
       "headline": "",
       "source_title": "Official: Audi to build rugged Defender rival on Scout platform"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.jalopnik.com/2349730/ford-faces-five-class-action-suits-carbon-monoxide-leaks/",
+      "headline": "Ford отримав п'ять позовів через приховування витоків чадного газу",
+      "source_title": "Ford Faces Five Class Action Suits Alleging It Withheld Information About Carbon Monoxide Leaks For Years"
     }
   ],
   "slots": [
-    "2026-12-11 18:00",
     "2026-12-11 19:30",
     "2026-12-11 21:00",
     "2026-12-11 21:30",
@@ -1279,7 +1284,8 @@
     "2026-12-17 16:30",
     "2026-12-17 18:00",
     "2026-12-17 19:30",
-    "2026-12-17 21:00"
+    "2026-12-17 21:00",
+    "2026-12-17 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1329,6 +1335,8 @@
     "8646911288041013247",
     "2234635091980123390",
     "11387071316608220927",
-    "18446677003501845564"
+    "18446677003501845564",
+    "17933474677578071807",
+    "18375532008669446143"
   ]
 }
