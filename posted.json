@@ -1151,10 +1151,27 @@
       "link": "https://www.thedrive.com/news/cadillac-wont-say-how-many-340000-celestiqs-its-built",
       "headline": "",
       "source_title": "Cadillac Won’t Say How Many $340,000 Celestiqs It’s Built"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://electrek.co/2026/12/17/nissan-leaf-2027-us-price-30000-model-killed/",
+      "headline": "Nissan підвищує початкову вартість LEAF у США на 5200 доларів",
+      "source_title": "Nissan kills $30,000 LEAF in the US, raising starting price by $5,200"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.caranddriver.com/news/a74732711/2027-nissan-leaf-price-range/",
+      "headline": "",
+      "source_title": "2027 Nissan Leaf Loses Base Model, and That Brings a Big Price Hike"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.caranddriver.com/nissan/leaf",
+      "headline": "",
+      "source_title": "2027 Nissan Leaf"
     }
   ],
   "slots": [
-    "2026-12-11 13:30",
     "2026-12-11 15:00",
     "2026-12-11 16:30",
     "2026-12-11 18:00",
@@ -1213,7 +1230,8 @@
     "2026-12-17 12:00",
     "2026-12-17 13:30",
     "2026-12-17 15:00",
-    "2026-12-17 16:30"
+    "2026-12-17 16:30",
+    "2026-12-17 18:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1259,6 +1277,7 @@
     "558657460039581694",
     "9153286421267554048",
     "9259542125009174464",
-    "504685737167240991"
+    "504685737167240991",
+    "8646911288041013247"
   ]
 }
