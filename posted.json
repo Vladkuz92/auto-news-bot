@@ -1139,10 +1139,21 @@
       "link": "https://www.motor1.com/news/819166/senate-chinese-vehicle-ban-house/",
       "headline": "",
       "source_title": "US Moves Closer To Chinese Vehicle Ban As Senate Approves Legislation"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.motor1.com/news/819231/cadillac-celestiq-production-numbers-mystery/",
+      "headline": "Cadillac тримає в секреті кількість випущених Celestiq",
+      "source_title": "Cadillac's $400,000 Luxury Sedan Has A Secret"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.thedrive.com/news/cadillac-wont-say-how-many-340000-celestiqs-its-built",
+      "headline": "",
+      "source_title": "Cadillac Won’t Say How Many $340,000 Celestiqs It’s Built"
     }
   ],
   "slots": [
-    "2026-12-11 10:30",
     "2026-12-11 13:30",
     "2026-12-11 15:00",
     "2026-12-11 16:30",
@@ -1201,7 +1212,8 @@
     "2026-12-17 10:30",
     "2026-12-17 12:00",
     "2026-12-17 13:30",
-    "2026-12-17 15:00"
+    "2026-12-17 15:00",
+    "2026-12-17 16:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1244,6 +1256,9 @@
     "9151090623716920320",
     "18346571623231396024",
     "18440385331796054015",
-    "558657460039581694"
+    "558657460039581694",
+    "9153286421267554048",
+    "9259542125009174464",
+    "504685737167240991"
   ]
 }
