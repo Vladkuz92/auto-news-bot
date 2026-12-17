@@ -1109,10 +1109,15 @@
       "link": "https://www.carscoops.com/2348903/subaru-teases-mystery-sports-car-tokyo/",
       "headline": "",
       "source_title": "Subaru Teases Mystery Sports Car For Tokyo, And We Might Know What It Is"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://carnewschina.com/2026/12/17/byds-denza-z-beats-taycan-turbo-gt-to-become-worlds-fastest-production-ev-at-the-nurburgring/",
+      "headline": "Denza Z від BYD став найшвидшим серійним електромобілем на Нюрбургрингу",
+      "source_title": "BYD’s Denza Z beats Taycan Turbo GT to become world’s fastest production EV at the Nürburgring"
     }
   ],
   "slots": [
-    "2026-12-10 12:00",
     "2026-12-10 21:00",
     "2026-12-10 21:30",
     "2026-12-11 09:00",
@@ -1171,7 +1176,8 @@
     "2026-12-16 19:30",
     "2026-12-16 21:00",
     "2026-12-16 21:30",
-    "2026-12-17 09:00"
+    "2026-12-17 09:00",
+    "2026-12-17 10:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1208,6 +1214,7 @@
     "18428563511505321984",
     "2270799379169271807",
     "18374828288722338047",
-    "217024970315206407"
+    "217024970315206407",
+    "14952373864372695040"
   ]
 }
