@@ -1121,10 +1121,15 @@
       "link": "https://www.autoevolution.com/news/new-hyundai-ioniq-3-earns-five-euro-ncap-stars-but-two-safety-gaps-stand-out-280017.html",
       "headline": "Результати краш-тестів Hyundai Ioniq 3 від Euro NCAP",
       "source_title": "New Hyundai Ioniq 3 Earns Five Euro NCAP Stars, but Two Safety Gaps Stand Out"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://electrek.co/2026/12/16/tesla-suspends-robotaxi-in-round-rock-tx-after-crash-just-2-weeks-into-service/",
+      "headline": "Tesla призупинила роботу Robotaxi у Техасі після аварії Cybercab",
+      "source_title": "Tesla suspends Robotaxi in Round Rock, TX after crash, just 2 weeks into service"
     }
   ],
   "slots": [
-    "2026-12-10 21:30",
     "2026-12-11 09:00",
     "2026-12-11 10:30",
     "2026-12-11 13:30",
@@ -1183,7 +1188,8 @@
     "2026-12-16 21:30",
     "2026-12-17 09:00",
     "2026-12-17 10:30",
-    "2026-12-17 12:00"
+    "2026-12-17 12:00",
+    "2026-12-17 13:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1224,6 +1230,7 @@
     "14952373864372695040",
     "9115002180038564864",
     "9151090623716920320",
-    "18346571623231396024"
+    "18346571623231396024",
+    "18440385331796054015"
   ]
 }
