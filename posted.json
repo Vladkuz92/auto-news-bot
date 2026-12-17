@@ -1127,10 +1127,21 @@
       "link": "https://electrek.co/2026/12/16/tesla-suspends-robotaxi-in-round-rock-tx-after-crash-just-2-weeks-into-service/",
       "headline": "Tesla призупинила роботу Robotaxi у Техасі після аварії Cybercab",
       "source_title": "Tesla suspends Robotaxi in Round Rock, TX after crash, just 2 weeks into service"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://carnewschina.com/2026/12/17/us-senate-passes-amended-chinese-car-ban-bill-raising-ownership-limits-to-25-house-vote-next/",
+      "headline": "Сенат США схвалив законопроєкт про обмеження для авто з китайськими технологіями",
+      "source_title": "US Senate passes Chinese car ban bill, raising ownership limits to 25%; House vote next"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.motor1.com/news/819166/senate-chinese-vehicle-ban-house/",
+      "headline": "",
+      "source_title": "US Moves Closer To Chinese Vehicle Ban As Senate Approves Legislation"
     }
   ],
   "slots": [
-    "2026-12-11 09:00",
     "2026-12-11 10:30",
     "2026-12-11 13:30",
     "2026-12-11 15:00",
@@ -1189,7 +1200,8 @@
     "2026-12-17 09:00",
     "2026-12-17 10:30",
     "2026-12-17 12:00",
-    "2026-12-17 13:30"
+    "2026-12-17 13:30",
+    "2026-12-17 15:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1231,6 +1243,7 @@
     "9115002180038564864",
     "9151090623716920320",
     "18346571623231396024",
-    "18440385331796054015"
+    "18440385331796054015",
+    "558657460039581694"
   ]
 }
