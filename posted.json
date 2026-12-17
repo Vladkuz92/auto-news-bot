@@ -1175,10 +1175,51 @@
       "link": "https://www.carscoops.com/2349534/bmw-design-boss-adrian-van-hooydonk-steps-down/",
       "headline": "Адріан ван Хойдонк залишає посаду шеф-дизайнера BMW Group",
       "source_title": "BMW's Design Boss Is Stepping Down After Giving Us The i8, Neue Klasse 3 Series And Some Very Big Grilles"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.caranddriver.com/news/a74734707/audi-scout-based-off-road-suv-built-america/",
+      "headline": "Audi випустить рамний позашляховик на базі Scout у США",
+      "source_title": "Audi Confirms a Scout-Based, Off-Road SUV Will Be Built in the U.S."
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://electrek.co/2026/12/17/audis-next-suv-scout-dna/",
+      "headline": "",
+      "source_title": "Audi’s next SUV will have Scout DNA"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.autoevolution.com/news/audi-s-upcoming-south-carolina-built-suv-to-feature-scout-traveler-body-on-frame-underpinnings-280071.html",
+      "headline": "",
+      "source_title": "Audi's Upcoming South Carolina-Built SUV To Feature Scout Traveler Body-On-Frame Underpinnings"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.motor1.com/news/819243/audi-rugged-suv-scout-platform/",
+      "headline": "",
+      "source_title": "Audi Confirms A 'Rugged SUV' For America"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.thedrive.com/news/audis-new-g-wagen-rival-will-be-built-by-scout-in-south-carolina",
+      "headline": "",
+      "source_title": "Audi’s New G-Wagen Rival Will Be Built by Scout in South Carolina"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.carscoops.com/2349229/audi-us-plant-wins-board-approval/",
+      "headline": "",
+      "source_title": "Audi's US Plant Is Definitely Happening"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/official-audi-build-rugged-defender-rival-scout-platform",
+      "headline": "",
+      "source_title": "Official: Audi to build rugged Defender rival on Scout platform"
     }
   ],
   "slots": [
-    "2026-12-11 16:30",
     "2026-12-11 18:00",
     "2026-12-11 19:30",
     "2026-12-11 21:00",
@@ -1237,7 +1278,8 @@
     "2026-12-17 15:00",
     "2026-12-17 16:30",
     "2026-12-17 18:00",
-    "2026-12-17 19:30"
+    "2026-12-17 19:30",
+    "2026-12-17 21:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1286,6 +1328,7 @@
     "504685737167240991",
     "8646911288041013247",
     "2234635091980123390",
-    "11387071316608220927"
+    "11387071316608220927",
+    "18446677003501845564"
   ]
 }
