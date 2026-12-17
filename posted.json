@@ -1115,10 +1115,15 @@
       "link": "https://carnewschina.com/2026/12/17/byds-denza-z-beats-taycan-turbo-gt-to-become-worlds-fastest-production-ev-at-the-nurburgring/",
       "headline": "Denza Z від BYD став найшвидшим серійним електромобілем на Нюрбургрингу",
       "source_title": "BYD’s Denza Z beats Taycan Turbo GT to become world’s fastest production EV at the Nürburgring"
+    },
+    {
+      "date": "2026-12-17",
+      "link": "https://www.autoevolution.com/news/new-hyundai-ioniq-3-earns-five-euro-ncap-stars-but-two-safety-gaps-stand-out-280017.html",
+      "headline": "Результати краш-тестів Hyundai Ioniq 3 від Euro NCAP",
+      "source_title": "New Hyundai Ioniq 3 Earns Five Euro NCAP Stars, but Two Safety Gaps Stand Out"
     }
   ],
   "slots": [
-    "2026-12-10 21:00",
     "2026-12-10 21:30",
     "2026-12-11 09:00",
     "2026-12-11 10:30",
@@ -1177,7 +1182,8 @@
     "2026-12-16 21:00",
     "2026-12-16 21:30",
     "2026-12-17 09:00",
-    "2026-12-17 10:30"
+    "2026-12-17 10:30",
+    "2026-12-17 12:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1215,6 +1221,9 @@
     "2270799379169271807",
     "18374828288722338047",
     "217024970315206407",
-    "14952373864372695040"
+    "14952373864372695040",
+    "9115002180038564864",
+    "9151090623716920320",
+    "18346571623231396024"
   ]
 }
