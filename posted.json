@@ -1223,10 +1223,27 @@
       "link": "https://www.jalopnik.com/2349730/ford-faces-five-class-action-suits-carbon-monoxide-leaks/",
       "headline": "Ford отримав п'ять позовів через приховування витоків чадного газу",
       "source_title": "Ford Faces Five Class Action Suits Alleging It Withheld Information About Carbon Monoxide Leaks For Years"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.motor1.com/news/819289/connected-vehicle-security-act-scope/",
+      "headline": "Конгрес США схвалив 15-річну заборону китайських авто та очікує підпису Трампа",
+      "source_title": "Congress Approves Ban On Chinese Cars, Awaiting Trump's Final Approval"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.caranddriver.com/news/a74734197/congress-passes-chinese-car-ban/",
+      "headline": "",
+      "source_title": "Congress Passes Ban Keeping Chinese Cars Out of the U.S. Until at Least 2042"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://electrek.co/2026/12/17/house-passes-bill-to-make-cars-more-expensive-hasten-us-autos-demise/",
+      "headline": "",
+      "source_title": "Congress passes bill that will make cars more expensive, kill US auto industry"
     }
   ],
   "slots": [
-    "2026-12-11 19:30",
     "2026-12-11 21:00",
     "2026-12-11 21:30",
     "2026-12-12 09:00",
@@ -1285,7 +1302,8 @@
     "2026-12-17 18:00",
     "2026-12-17 19:30",
     "2026-12-17 21:00",
-    "2026-12-17 21:30"
+    "2026-12-17 21:30",
+    "2026-12-18 09:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1337,6 +1355,9 @@
     "11387071316608220927",
     "18446677003501845564",
     "17933474677578071807",
-    "18375532008669446143"
+    "18375532008669446143",
+    "18430919631661758712",
+    "144115843060400127",
+    "9799620643543580672"
   ]
 }
