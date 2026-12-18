@@ -1253,10 +1253,15 @@
       "link": "https://insideevs.com/news/819330/tesla-supercharger-europe-charge-myhyundai/",
       "headline": "Hyundai інтегрує 20 000 станцій Tesla Supercharger у свою мережу в Європі",
       "source_title": "Hyundai EV Drivers Get Seamless Access To Over 20,000 Tesla Superchargers In Europe"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://carnewschina.com/2026/12/18/cherys-jaecoo-j5-ev-faces-backlash-in-indonesia-after-owner-checks-what-chip-is-actually-inside/",
+      "headline": "Chery Jaecoo J5 EV потрапив у скандал в Індонезії через процесор",
+      "source_title": "Chery’s Jaecoo J5 EV faces backlash in Indonesia after owner checks what chip is actually inside"
     }
   ],
   "slots": [
-    "2026-12-12 09:00",
     "2026-12-12 10:30",
     "2026-12-12 12:00",
     "2026-12-12 13:30",
@@ -1315,7 +1320,8 @@
     "2026-12-17 21:30",
     "2026-12-18 09:00",
     "2026-12-18 10:30",
-    "2026-12-18 12:00"
+    "2026-12-18 12:00",
+    "2026-12-18 13:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1375,6 +1381,8 @@
     "18375781490161025024",
     "18411422829200216592",
     "16208719980843352256",
-    "16204199674035371519"
+    "16204199674035371519",
+    "7188866022881886208",
+    "257758517662787102"
   ]
 }
