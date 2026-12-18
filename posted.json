@@ -1241,10 +1241,15 @@
       "link": "https://electrek.co/2026/12/17/house-passes-bill-to-make-cars-more-expensive-hasten-us-autos-demise/",
       "headline": "",
       "source_title": "Congress passes bill that will make cars more expensive, kill US auto industry"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.caranddriver.com/news/a74732229/lucid-air-airbag-recall/",
+      "headline": "Lucid відкликає майже всі седани Air через проблему з подушками безпеки",
+      "source_title": "Lucid Recalls Basically Every Air Ever Sold over Airbag Issue"
     }
   ],
   "slots": [
-    "2026-12-11 21:00",
     "2026-12-11 21:30",
     "2026-12-12 09:00",
     "2026-12-12 10:30",
@@ -1303,7 +1308,8 @@
     "2026-12-17 19:30",
     "2026-12-17 21:00",
     "2026-12-17 21:30",
-    "2026-12-18 09:00"
+    "2026-12-18 09:00",
+    "2026-12-18 10:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1358,6 +1364,8 @@
     "18375532008669446143",
     "18430919631661758712",
     "144115843060400127",
-    "9799620643543580672"
+    "9799620643543580672",
+    "18446465913977765888",
+    "18375781490161025024"
   ]
 }
