@@ -1355,10 +1355,15 @@
       "link": "https://www.autoevolution.com/news/rally5-is-the-baddest-renault-clio-around-lands-soon-with-a-price-that-will-make-you-dizzy-280098.html",
       "headline": "",
       "source_title": "Rally5 Is the Baddest Renault Clio Around, Lands Soon with a Price That Will Make You Dizzy"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.motor1.com/news/819174/three-vehicles-zero-stars-ancap-crash-test/",
+      "headline": "Три автомобілі отримали нуль зірок у краш-тестах ANCAP",
+      "source_title": "Watch Two Trucks And An SUV Fail Crash Tests"
     }
   ],
   "slots": [
-    "2026-12-12 18:00",
     "2026-12-12 19:30",
     "2026-12-12 21:00",
     "2026-12-12 21:30",
@@ -1417,7 +1422,8 @@
     "2026-12-18 16:30",
     "2026-12-18 18:00",
     "2026-12-18 19:30",
-    "2026-12-18 21:00"
+    "2026-12-18 21:00",
+    "2026-12-18 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1490,6 +1496,9 @@
     "991734792191",
     "9728093367457228591",
     "4062462031962365176",
-    "233897985417426944"
+    "233897985417426944",
+    "18392420884917649408",
+    "18446465905891411462",
+    "18446479091813842944"
   ]
 }
