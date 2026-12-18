@@ -1259,10 +1259,21 @@
       "link": "https://carnewschina.com/2026/12/18/cherys-jaecoo-j5-ev-faces-backlash-in-indonesia-after-owner-checks-what-chip-is-actually-inside/",
       "headline": "Chery Jaecoo J5 EV потрапив у скандал в Індонезії через процесор",
       "source_title": "Chery’s Jaecoo J5 EV faces backlash in Indonesia after owner checks what chip is actually inside"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://electrek.co/2026/12/18/rimac-nevera-production-ends-71-electric-hypercars-no-successor/",
+      "headline": "Rimac завершує виробництво гіперкара Nevera на позначці 71 авто та не планує наступника",
+      "source_title": "Rimac ends Nevera production at 71 electric hypercars, with no successor"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/rimac-ends-car-making-nevera-retires-%E2%80%93-just-71-built",
+      "headline": "",
+      "source_title": "Rimac ends car making as Nevera retires – with just 71 built"
     }
   ],
   "slots": [
-    "2026-12-12 10:30",
     "2026-12-12 12:00",
     "2026-12-12 13:30",
     "2026-12-12 15:00",
@@ -1321,7 +1332,8 @@
     "2026-12-18 09:00",
     "2026-12-18 10:30",
     "2026-12-18 12:00",
-    "2026-12-18 13:30"
+    "2026-12-18 13:30",
+    "2026-12-18 15:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1383,6 +1395,9 @@
     "16208719980843352256",
     "16204199674035371519",
     "7188866022881886208",
-    "257758517662787102"
+    "257758517662787102",
+    "18442781674328584312",
+    "18446717002664902718",
+    "18410435453132504698"
   ]
 }
