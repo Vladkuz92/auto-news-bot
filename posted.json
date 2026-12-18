@@ -1271,10 +1271,27 @@
       "link": "https://www.autocar.co.uk/car-news/new-cars/rimac-ends-car-making-nevera-retires-%E2%80%93-just-71-built",
       "headline": "",
       "source_title": "Rimac ends car making as Nevera retires – with just 71 built"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.thedrive.com/news/hyundai-is-building-a-rear-wheel-drive-sports-car-specifically-for-racing-tds",
+      "headline": "CATL судиться з урядом США через звинувачення у зв'язках з армією Китаю",
+      "source_title": "The World’s Largest Battery Maker Is Fed Up With Chinese Military Allegations: TDS"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://insideevs.com/news/819380/catl-sues-the-pentagon/",
+      "headline": "",
+      "source_title": "The World’s Biggest EV Battery Maker Just Sued The Pentagon"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://carnewschina.com/2026/12/18/worlds-largest-battery-maker-catl-sues-the-pentagon-over-chinese-military-company-label/",
+      "headline": "",
+      "source_title": "World’s largest battery maker CATL sues the Pentagon over “Chinese military company” label"
     }
   ],
   "slots": [
-    "2026-12-12 12:00",
     "2026-12-12 13:30",
     "2026-12-12 15:00",
     "2026-12-12 16:30",
@@ -1333,7 +1350,8 @@
     "2026-12-18 10:30",
     "2026-12-18 12:00",
     "2026-12-18 13:30",
-    "2026-12-18 15:00"
+    "2026-12-18 15:00",
+    "2026-12-18 16:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1398,6 +1416,7 @@
     "257758517662787102",
     "18442781674328584312",
     "18446717002664902718",
-    "18410435453132504698"
+    "18410435453132504698",
+    "8616544630774142260"
   ]
 }
