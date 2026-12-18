@@ -1343,10 +1343,21 @@
       "link": "https://www.autoevolution.com/news/volvo-s-december-2026-factory-sell-off-shows-how-deep-financial-troubles-actually-run-280123.html",
       "headline": "",
       "source_title": "Volvo's December 2026 Factory Sell-Off Shows How Deep Financial Troubles Actually Run"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.motor1.com/news/819359/2027-renault-clio-rally5/",
+      "headline": "Renault представила новий ралійний хетчбек Clio Rally5",
+      "source_title": "Renault Turns The New Clio Into A Rally-Bred Pocket Rocket"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.autoevolution.com/news/rally5-is-the-baddest-renault-clio-around-lands-soon-with-a-price-that-will-make-you-dizzy-280098.html",
+      "headline": "",
+      "source_title": "Rally5 Is the Baddest Renault Clio Around, Lands Soon with a Price That Will Make You Dizzy"
     }
   ],
   "slots": [
-    "2026-12-12 16:30",
     "2026-12-12 18:00",
     "2026-12-12 19:30",
     "2026-12-12 21:00",
@@ -1405,7 +1416,8 @@
     "2026-12-18 15:00",
     "2026-12-18 16:30",
     "2026-12-18 18:00",
-    "2026-12-18 19:30"
+    "2026-12-18 19:30",
+    "2026-12-18 21:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1475,6 +1487,9 @@
     "4340476340978843648",
     "611363651531440128",
     "291638864354738175",
-    "991734792191"
+    "991734792191",
+    "9728093367457228591",
+    "4062462031962365176",
+    "233897985417426944"
   ]
 }
