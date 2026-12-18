@@ -1325,10 +1325,27 @@
       "link": "https://www.motor1.com/news/819288/hyundai-rwd-race-car-teaser/",
       "headline": "",
       "source_title": "Hyundai N Is Making A Rear-Wheel-Drive Race Car"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://carnewschina.com/2026/12/18/geely-takes-75-of-volvos-belgian-plant-to-get-around-europes-china-ev-duties/",
+      "headline": "Geely купує 75% заводу Volvo у Бельгії для обходу мит ЄС",
+      "source_title": "Geely takes 75% of Volvo’s Belgian plant to get around Europe’s China EV duties"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.motor1.com/news/819440/volvo-geely-european-factory-deal/",
+      "headline": "",
+      "source_title": "Volvo's European Factory Will Soon Build Cars From Other Brands"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.autoevolution.com/news/volvo-s-december-2026-factory-sell-off-shows-how-deep-financial-troubles-actually-run-280123.html",
+      "headline": "",
+      "source_title": "Volvo's December 2026 Factory Sell-Off Shows How Deep Financial Troubles Actually Run"
     }
   ],
   "slots": [
-    "2026-12-12 15:00",
     "2026-12-12 16:30",
     "2026-12-12 18:00",
     "2026-12-12 19:30",
@@ -1387,7 +1404,8 @@
     "2026-12-18 13:30",
     "2026-12-18 15:00",
     "2026-12-18 16:30",
-    "2026-12-18 18:00"
+    "2026-12-18 18:00",
+    "2026-12-18 19:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1455,6 +1473,8 @@
     "18410435453132504698",
     "8616544630774142260",
     "4340476340978843648",
-    "611363651531440128"
+    "611363651531440128",
+    "291638864354738175",
+    "991734792191"
   ]
 }
