@@ -1289,10 +1289,45 @@
       "link": "https://carnewschina.com/2026/12/18/worlds-largest-battery-maker-catl-sues-the-pentagon-over-chinese-military-company-label/",
       "headline": "",
       "source_title": "World’s largest battery maker CATL sues the Pentagon over “Chinese military company” label"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.caranddriver.com/news/a74743952/hyundai-project-n-gt-front-engine-rear-drive-car-announced/",
+      "headline": "Hyundai розробляє задньопривідний гоночний спорткар Project N GT",
+      "source_title": "Hyundai Is Going Racing with a Front-Engine, Rear-Drive Sports Car"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.thedrive.com/news/hyundai-is-making-a-rwd-gt-race-car-and-a-production-n-model-might-follow",
+      "headline": "",
+      "source_title": "Hyundai Is Making a RWD GT Race Car, and a Production N Model Might Follow"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.carscoops.com/2350312/hyundai-project-n-gt-teaser/",
+      "headline": "",
+      "source_title": "Hyundai Is Growing Customer Racing With The Project N GT"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/hyundai-previews-project-n-bespoke-gt-customer-race-car",
+      "headline": "",
+      "source_title": "Hyundai previews Project N as bespoke GT customer race car"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.autoevolution.com/news/hyundai-is-prepping-a-new-race-car-for-gt-racing-project-n-gt-to-be-unveiled-in-2027-280093.html",
+      "headline": "",
+      "source_title": "Hyundai Is Prepping a New Race Car for GT Racing, Project N GT to Be Unveiled in 2027"
+    },
+    {
+      "date": "2026-12-18",
+      "link": "https://www.motor1.com/news/819288/hyundai-rwd-race-car-teaser/",
+      "headline": "",
+      "source_title": "Hyundai N Is Making A Rear-Wheel-Drive Race Car"
     }
   ],
   "slots": [
-    "2026-12-12 13:30",
     "2026-12-12 15:00",
     "2026-12-12 16:30",
     "2026-12-12 18:00",
@@ -1351,7 +1386,8 @@
     "2026-12-18 12:00",
     "2026-12-18 13:30",
     "2026-12-18 15:00",
-    "2026-12-18 16:30"
+    "2026-12-18 16:30",
+    "2026-12-18 18:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1417,6 +1453,8 @@
     "18442781674328584312",
     "18446717002664902718",
     "18410435453132504698",
-    "8616544630774142260"
+    "8616544630774142260",
+    "4340476340978843648",
+    "611363651531440128"
   ]
 }
