@@ -1379,10 +1379,27 @@
       "link": "https://carnewschina.com/2026/12/19/regulators-find-design-flaw-in-huawei-backed-maextro-v800-brake-pedal-25321-vehicles-are-recalled/",
       "headline": "JAC відкликає понад 25 тисяч авто Maextro через дефект педалі гальма",
       "source_title": "Regulators find design flaw in Huawei-backed Maextro V800 brake pedal, 25,321 vehicles are recalled"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.yahoo.com/news/world/articles/eu-lawmakers-vote-roll-back-205900706.html",
+      "headline": "Європарламент проголосував за пом'якшення заборони авто з ДВЗ з 2035 року",
+      "source_title": "EU Lawmakers Vote to Roll Back 2035 Ban on New Gas and Diesel Cars - Yahoo"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1WYkVId05lTGNGSU81YlNOX1FWWXpMbUV3dVBLdGFHam1LaEhETld3N3NWWGgtMGJ1cnlEYmE1MGhnelZBSnN2RlAyek5qV2JSZjdaRzdYSm9RRHZ0NXlPN2tTeGhpcnV0U0ZPNXBB?oc=5",
+      "headline": "",
+      "source_title": "Long Live The V12: European Parliament Backs 'Ferrari Amendment' That Could Keep Gas Engines Alive Indefinitely - AutoSpies"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSkthYmhiMk5jYzhyR2h3SjVaVDdrSXllejVZNzZIcUZVNzZLVTlEY2VnRTVzd05qMXR5RDYxOUl5NFFlV3B4VWQtcFFpM08tTmR3TWhGclBnNjllbzRjWUNEVWJ3MEowMG1Db2IwOE9qZnFTQ1hiZEdlZi04V3d3aVdCZUE4S2Q3enQ4NEZ0UEtoR0Q1eXBBc2ZyWFZJUHp3OThMazFvQUlia2RuYnAzTVQwUGZXZw?oc=5",
+      "headline": "",
+      "source_title": "EU Parliament approves plan to water down 2035 CO2 emissions target further - CarExpert"
     }
   ],
   "slots": [
-    "2026-12-12 21:30",
     "2026-12-13 09:00",
     "2026-12-13 10:30",
     "2026-12-13 12:00",
@@ -1441,7 +1458,8 @@
     "2026-12-18 21:00",
     "2026-12-18 21:30",
     "2026-12-19 09:00",
-    "2026-12-19 10:30"
+    "2026-12-19 10:30",
+    "2026-12-19 12:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1520,6 +1538,9 @@
     "18446479091813842944",
     "18443357589753483986",
     "18446605195885445120",
-    "55102332037654118"
+    "55102332037654118",
+    "6458843135",
+    "36170375277838335",
+    "18376664626810552832"
   ]
 }
