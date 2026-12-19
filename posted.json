@@ -1439,10 +1439,15 @@
       "link": "https://www.thedrive.com/news/sweet-porsche-turned-this-911-gt3-cup-car-into-a-rally-racer",
       "headline": "Porsche перетворює трекові 911 GT3 Cup на ралійні боліди",
       "source_title": "Porsche Is Turning 911 GT3 Cup Cars Into Rally Racers"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.autoevolution.com/news/hybrid-toyota-hilux-under-development-confirms-toyota-south-africa-motors-head-280057.html",
+      "headline": "Глава Toyota South Africa підтвердив розробку гібридного пікапа Hilux",
+      "source_title": "Hybrid Toyota Hilux Under Development, Confirms Toyota South Africa Motors Head"
     }
   ],
   "slots": [
-    "2026-12-13 16:30",
     "2026-12-13 18:00",
     "2026-12-13 19:30",
     "2026-12-13 21:00",
@@ -1501,7 +1506,8 @@
     "2026-12-19 15:00",
     "2026-12-19 16:30",
     "2026-12-19 18:00",
-    "2026-12-19 19:30"
+    "2026-12-19 19:30",
+    "2026-12-19 21:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1593,6 +1599,9 @@
     "259782082560",
     "18445446036613783777",
     "17365804265498476544",
-    "36172334825928959"
+    "36172334825928959",
+    "18442173961208332287",
+    "18438231387355203583",
+    "566261430353919"
   ]
 }
