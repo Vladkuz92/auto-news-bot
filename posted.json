@@ -1433,10 +1433,15 @@
       "link": "https://www.autoevolution.com/news/ferrari-debuts-new-logo-it-s-only-temporary-280141.html",
       "headline": "Ferrari представила тимчасовий монохромний логотип до свого 80-річчя",
       "source_title": "Ferrari Debuts New Logo, It's Only Temporary"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.thedrive.com/news/sweet-porsche-turned-this-911-gt3-cup-car-into-a-rally-racer",
+      "headline": "Porsche перетворює трекові 911 GT3 Cup на ралійні боліди",
+      "source_title": "Porsche Is Turning 911 GT3 Cup Cars Into Rally Racers"
     }
   ],
   "slots": [
-    "2026-12-13 15:00",
     "2026-12-13 16:30",
     "2026-12-13 18:00",
     "2026-12-13 19:30",
@@ -1495,7 +1500,8 @@
     "2026-12-19 13:30",
     "2026-12-19 15:00",
     "2026-12-19 16:30",
-    "2026-12-19 18:00"
+    "2026-12-19 18:00",
+    "2026-12-19 19:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1584,6 +1590,9 @@
     "18122766377175284988",
     "18446493659936457792",
     "9080642323086848",
-    "259782082560"
+    "259782082560",
+    "18445446036613783777",
+    "17365804265498476544",
+    "36172334825928959"
   ]
 }
