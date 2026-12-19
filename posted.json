@@ -1403,10 +1403,27 @@
       "link": "https://www.autoevolution.com/news/22-years-later-the-kid-from-porsche-s-iconic-2004-commercial-walks-into-the-dealership-to-buy-a-car-280136.html",
       "headline": "Porsche випустила продовження реклами 2004 року про хлопчика та 911",
       "source_title": "22 Years Later, the Kid From Porsche's Iconic 2004 Commercial Walks Into the Dealership To Buy a Car"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.caranddriver.com/nissan/rogue-hybrid",
+      "headline": "Огляд, характеристики та ціни нового 2027 Nissan Rogue Hybrid",
+      "source_title": "2027 Nissan Rogue Hybrid"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.caranddriver.com/photos/a74735378/2027-nissan-rogue-hybrid-test-interior-gallery/",
+      "headline": "",
+      "source_title": "View Interior Photos of the 2027 Nissan Rogue Hybrid"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.caranddriver.com/reviews/a74700364/2027-nissan-rogue-hybrid-test/",
+      "headline": "",
+      "source_title": "Tested: 2027 Nissan Rogue Hybrid Is Quick, Quiet, and Quite Impressive"
     }
   ],
   "slots": [
-    "2026-12-13 10:30",
     "2026-12-13 12:00",
     "2026-12-13 13:30",
     "2026-12-13 15:00",
@@ -1465,7 +1482,8 @@
     "2026-12-19 09:00",
     "2026-12-19 10:30",
     "2026-12-19 12:00",
-    "2026-12-19 13:30"
+    "2026-12-19 13:30",
+    "2026-12-19 15:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1548,6 +1566,9 @@
     "6458843135",
     "36170375277838335",
     "18376664626810552832",
-    "1119034528213614592"
+    "1119034528213614592",
+    "18411559714624049151",
+    "18415079788617204495",
+    "18122766377175284988"
   ]
 }
