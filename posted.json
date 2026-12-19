@@ -1445,10 +1445,15 @@
       "link": "https://www.autoevolution.com/news/hybrid-toyota-hilux-under-development-confirms-toyota-south-africa-motors-head-280057.html",
       "headline": "Глава Toyota South Africa підтвердив розробку гібридного пікапа Hilux",
       "source_title": "Hybrid Toyota Hilux Under Development, Confirms Toyota South Africa Motors Head"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.jalopnik.com/2350736/bmw-dealership-hit-600-000-unauthorized-credit-check/",
+      "headline": "Дилер BMW виплатить 600 000 доларів за несанкціоновану перевірку кредиту",
+      "source_title": "BMW Dealership Hit With $600,000 Penalty Over Unauthorized Credit Check"
     }
   ],
   "slots": [
-    "2026-12-13 18:00",
     "2026-12-13 19:30",
     "2026-12-13 21:00",
     "2026-12-13 21:30",
@@ -1507,7 +1512,8 @@
     "2026-12-19 16:30",
     "2026-12-19 18:00",
     "2026-12-19 19:30",
-    "2026-12-19 21:00"
+    "2026-12-19 21:00",
+    "2026-12-19 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1602,6 +1608,7 @@
     "36172334825928959",
     "18442173961208332287",
     "18438231387355203583",
-    "566261430353919"
+    "566261430353919",
+    "4634343925136621535"
   ]
 }
