@@ -1427,10 +1427,15 @@
       "link": "https://www.jalopnik.com/2350624/tesla-cybercab-crash-austin-evasive-action/",
       "headline": "Tesla Cybercab потрапила в аварію в Остіні під час маневру ухилення",
       "source_title": "Tesla Cybercab Cyber-Crashes In Austin While Taking 'Evasive Action'"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.autoevolution.com/news/ferrari-debuts-new-logo-it-s-only-temporary-280141.html",
+      "headline": "Ferrari представила тимчасовий монохромний логотип до свого 80-річчя",
+      "source_title": "Ferrari Debuts New Logo, It's Only Temporary"
     }
   ],
   "slots": [
-    "2026-12-13 13:30",
     "2026-12-13 15:00",
     "2026-12-13 16:30",
     "2026-12-13 18:00",
@@ -1489,7 +1494,8 @@
     "2026-12-19 12:00",
     "2026-12-19 13:30",
     "2026-12-19 15:00",
-    "2026-12-19 16:30"
+    "2026-12-19 16:30",
+    "2026-12-19 18:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1577,6 +1583,7 @@
     "18415079788617204495",
     "18122766377175284988",
     "18446493659936457792",
-    "9080642323086848"
+    "9080642323086848",
+    "259782082560"
   ]
 }
