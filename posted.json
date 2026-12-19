@@ -1421,10 +1421,15 @@
       "link": "https://www.caranddriver.com/reviews/a74700364/2027-nissan-rogue-hybrid-test/",
       "headline": "",
       "source_title": "Tested: 2027 Nissan Rogue Hybrid Is Quick, Quiet, and Quite Impressive"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.jalopnik.com/2350624/tesla-cybercab-crash-austin-evasive-action/",
+      "headline": "Tesla Cybercab потрапила в аварію в Остіні під час маневру ухилення",
+      "source_title": "Tesla Cybercab Cyber-Crashes In Austin While Taking 'Evasive Action'"
     }
   ],
   "slots": [
-    "2026-12-13 12:00",
     "2026-12-13 13:30",
     "2026-12-13 15:00",
     "2026-12-13 16:30",
@@ -1483,7 +1488,8 @@
     "2026-12-19 10:30",
     "2026-12-19 12:00",
     "2026-12-19 13:30",
-    "2026-12-19 15:00"
+    "2026-12-19 15:00",
+    "2026-12-19 16:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1569,6 +1575,8 @@
     "1119034528213614592",
     "18411559714624049151",
     "18415079788617204495",
-    "18122766377175284988"
+    "18122766377175284988",
+    "18446493659936457792",
+    "9080642323086848"
   ]
 }
