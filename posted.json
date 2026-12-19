@@ -1397,10 +1397,15 @@
       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSkthYmhiMk5jYzhyR2h3SjVaVDdrSXllejVZNzZIcUZVNzZLVTlEY2VnRTVzd05qMXR5RDYxOUl5NFFlV3B4VWQtcFFpM08tTmR3TWhGclBnNjllbzRjWUNEVWJ3MEowMG1Db2IwOE9qZnFTQ1hiZEdlZi04V3d3aVdCZUE4S2Q3enQ4NEZ0UEtoR0Q1eXBBc2ZyWFZJUHp3OThMazFvQUlia2RuYnAzTVQwUGZXZw?oc=5",
       "headline": "",
       "source_title": "EU Parliament approves plan to water down 2035 CO2 emissions target further - CarExpert"
+    },
+    {
+      "date": "2026-12-19",
+      "link": "https://www.autoevolution.com/news/22-years-later-the-kid-from-porsche-s-iconic-2004-commercial-walks-into-the-dealership-to-buy-a-car-280136.html",
+      "headline": "Porsche випустила продовження реклами 2004 року про хлопчика та 911",
+      "source_title": "22 Years Later, the Kid From Porsche's Iconic 2004 Commercial Walks Into the Dealership To Buy a Car"
     }
   ],
   "slots": [
-    "2026-12-13 09:00",
     "2026-12-13 10:30",
     "2026-12-13 12:00",
     "2026-12-13 13:30",
@@ -1459,7 +1464,8 @@
     "2026-12-18 21:30",
     "2026-12-19 09:00",
     "2026-12-19 10:30",
-    "2026-12-19 12:00"
+    "2026-12-19 12:00",
+    "2026-12-19 13:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1541,6 +1547,7 @@
     "55102332037654118",
     "6458843135",
     "36170375277838335",
-    "18376664626810552832"
+    "18376664626810552832",
+    "1119034528213614592"
   ]
 }
