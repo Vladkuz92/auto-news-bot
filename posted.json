@@ -1505,10 +1505,15 @@
       "link": "https://electrek.co/2026/12/20/rumor-peugeot-plans-to-make-its-805-hp-reborn-rally-racer-a-reality/",
       "headline": "Peugeot планує запустити у серію 805-сильний спорткар e-T16",
       "source_title": "Rumor: Peugeot plans to make its 805 hp reborn rally racer a reality"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://carnewschina.com/2026/12/20/byd-ti-7-february-2027-launch-in-australia-jlr-lawsuit/",
+      "headline": "BYD випустить гібридний Ti 7 в Австралії на тлі судового позову від JLR",
+      "source_title": "BYD Ti 7 nears 400,000 sales as February Australia launch is set amid JLR lawsuit"
     }
   ],
   "slots": [
-    "2026-12-14 13:30",
     "2026-12-14 19:30",
     "2026-12-14 21:00",
     "2026-12-14 21:30",
@@ -1567,7 +1572,8 @@
     "2026-12-20 12:00",
     "2026-12-20 13:30",
     "2026-12-20 15:00",
-    "2026-12-20 16:30"
+    "2026-12-20 16:30",
+    "2026-12-20 18:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1679,6 +1685,7 @@
     "53318806044671",
     "15245713752431586496",
     "9147023631933267968",
-    "18338799214591370752"
+    "18338799214591370752",
+    "14034276109386924670"
   ]
 }
