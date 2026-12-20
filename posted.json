@@ -1523,10 +1523,15 @@
       "link": "https://electrek.co/2026/12/19/volvo-cars-offloads-factories-in-chengdu-and-ghent-in-struggle-for-survival/",
       "headline": "Volvo Cars передає управління заводами у Ченду та Генті компанії Geely за 580 млн доларів",
       "source_title": "Volvo Cars offloads factories in Chengdu and Ghent in struggle for survival"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/dad-spent-350000-to-make-a-cadillac-look-like-a-1950s-suburban-because-he-was-tired-of-g-wagens-280168.html",
+      "headline": "1950s GMC Suburban перетворили на Cadillac Escalade за $350 000",
+      "source_title": "Dad Spent $350,000 To Make a Cadillac Look Like a 1950s Suburban Because He Was Tired of G-Wagens"
     }
   ],
   "slots": [
-    "2026-12-14 21:30",
     "2026-12-15 09:00",
     "2026-12-15 10:30",
     "2026-12-15 12:00",
@@ -1585,7 +1590,8 @@
     "2026-12-20 16:30",
     "2026-12-20 18:00",
     "2026-12-20 19:30",
-    "2026-12-20 21:00"
+    "2026-12-20 21:00",
+    "2026-12-20 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1702,6 +1708,9 @@
     "18410715397973026815",
     "14106295691818070275",
     "14105274861853081475",
-    "63305377998962687"
+    "63305377998962687",
+    "14377604936274011111",
+    "14395710029963395112",
+    "18446743940043407552"
   ]
 }
