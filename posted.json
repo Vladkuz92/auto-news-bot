@@ -1451,10 +1451,33 @@
       "link": "https://www.jalopnik.com/2350736/bmw-dealership-hit-600-000-unauthorized-credit-check/",
       "headline": "Дилер BMW виплатить 600 000 доларів за несанкціоновану перевірку кредиту",
       "source_title": "BMW Dealership Hit With $600,000 Penalty Over Unauthorized Credit Check"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/all-new-2027-nissan-skyline-already-gets-a-widebody-special-edition-though-only-in-fantasy-land-280029.html",
+      "headline": "Цифровий концепт Nissan Skyline V38 з розширеним кузовом",
+      "source_title": "All-New 2027 Nissan Skyline Already Gets a Widebody Special Edition, Though Only in Fantasy Land"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/new-2027-nissan-skyline-sports-sedan-imagined-in-new-colors-inside-and-out-279981.html",
+      "headline": "",
+      "source_title": "New 2027 Nissan Skyline Sports Sedan Imagined in New Colors Inside and Out"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/2027-nissan-skyline-v38-gets-the-stanced-jdm-treatment-with-digital-color-reel-and-aftermarket-ideas-279916.html",
+      "headline": "",
+      "source_title": "2027 Nissan Skyline V38 Gets the Stanced JDM Treatment With Digital Color Reel and Aftermarket Ideas"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/should-infiniti-redesign-the-q50s-for-north-america-to-be-distinct-from-the-skyline-nope-for-sure-279906.html",
+      "headline": "",
+      "source_title": "Should Infiniti Redesign the Q50S For North America to be Distinct From the Skyline? Nope, For Sure!"
     }
   ],
   "slots": [
-    "2026-12-13 19:30",
     "2026-12-13 21:00",
     "2026-12-13 21:30",
     "2026-12-14 09:00",
@@ -1513,7 +1536,8 @@
     "2026-12-19 18:00",
     "2026-12-19 19:30",
     "2026-12-19 21:00",
-    "2026-12-19 21:30"
+    "2026-12-19 21:30",
+    "2026-12-20 09:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1609,6 +1633,7 @@
     "18442173961208332287",
     "18438231387355203583",
     "566261430353919",
-    "4634343925136621535"
+    "4634343925136621535",
+    "10304517521175951135"
   ]
 }
