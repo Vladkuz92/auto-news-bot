@@ -1511,10 +1511,15 @@
       "link": "https://carnewschina.com/2026/12/20/byd-ti-7-february-2027-launch-in-australia-jlr-lawsuit/",
       "headline": "BYD випустить гібридний Ti 7 в Австралії на тлі судового позову від JLR",
       "source_title": "BYD Ti 7 nears 400,000 sales as February Australia launch is set amid JLR lawsuit"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.carscoops.com/2346608/hummer-x3-largest-ever-made-two-stories-full-bathroom-kitchen-furniture/",
+      "headline": "Усередині найбільшого Hummer H1 у світі облаштували кухню та ванну кімнату",
+      "source_title": "Two Stories, A Full Bath, And Fully Furnished: The Largest Hummer Ever Made"
     }
   ],
   "slots": [
-    "2026-12-14 19:30",
     "2026-12-14 21:00",
     "2026-12-14 21:30",
     "2026-12-15 09:00",
@@ -1573,7 +1578,8 @@
     "2026-12-20 13:30",
     "2026-12-20 15:00",
     "2026-12-20 16:30",
-    "2026-12-20 18:00"
+    "2026-12-20 18:00",
+    "2026-12-20 19:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1686,6 +1692,8 @@
     "15245713752431586496",
     "9147023631933267968",
     "18338799214591370752",
-    "14034276109386924670"
+    "14034276109386924670",
+    "18410715397973026815",
+    "14106295691818070275"
   ]
 }
