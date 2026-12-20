@@ -1493,10 +1493,15 @@
       "link": "https://www.autoevolution.com/news/mg-sells-400000-cars-in-europe-as-chinese-automakers-chip-away-at-the-establishment-280063.html",
       "headline": "MG продала 400 тисяч автомобілів у Європі за рік",
       "source_title": "MG Sells 400,000 Cars in Europe as Chinese Automakers Chip Away at the Establishment"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/ram-1500-and-hd-trucks-recalled-for-potentially-defective-curtain-airbag-inflators-280080.html",
+      "headline": "Відклик пікапів Ram 1500 та HD через дефект бокових подушок безпеки",
+      "source_title": "Ram 1500 and HD Trucks Recalled for Potentially Defective Curtain Airbag Inflators"
     }
   ],
   "slots": [
-    "2026-12-14 10:30",
     "2026-12-14 12:00",
     "2026-12-14 13:30",
     "2026-12-14 19:30",
@@ -1555,7 +1560,8 @@
     "2026-12-20 09:00",
     "2026-12-20 10:30",
     "2026-12-20 12:00",
-    "2026-12-20 13:30"
+    "2026-12-20 13:30",
+    "2026-12-20 15:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1661,6 +1667,9 @@
     "9653633478956808701",
     "18374686576282925884",
     "18415500351936364542",
-    "72340306917654527"
+    "72340306917654527",
+    "9223371766271836160",
+    "18446710538604907520",
+    "53318806044671"
   ]
 }
