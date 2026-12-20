@@ -1475,10 +1475,15 @@
       "link": "https://www.autoevolution.com/news/should-infiniti-redesign-the-q50s-for-north-america-to-be-distinct-from-the-skyline-nope-for-sure-279906.html",
       "headline": "",
       "source_title": "Should Infiniti Redesign the Q50S For North America to be Distinct From the Skyline? Nope, For Sure!"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.jalopnik.com/2347739/worst-plant-gm-fremont-toyota-rehired-union-crew-japan/",
+      "headline": "Toyota найняла працівників найгіршого заводу GM та відправила їх до Японії",
+      "source_title": "Toyota Rehired The Union Crew From GM's Worst Plant For Quality And Flew Them To Japan"
     }
   ],
   "slots": [
-    "2026-12-13 21:00",
     "2026-12-13 21:30",
     "2026-12-14 09:00",
     "2026-12-14 10:30",
@@ -1537,7 +1542,8 @@
     "2026-12-19 19:30",
     "2026-12-19 21:00",
     "2026-12-19 21:30",
-    "2026-12-20 09:00"
+    "2026-12-20 09:00",
+    "2026-12-20 10:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1634,6 +1640,9 @@
     "18438231387355203583",
     "566261430353919",
     "4634343925136621535",
-    "10304517521175951135"
+    "10304517521175951135",
+    "17723713126399",
+    "5479768920169969916",
+    "168211806813693"
   ]
 }
