@@ -1487,10 +1487,15 @@
       "link": "https://www.online.ua/guide/iak-zarejestruvati-avtomobil-privezenii-z-za-kordonu-pokrokova-instrukciia-ta-vartist-u-2026-roci-905997/",
       "headline": "Реєстрація ввезеного з-за кордону автомобіля у 2026 році",
       "source_title": "Як зареєструвати автомобіль, привезений з-за кордону: покрокова інструкція та вартість у 2026 році - Online.ua"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://www.autoevolution.com/news/mg-sells-400000-cars-in-europe-as-chinese-automakers-chip-away-at-the-establishment-280063.html",
+      "headline": "MG продала 400 тисяч автомобілів у Європі за рік",
+      "source_title": "MG Sells 400,000 Cars in Europe as Chinese Automakers Chip Away at the Establishment"
     }
   ],
   "slots": [
-    "2026-12-14 09:00",
     "2026-12-14 10:30",
     "2026-12-14 12:00",
     "2026-12-14 13:30",
@@ -1549,7 +1554,8 @@
     "2026-12-19 21:30",
     "2026-12-20 09:00",
     "2026-12-20 10:30",
-    "2026-12-20 12:00"
+    "2026-12-20 12:00",
+    "2026-12-20 13:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1652,6 +1658,9 @@
     "168211806813693",
     "1145009040959242240",
     "17939178720018366207",
-    "9653633478956808701"
+    "9653633478956808701",
+    "18374686576282925884",
+    "18415500351936364542",
+    "72340306917654527"
   ]
 }
