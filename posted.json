@@ -1517,10 +1517,15 @@
       "link": "https://www.carscoops.com/2346608/hummer-x3-largest-ever-made-two-stories-full-bathroom-kitchen-furniture/",
       "headline": "Усередині найбільшого Hummer H1 у світі облаштували кухню та ванну кімнату",
       "source_title": "Two Stories, A Full Bath, And Fully Furnished: The Largest Hummer Ever Made"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://electrek.co/2026/12/19/volvo-cars-offloads-factories-in-chengdu-and-ghent-in-struggle-for-survival/",
+      "headline": "Volvo Cars передає управління заводами у Ченду та Генті компанії Geely за 580 млн доларів",
+      "source_title": "Volvo Cars offloads factories in Chengdu and Ghent in struggle for survival"
     }
   ],
   "slots": [
-    "2026-12-14 21:00",
     "2026-12-14 21:30",
     "2026-12-15 09:00",
     "2026-12-15 10:30",
@@ -1579,7 +1584,8 @@
     "2026-12-20 15:00",
     "2026-12-20 16:30",
     "2026-12-20 18:00",
-    "2026-12-20 19:30"
+    "2026-12-20 19:30",
+    "2026-12-20 21:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1694,6 +1700,8 @@
     "18338799214591370752",
     "14034276109386924670",
     "18410715397973026815",
-    "14106295691818070275"
+    "14106295691818070275",
+    "14105274861853081475",
+    "63305377998962687"
   ]
 }
