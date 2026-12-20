@@ -1499,10 +1499,15 @@
       "link": "https://www.autoevolution.com/news/ram-1500-and-hd-trucks-recalled-for-potentially-defective-curtain-airbag-inflators-280080.html",
       "headline": "Відклик пікапів Ram 1500 та HD через дефект бокових подушок безпеки",
       "source_title": "Ram 1500 and HD Trucks Recalled for Potentially Defective Curtain Airbag Inflators"
+    },
+    {
+      "date": "2026-12-20",
+      "link": "https://electrek.co/2026/12/20/rumor-peugeot-plans-to-make-its-805-hp-reborn-rally-racer-a-reality/",
+      "headline": "Peugeot планує запустити у серію 805-сильний спорткар e-T16",
+      "source_title": "Rumor: Peugeot plans to make its 805 hp reborn rally racer a reality"
     }
   ],
   "slots": [
-    "2026-12-14 12:00",
     "2026-12-14 13:30",
     "2026-12-14 19:30",
     "2026-12-14 21:00",
@@ -1561,7 +1566,8 @@
     "2026-12-20 10:30",
     "2026-12-20 12:00",
     "2026-12-20 13:30",
-    "2026-12-20 15:00"
+    "2026-12-20 15:00",
+    "2026-12-20 16:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1670,6 +1676,9 @@
     "72340306917654527",
     "9223371766271836160",
     "18446710538604907520",
-    "53318806044671"
+    "53318806044671",
+    "15245713752431586496",
+    "9147023631933267968",
+    "18338799214591370752"
   ]
 }
