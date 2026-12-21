@@ -1589,10 +1589,27 @@
       "link": "https://www.motor1.com/news/819595/audi-100-avant-v8-tuning/",
       "headline": "Німецький майстер створив реальний Audi Widebody Wagon на основі ШІ-рендера",
       "source_title": "This Audi Started As AI. Now It's A Real Widebody V8 Wagon"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.caranddriver.com/news/a74760775/mazda-spirit-racing-3-off-road-cx-5-tokyo-auto-salon/",
+      "headline": "Mazda представить прототип Spirit Racing 3 та позашляхові версії CX-5 у Токіо",
+      "source_title": "Mazda 3 Hot Hatch Prototype Revealed Ahead of Tokyo Auto Salon"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.carscoops.com/2352803/mazda-cx-5-adventure-trekking-concepts/",
+      "headline": "",
+      "source_title": "Mazda CX-5 Adventure And Trekking Concepts Look Ready For The Trail"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.motor1.com/news/819514/mazda-2027-tokyo-auto-salon/",
+      "headline": "",
+      "source_title": "Mazda3 Hot Hatch Revealed Ahead Of 2027 Tokyo Auto Salon"
     }
   ],
   "slots": [
-    "2026-12-15 21:00",
     "2026-12-15 21:30",
     "2026-12-16 09:00",
     "2026-12-16 10:30",
@@ -1651,7 +1668,8 @@
     "2026-12-21 15:00",
     "2026-12-21 16:30",
     "2026-12-21 18:00",
-    "2026-12-21 19:30"
+    "2026-12-21 19:30",
+    "2026-12-21 21:00"
   ],
   "photo_hashes": [
     "553530228479",
