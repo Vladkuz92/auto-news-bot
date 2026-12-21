@@ -1583,10 +1583,15 @@
       "link": "https://www.autoevolution.com/news/stellantis-north-america-faces-pricing-dilemma-over-ai-chips-280224.html",
       "headline": "",
       "source_title": "Rising Chip Prices Could See Stellantis North America Raise Vehicle Prices in January 2027"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.motor1.com/news/819595/audi-100-avant-v8-tuning/",
+      "headline": "Німецький майстер створив реальний Audi Widebody Wagon на основі ШІ-рендера",
+      "source_title": "This Audi Started As AI. Now It's A Real Widebody V8 Wagon"
     }
   ],
   "slots": [
-    "2026-12-15 19:30",
     "2026-12-15 21:00",
     "2026-12-15 21:30",
     "2026-12-16 09:00",
@@ -1645,7 +1650,8 @@
     "2026-12-21 13:30",
     "2026-12-21 15:00",
     "2026-12-21 16:30",
-    "2026-12-21 18:00"
+    "2026-12-21 18:00",
+    "2026-12-21 19:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1782,6 +1788,9 @@
     "18438159087431334046",
     "4882324209623171071",
     "17863246447801597695",
-    "18374967958421172472"
+    "18374967958421172472",
+    "108851634372614",
+    "26922972290815",
+    "18411138613616784129"
   ]
 }
