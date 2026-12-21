@@ -1541,10 +1541,15 @@
       "link": "https://carnewschina.com/2026/12/21/byd-to-enter-f1-by-acquiring-racing-bulls-or-teaming-up-with-williams/",
       "headline": "BYD розглядає можливість купівлі Racing Bulls або партнерства з Williams",
       "source_title": "BYD to enter F1 by acquiring Racing Bulls or teaming up with Williams"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://carnewschina.com/2026/12/21/storm-diane-damages-320-byd-cars-gijon-port-spain/",
+      "headline": "У порту Іспанії через шторм пошкоджено велику партію автомобілів BYD",
+      "source_title": "BYD’s 4,472-car shipment hit by 12m waves in Spain, 320 damaged as Europe deliveries face uncertainty"
     }
   ],
   "slots": [
-    "2026-12-15 12:00",
     "2026-12-15 13:30",
     "2026-12-15 15:00",
     "2026-12-15 16:30",
@@ -1603,7 +1608,8 @@
     "2026-12-20 21:00",
     "2026-12-20 21:30",
     "2026-12-21 09:00",
-    "2026-12-21 10:30"
+    "2026-12-21 10:30",
+    "2026-12-21 12:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1728,6 +1734,9 @@
     "18410466273822571646",
     "17862333699329155296",
     "504721024047120383",
-    "16359057395768823583"
+    "16359057395768823583",
+    "1706441506226176",
+    "9187061764876076815",
+    "97852222930104"
   ]
 }
