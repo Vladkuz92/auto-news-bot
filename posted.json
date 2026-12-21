@@ -1535,10 +1535,15 @@
       "link": "https://insideevs.com/news/819503/rimac-nevera-production-end/",
       "headline": "Rimac завершує виробництво електричного гіперкара Nevera",
       "source_title": "The Rimac Nevera Is Dead"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://carnewschina.com/2026/12/21/byd-to-enter-f1-by-acquiring-racing-bulls-or-teaming-up-with-williams/",
+      "headline": "BYD розглядає можливість купівлі Racing Bulls або партнерства з Williams",
+      "source_title": "BYD to enter F1 by acquiring Racing Bulls or teaming up with Williams"
     }
   ],
   "slots": [
-    "2026-12-15 10:30",
     "2026-12-15 12:00",
     "2026-12-15 13:30",
     "2026-12-15 15:00",
@@ -1597,7 +1602,8 @@
     "2026-12-20 19:30",
     "2026-12-20 21:00",
     "2026-12-20 21:30",
-    "2026-12-21 09:00"
+    "2026-12-21 09:00",
+    "2026-12-21 10:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1720,6 +1726,8 @@
     "18446743940043407552",
     "18442664401010950144",
     "18410466273822571646",
-    "17862333699329155296"
+    "17862333699329155296",
+    "504721024047120383",
+    "16359057395768823583"
   ]
 }
