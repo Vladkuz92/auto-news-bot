@@ -1571,10 +1571,21 @@
       "link": "https://www.autoevolution.com/news/the-dark-side-of-luxury-evs-this-161890-audi-rs-e-tron-gt-just-sold-for-51000-280216.html",
       "headline": "Audi RS e-tron GT втратила понад 110 тисяч доларів вартості",
       "source_title": "The Dark Side of Luxury EVs: This $161,890 Audi RS e-tron GT Just Sold for $51,000"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.caranddriver.com/news/a74759872/stellantis-price-hike-report/",
+      "headline": "Stellantis підвищить ціни на автомобілі в США через вартість чіпів пам'яті",
+      "source_title": "Report: Stellantis to Raise Prices Despite Slow Sales, Blames AI Chips"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.autoevolution.com/news/stellantis-north-america-faces-pricing-dilemma-over-ai-chips-280224.html",
+      "headline": "",
+      "source_title": "Rising Chip Prices Could See Stellantis North America Raise Vehicle Prices in January 2027"
     }
   ],
   "slots": [
-    "2026-12-15 18:00",
     "2026-12-15 19:30",
     "2026-12-15 21:00",
     "2026-12-15 21:30",
@@ -1633,7 +1644,8 @@
     "2026-12-21 12:00",
     "2026-12-21 13:30",
     "2026-12-21 15:00",
-    "2026-12-21 16:30"
+    "2026-12-21 16:30",
+    "2026-12-21 18:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1768,6 +1780,8 @@
     "4611221626093823",
     "4354211839",
     "18438159087431334046",
-    "4882324209623171071"
+    "4882324209623171071",
+    "17863246447801597695",
+    "18374967958421172472"
   ]
 }
