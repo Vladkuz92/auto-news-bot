@@ -1607,10 +1607,15 @@
       "link": "https://www.motor1.com/news/819514/mazda-2027-tokyo-auto-salon/",
       "headline": "",
       "source_title": "Mazda3 Hot Hatch Revealed Ahead Of 2027 Tokyo Auto Salon"
+    },
+    {
+      "date": "2026-12-21",
+      "link": "https://www.thedrive.com/news/evs-with-survival-instincts-gm-patent-proposes-self-driving-away-from-fire",
+      "headline": "GM запатентувала автопілот для порятунку електромобілів від пожежі",
+      "source_title": "EVs With Survival Instincts? GM Patent Proposes Self-Driving Away From Fire"
     }
   ],
   "slots": [
-    "2026-12-15 21:30",
     "2026-12-16 09:00",
     "2026-12-16 10:30",
     "2026-12-16 12:00",
@@ -1669,7 +1674,8 @@
     "2026-12-21 16:30",
     "2026-12-21 18:00",
     "2026-12-21 19:30",
-    "2026-12-21 21:00"
+    "2026-12-21 21:00",
+    "2026-12-21 21:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1809,6 +1815,8 @@
     "18374967958421172472",
     "108851634372614",
     "26922972290815",
-    "18411138613616784129"
+    "18411138613616784129",
+    "17938108485828281090",
+    "18429789345700627447"
   ]
 }
