@@ -861,10 +861,8 @@ REVIEW_FEEDS = {
 }
 # С 22.12.2026: общие ленты (берутся только статьи с «review / first drive / test…» в заголовке)
 REVIEW_GENERAL_FEEDS = {
-    "MotorTrend": "https://www.motortrend.com/feed/",
     "Road & Track": "https://www.roadandtrack.com/rss/all.xml/",
     "Auto Express": "https://www.autoexpress.co.uk/feeds/all",
-    "Evo": "https://www.evo.co.uk/rss",
     "Google News: Top Gear": _gnews("site:topgear.com review", "gb", 7),
     "Google News: The Drive": _gnews("site:thedrive.com review", "us", 7),
     "Google News: Auto Bild": _gnews("site:autobild.de Test", "de", 7),
