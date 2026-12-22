@@ -71,10 +71,12 @@ MAX_ITEMS_FOR_AI = 80
 ARTICLE_CHARS = 6000  # сколько текста статьи отдаём ИИ
 
 
-def _gnews(query, lang="uk"):
-    """Лента Google News по запросу за последние 3 дня."""
-    region = {"uk": "hl=uk&gl=UA&ceid=UA:uk", "en": "hl=en&gl=DE&ceid=DE:en"}[lang]
-    return f"https://news.google.com/rss/search?q={quote_plus(query + ' when:3d')}&{region}"
+def _gnews(query, lang="uk", days=3):
+    """Лента Google News по запросу за последние N дней."""
+    region = {"uk": "hl=uk&gl=UA&ceid=UA:uk", "en": "hl=en&gl=DE&ceid=DE:en",
+              "gb": "hl=en-GB&gl=GB&ceid=GB:en", "us": "hl=en-US&gl=US&ceid=US:en",
+              "de": "hl=de&gl=DE&ceid=DE:de"}[lang]
+    return f"https://news.google.com/rss/search?q={quote_plus(query + f' when:{days}d')}&{region}"
 
 
 # Мировые автоновости
@@ -857,9 +859,25 @@ REVIEW_FEEDS = {
     "Carscoops Reviews": "https://www.carscoops.com/category/reviews/feed/",
     "Electrek Reviews": "https://electrek.co/guides/review/feed/",
 }
+# С 22.12.2026: общие ленты (берутся только статьи с «review / first drive / test…» в заголовке)
+REVIEW_GENERAL_FEEDS = {
+    "MotorTrend": "https://www.motortrend.com/feed/",
+    "Road & Track": "https://www.roadandtrack.com/rss/all.xml/",
+    "Auto Express": "https://www.autoexpress.co.uk/feeds/all",
+    "Evo": "https://www.evo.co.uk/rss",
+    "Google News: Top Gear": _gnews("site:topgear.com review", "gb", 7),
+    "Google News: The Drive": _gnews("site:thedrive.com review", "us", 7),
+    "Google News: Auto Bild": _gnews("site:autobild.de Test", "de", 7),
+    "Google News: auto motor und sport": _gnews("site:auto-motor-und-sport.de Fahrbericht OR Test", "de", 7),
+}
+# С 22.12.2026: украинские тест-драйвы — ПРИОРИТЕТ (решение пользователя)
+REVIEW_UA_FEEDS = {
+    "Google News: тест-драйв": _gnews("тест-драйв", "uk", 7),
+    "Google News: огляд авто": _gnews("огляд авто OR огляд автомобіля OR тест авто", "uk", 7),
+}
 REVIEW_MAX_AGE_HOURS = 7 * 24
 REVIEW_WORDS = re.compile(r"review|first drive|test drive|driven|road test|tested|we drove|drive:|"
-                          r"тест-драйв|огляд", re.I)
+                          r"тест-драйв|тест|огляд|im test|fahrbericht|erste fahrt|testbericht|\btest\b", re.I)
 REVIEW_PHOTOS = 10           # с 22.12.2026: до 10 фото на всю серию (было 5)
 REVIEW_MIN_PHOTOS = 5        # меньше подходящих фото в статье — берём другой обзор
 REVIEW_CANDIDATE_PHOTOS = 14 # сколько фото показать Gemini на выбор
@@ -871,13 +889,15 @@ REVIEW_PICK = """Ти — редактор українського Telegram-к�
 справжній ТЕСТ-ДРАЙВ або детальний ОГЛЯД конкретної моделі (журналіст їздив на машині або детально її оглянув).
 НЕ підходять: новини, чутки, тизери, порівняння «що купити», відкликання, статті про продажі чи компанії.
 Перевага — цікаві моделі для широкої аудиторії (нові моделі, популярні марки, електромобілі).
+ПРІОРИТЕТ УКРАЇНСЬКИМ: статті з позначкою [UA] (українські сайти) став ПЕРШИМИ, якщо це справжній тест-драйв
+чи огляд конкретної моделі (не новина, не реклама автосалону, не підбірка). Статті німецькою чи англійською - теж підходять.
 Не обирай модель, про яку вже був пост:
 {recent}
 
 Статті:
 {items}
 
-Поверни ТІЛЬКИ JSON: {{"order": [<номери статей від найкращої, до 3 шт., або [] якщо жодна не підходить>]}}"""
+Поверни ТІЛЬКИ JSON: {{"order": [<номери статей від найкращої, до 5 шт., або [] якщо жодна не підходить>]}}"""
 
 REVIEW_TASK = """Ти — автор українського Telegram-каналу про автомобілі. Зроби рубрику «Тест-драйв» {lang}
 за статтею нижче: серію з 5 коротких повідомлень, які виходять одне за одним. До кожного повідомлення - свої фото.
@@ -992,18 +1012,30 @@ def build_review_messages(choice, item, photos):
 
 def run_review(state, slot, recent_titles, prepare, all_items):
     """Серия «Тест-драйв». Возвращает True, если опубликовано (или показано в пробном запуске)."""
+    ua = [dict(it, ua=True) for it in fetch_news(REVIEW_UA_FEEDS, REVIEW_MAX_AGE_HOURS)
+          if REVIEW_WORDS.search(it["title"])]
     raw = fetch_news(REVIEW_FEEDS, REVIEW_MAX_AGE_HOURS)
+    raw += [it for it in fetch_news(REVIEW_GENERAL_FEEDS, REVIEW_MAX_AGE_HOURS) if REVIEW_WORDS.search(it["title"])]
     raw += [it for it in all_items if REVIEW_WORDS.search(it["title"])]
-    pool = prepare(raw)[:40]
-    print(f"[ok] Обзоров-кандидатов: {len(pool)}")
+    pool = prepare(ua)[:15] + prepare(raw)[:35]
+    print(f"[ok] Обзоров-кандидатов: {len(pool)} (украинских: {sum(1 for it in pool if it.get('ua'))})")
     if not pool:
         return False
     recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
-    pick = ask_gemini(REVIEW_PICK.format(recent=recent, items=news_list(pool)), "order")
-    order = [i for i in pick.get("order") or [] if isinstance(i, int) and 0 <= i < len(pool)][:3]
+    listing = "\n".join(f"[{i}] {'[UA] ' if it.get('ua') else ''}({it['source']}) {it['title']}"
+                        for i, it in enumerate(pool))
+    pick = ask_gemini(REVIEW_PICK.format(recent=recent, items=listing), "order")
+    order = [i for i in pick.get("order") or [] if isinstance(i, int) and 0 <= i < len(pool)][:5]
+    order.sort(key=lambda i: not pool[i].get("ua"))  # украинские — первыми (приоритет), порядок ИИ внутри групп
     for i in order:
         item = pool[i]
-        print(f"[ok] Обзор-кандидат: ({item['source']}) {item['title']}")
+        print(f"[ok] Обзор-кандидат: {'[UA] ' if item.get('ua') else ''}({item['source']}) {item['title']}")
+        if "news.google.com" in item["link"]:
+            item["link"] = resolve_google_link(item["link"])
+            print(f"[ok] Настоящая ссылка: {item['link']}")
+            if "news.google.com" in item["link"] or already_posted(item["title"], item["link"], state):
+                print("[..] Статью не открыть или она уже была — следующий обзор")
+                continue
         text, page_images = load_article(item["link"])
         if len(text) < 800:
             print(f"[..] Текст статьи короткий ({len(text)} символов) — следующий обзор")
