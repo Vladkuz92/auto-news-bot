@@ -1213,7 +1213,8 @@ def autoria_reviews(model):
         # сводка: общие оценки и частые плюсы/минусы
         summary = page[page.find("Загальний рейтинг"):page.find("Середня ціна")] if "Загальний рейтинг" in page else ""
         # сами отзывы — после «Мої відгуки», без кнопок и служебных строк
-        body = page[page.find("Мої відгуки") + 12:] if "Мої відгуки" in page else page
+        body = page[page.rfind("Мої відгуки") + 12:] if "Мої відгуки" in page else page
+        body = body.lstrip("→ \n")
         junk = re.compile(r"^(Читати (весь|короткий) відгук|Відгук був корисний\??|Так|Ні|Поскаржитися|Залишити відгук|"
                           r"Відповісти|Показати ще|Фільтр|Сортування:?|По даті|По наповненню|За рейтингом|\d+ місце)$", re.I)
         body = "\n".join(l for l in body.splitlines() if not junk.match(l))
