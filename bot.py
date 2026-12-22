@@ -971,6 +971,7 @@ REVIEW_TASK = """Ти — автор українського Telegram-кана�
 Відео з офіційного каналу марки бери ОБОВ'ЯЗКОВО, якщо воно про цю модель. Якщо є відео про їзду чи огляд - вони кращі.
 Не бери два варіанти того самого відео різними мовами. Куди ставити: прем'єра/презентація/зовнішній вигляд -
 після "Зовнішність"; салон - після "Салон"; їзда/тест - після "Двигун і їзда".
+Для ВЖИВАНОГО авто - тільки відео того самого покоління (тих самих років), НЕ про нову модель.
 Якщо відео немає або всі про інші моделі - "videos": [].
 ДОВЖИНА: кожна частина 300-650 символів.
 СПИСКИ: «Плюси:», «Мінуси:» (і «Слабкі місця:») - кожен пункт з НОВОГО рядка через «- », між блоками порожній рядок.
@@ -1358,8 +1359,9 @@ def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
         if kind == "video":
             url = f"https://www.youtube.com/watch?v={p['id']}"
             head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total} · Відео</b>"
-            body = f"{esc(p['title'])}" + (f" ({esc(p['channel'])})" if p.get("channel") else "")
-            messages.append((f'{head}\n\n<a href="{url}">{body}</a>', [], url))
+            body = f"▶️ {esc(p['title'])}" + (f" ({esc(p['channel'])})" if p.get("channel") else "")
+            # с 22.12.2026: ссылка ОТКРЫТЫМ текстом — так Telegram надёжнее строит плеер (под текстом-ссылкой не строил)
+            messages.append((f"{head}\n\n{body}\n{url}", [], url))
             continue
         section = "" if n == 1 else f" · {esc(p.get('section'))}"
         head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total}{section}</b>"
@@ -1432,6 +1434,12 @@ def run_review(state, slot, recent_titles, prepare, all_items):
         for v in youtube_official(models.get(str(i), "")):
             if v["id"] not in {x["id"] for x in videos}:
                 videos.append(v)
+        if is_used:  # с 22.12.2026: к б/у — не ролики про новое поколение (премьеры, «new», «all-new»)
+            new_re = re.compile(r"\bnew\b|all-new|premiere|прем'єр|world premiere|first driving footage|reveal|debut|"
+                                r"\bneue?\b|nouvelle|нов(ий|а|е)\b", re.I)
+            for v in [v for v in videos if new_re.search(v["title"])]:
+                print(f"     [-] видео про новое поколение, к б/у не подходит: {v['title'][:70]}")
+            videos = [v for v in videos if not new_re.search(v["title"])]
         videos = videos[:4]
         mname = models.get(str(i), "")
         yt_c = youtube_comments(mname, is_used)
@@ -1498,6 +1506,10 @@ STYLE_NAMES = {"news": "новость + обсуждение", "lively": "жи�
 
 
 def main():
+    if MANUAL_STYLE == "videotest" and FORCE:  # с 22.12.2026: одно тестовое сообщение с видео — проверить плеер
+        url = "https://www.youtube.com/watch?v=5ioOiuE7Mow"
+        send_video_message(f"{REVIEW_MARK} <b>ТЕСТ · перевірка відео</b>\n\n▶️ Porsche (офіційний канал)\n{url}", url)
+        return
     if MANUAL_STYLE == "yttest" and FORCE:  # проверка поиска YouTube без Gemini и без публикации
         for m in ("Renault Symbioz", "Toyota RAV4", "VW Tiguan", "Mercedes-AMG GT", "Kia EV4"):
             print(f"\n=== YouTube: {m}")
