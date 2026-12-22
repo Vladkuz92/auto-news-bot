@@ -966,9 +966,12 @@ REVIEW_TASK = """Ти — автор українського Telegram-кана�
 не бери фото, де не ця машина, логотипи, людей крупним планом, графіки.
 ДУЖЕ ВАЖЛИВО: на сторінці бувають фото ІНШИХ моделей (блок «схожі статті») - вони дуже схожі, але це інша машина.
 Дивись на назву файлу поруч із фото: якщо там інша модель, інший тип кузова (SUV, coupe, wagon) або інший рік - НЕ бери це фото.
-ВІДЕО: з наданого списку обери до {max_videos} відео саме про цю машину (не рекламу, не інші моделі) і вкажи,
-після якої частини його поставити: про салон/огляд навколо машини - "Салон", про їзду/тест - "Двигун і їзда".
-Якщо відео немає або не підходять - "videos": [].
+ВІДЕО: з наданого списку обери до {max_videos} відео саме про цю модель (не інші моделі). Підходить БУДЬ-ЯКЕ відео,
+де видно цю машину: прем'єра, презентація, реклама моделі, їзда, огляд - мова відео не важлива (рішення власника каналу).
+Відео з офіційного каналу марки бери ОБОВ'ЯЗКОВО, якщо воно про цю модель. Якщо є відео про їзду чи огляд - вони кращі.
+Не бери два варіанти того самого відео різними мовами. Куди ставити: прем'єра/презентація/зовнішній вигляд -
+після "Зовнішність"; салон - після "Салон"; їзда/тест - після "Двигун і їзда".
+Якщо відео немає або всі про інші моделі - "videos": [].
 ДОВЖИНА: кожна частина 300-650 символів.
 СПИСКИ: «Плюси:», «Мінуси:» (і «Слабкі місця:») - кожен пункт з НОВОГО рядка через «- », між блоками порожній рядок.
 """ + REVIEW_STYLE + """
@@ -1122,8 +1125,14 @@ def youtube_official(model):
                 det = _yt("videos", part="contentDetails", id=",".join(v["id"] for v in picked))
                 dur = {d["id"]: _iso_seconds(d["contentDetails"].get("duration", "")) for d in det.get("items", [])}
                 for v in picked:
-                    if 60 <= dur.get(v["id"], 0) <= 1200 and v["id"] not in {x["id"] for x in videos}:
-                        videos.append(v)
+                    v["sec"] = dur.get(v["id"], 0)
+                    if not 60 <= v["sec"] <= 1200 or v["id"] in {x["id"] for x in videos}:
+                        continue
+                    # тот же ролик на другом языке: тот же канал и та же длительность (±3 с) — берём один (первый, обычно англ.)
+                    if any(x["channel"] == v["channel"] and abs(x.get("sec", 0) - v["sec"]) <= 3 for x in videos):
+                        print(f"     [-] языковая копия: {v['title'][:70]}")
+                        continue
+                    videos.append(v)
             if len(videos) >= REVIEW_MAX_VIDEOS:
                 break
         videos = videos[:REVIEW_MAX_VIDEOS]
@@ -1333,6 +1342,13 @@ def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
             while pos + 1 < len(plan) and plan[pos + 1][0] == "video":
                 pos += 1
             plan.insert(pos + 1, ("video", videos[i], []))
+    if not taken:  # с 22.12.2026: официальный ролик модели есть, а ИИ его не поставил — ставим после «Зовнішність»
+        off = next((v for v in videos if "офіційний канал" in v.get("channel", "")), None)
+        if off:
+            pos = next((k for k, (kind, p, _) in enumerate(plan)
+                        if kind == "part" and "зовніш" in str(p.get("section", "")).lower()), min(1, len(plan) - 1))
+            plan.insert(pos + 1, ("video", off, []))
+            print(f"[ok] Официальное видео добавлено после «Зовнішність»: {off['title'][:70]}")
     total = len(plan)
     tags = tag_line(choice.get("hashtags"))
     src_name = re.sub(r"\s*Reviews$", "", re.sub(r"\s+-\s+[^-]+$", "", item["source"]))
