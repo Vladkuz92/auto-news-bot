@@ -523,7 +523,7 @@ def list_gemini_models():
 _MODELS_CACHE = []
 
 
-def ask_gemini(prompt, required_field, images=None):
+def ask_gemini(prompt, required_field, images=None, labels=None):
     """Пробует модели по очереди; при перегрузке Google ждёт и повторяет. Возвращает JSON-ответ.
     images — список JPEG (байты): Gemini видит их как «Фото 0», «Фото 1»… (для серии «Тест-драйв»)."""
     if not _MODELS_CACHE:
@@ -531,7 +531,8 @@ def ask_gemini(prompt, required_field, images=None):
     models = _MODELS_CACHE
     parts = [{"text": prompt}]
     for i, jpeg in enumerate(images or []):
-        parts.append({"text": f"Фото {i}:"})
+        label = f" (файл: {labels[i]})" if labels and i < len(labels) and labels[i] else ""
+        parts.append({"text": f"Фото {i}{label}:"})
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()}})
     body = {
         "contents": [{"parts": parts}],
@@ -899,6 +900,8 @@ REVIEW_TASK = """Ти — автор українського Telegram-кана�
 ПРАВИЛА ДЛЯ ФОТО: використай якомога більше доречних фото, до {photos} на всю серію; кожне фото - тільки один раз;
 фото має ТОЧНО показувати те, про що частина (салон - тільки до «Салон», зовні - до «Вступ»/«Зовнішність»);
 не бери фото, де не ця машина, логотипи, людей крупним планом, графіки.
+ДУЖЕ ВАЖЛИВО: на сторінці бувають фото ІНШИХ моделей (блок «схожі статті») - вони дуже схожі, але це інша машина.
+Дивись на назву файлу поруч із фото: якщо там інша модель, інший тип кузова (SUV, coupe, wagon) або інший рік - НЕ бери це фото.
 ПРАВИЛА ДЛЯ ТЕКСТУ: кожна частина 300-650 символів; лише факти зі статті (цифри, ціни, назви - точно як у статті);
 нічого не вигадуй; якщо для частини фактів мало - пиши коротше. Назви марок і моделей - латиницею, як в оригіналі.
 """ + STYLE_RULES + """
@@ -934,6 +937,28 @@ def _fit(text, limit):
             return text[: max(0, limit - 1)]
         text = shorter
     return text
+
+
+def photo_name(u):
+    """Имя файла фото без размеров и расширения: «2027-mercedes-amg-gt-55-4-door-coupe»."""
+    return photo_key(u).rsplit("/", 1)[-1][:80]
+
+
+def same_car_photos(photos, title):
+    """Отсев фото из блока «похожие статьи»: если в имени файла стоит год модели, которого нет
+    ни в заголовке статьи, ни у главного фото (2028-…-suv рядом с обзором 2027 года) — это другая машина."""
+    years_of = lambda t: set(re.findall(r"(?<!\d)(20[1-3]\d)(?!\d)", t))
+    allowed = years_of(title) | (years_of(photo_name(photos[0][0])) if photos else set())
+    if not allowed:
+        return photos
+    out = []
+    for p in photos:
+        years = years_of(photo_name(p[0]))
+        if years and not (years & allowed):
+            print(f"[..] Фото другой модели (год {', '.join(sorted(years))}) — пропущено: {p[0][:90]}")
+            continue
+        out.append(p)
+    return out
 
 
 def build_review_messages(choice, item, photos):
@@ -987,12 +1012,14 @@ def run_review(state, slot, recent_titles, prepare, all_items):
         candidates = ([item["image"]] if item.get("image") else []) + page_images
         photos = download_photos(candidates, state.get("photo_hashes", []), limit=REVIEW_CANDIDATE_PHOTOS,
                                  max_candidates=40)
+        photos = same_car_photos(photos, item["title"])
         if len(photos) < REVIEW_MIN_PHOTOS:
             print(f"[..] Подходящих фото {len(photos)} из {REVIEW_MIN_PHOTOS} — следующий обзор")
             continue
         prompt = REVIEW_TASK.format(lang=LANGUAGE, source=item["source"], title=item["title"], text=text,
                                     n=len(photos), last=len(photos) - 1, photos=REVIEW_PHOTOS)
-        choice = ask_gemini(prompt, "parts", images=[_small_jpeg(b) for _, b, _ in photos])
+        choice = ask_gemini(prompt, "parts", images=[_small_jpeg(b) for _, b, _ in photos],
+                            labels=[photo_name(u) for u, _, _ in photos])
         model, messages = build_review_messages(choice, item, photos)
         if len(messages) < 3:
             raise RuntimeError(f"ИИ вернул слишком мало частей: {len(messages)}")
