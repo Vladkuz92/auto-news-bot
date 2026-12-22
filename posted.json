@@ -1667,10 +1667,21 @@
       "link": "https://autogeek.com.ua/test-drajv-krosovera-renault-symbioz-gibrydnyj-debyut-brendu/",
       "headline": "Тест-драйв: Renault Symbioz",
       "source_title": "Тест-драйв кросовера Renault Symbioz: гібридний дебют бренду - Autogeek"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.caranddriver.com/news/a74764360/aston-martin-amr-dreadnought-dakar-rally-2027-debut/",
+      "headline": "Aston Martin представить на ралі Дакар позашляховик AMR Dreadnought",
+      "source_title": "Aston Martin Turned a Video Game Car into a Dakar Competitor"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.motor1.com/news/819594/aston-martin-dreadnought-dakar-specs/",
+      "headline": "",
+      "source_title": "Aston Martin's Dakar SUV Packs A Twin-Turbo V6 And Serious Racing Hardware"
     }
   ],
   "slots": [
-    "2026-12-16 16:30",
     "2026-12-16 18:00",
     "2026-12-16 19:30",
     "2026-12-16 21:00",
@@ -1729,12 +1740,10 @@
     "2026-12-22 10:30",
     "2026-12-22 11:31 manual",
     "2026-12-22 12:00",
-    "2026-12-22 12:32 manual"
+    "2026-12-22 12:32 manual",
+    "2026-12-22 13:30"
   ],
   "photo_hashes": [
-    "212072482533375",
-    "10124233277603512319",
-    "14375918296111507455",
     "18375534976029425663",
     "9476559330743673855",
     "14971997302674129792",
@@ -1881,6 +1890,9 @@
     "216199973492800664",
     "13764758847564546243",
     "18438282107282259968",
-    "17940362690040104719"
+    "17940362690040104719",
+    "18446675636692975228",
+    "4611557932864597823",
+    "266759585599"
   ]
 }
