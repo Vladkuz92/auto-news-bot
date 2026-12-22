@@ -893,6 +893,9 @@ REVIEW_PHOTOS = 10           # до 10 фото на всю серию
 REVIEW_MIN_PHOTOS = 5        # меньше подходящих фото в статье — берём другой обзор
 REVIEW_CANDIDATE_PHOTOS = 14 # сколько фото показать Gemini на выбор
 REVIEW_MAX_VIDEOS = 2        # видео из статьи в середине серии
+# С 22.12.2026 21:06 видео ВЫКЛЮЧЕНЫ (решение пользователя: Telegram не показывает плеер, ссылка открывается вне Telegram).
+# Вернуть — REVIEW_VIDEOS = True (код поиска видео и сообщений «Відео» сохранён).
+REVIEW_VIDEOS = False
 REVIEW_MARK = "🚗"
 REVIEW_PAUSE = 2             # секунд между сообщениями серии
 
@@ -1343,7 +1346,7 @@ def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
             while pos + 1 < len(plan) and plan[pos + 1][0] == "video":
                 pos += 1
             plan.insert(pos + 1, ("video", videos[i], []))
-    if not taken:  # с 22.12.2026: официальный ролик модели есть, а ИИ его не поставил — ставим после «Зовнішність»
+    if not taken and REVIEW_VIDEOS:  # официальный ролик модели есть, а ИИ его не поставил — ставим после «Зовнішність»
         off = next((v for v in videos if "офіційний канал" in v.get("channel", "")), None)
         if off:
             pos = next((k for k, (kind, p, _) in enumerate(plan)
@@ -1455,8 +1458,8 @@ def run_review(state, slot, recent_titles, prepare, all_items):
         if len(photos) < REVIEW_MIN_PHOTOS:
             print(f"[..] Подходящих фото {len(photos)} из {REVIEW_MIN_PHOTOS} — следующий обзор")
             continue
-        videos = article_videos(item["link"])
-        for v in youtube_official(models.get(str(i), "")):
+        videos = article_videos(item["link"]) if REVIEW_VIDEOS else []
+        for v in (youtube_official(models.get(str(i), "")) if REVIEW_VIDEOS else []):
             if v["id"] not in {x["id"] for x in videos}:
                 videos.append(v)
         if is_used:  # с 22.12.2026: к б/у — не ролики про новое поколение (премьеры, «new», «all-new»)
