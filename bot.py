@@ -1053,6 +1053,18 @@ def _yt(path, **params):
     return r.json()
 
 
+YT_BAD_TITLE = re.compile(r"#shorts|how to|how-to|tutorial|manual|owner'?s guide|seat\b|button|setup|pairing|"
+                          r"connect|bluetooth|app\b|live\b|livestream|press conference|ad\b|commercial", re.I)
+
+
+def _iso_seconds(d):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or "")
+    if not m:
+        return 0
+    days, h, mi, sec = (int(x or 0) for x in m.groups())
+    return days * 86400 + h * 3600 + mi * 60 + sec
+
+
 def youtube_official(model):
     """С 22.12.2026: ролики про модель только с ОФИЦИАЛЬНЫХ каналов марки (решение пользователя).
     Сначала находим официальные каналы марки (большие, с маркой в названии), потом ищем модель внутри них.
@@ -1065,12 +1077,18 @@ def youtube_official(model):
     name = [w for w in words[1:] if not re.fullmatch(r"20\d\d", w)]
     key_word = (name[0] if name else "").lower()
     try:
-        found = _yt("search", part="snippet", q=f"{brand} official", type="channel", maxResults=10)
-        cands = []
-        for it in found.get("items", []):
-            ch = it["snippet"]["channelTitle"]
-            if brand.split()[0] in ch.lower() and not YT_NOT_OFFICIAL.search(ch):
-                cands.append((it["snippet"]["channelId"], ch))
+        items = []
+        for q in (f"{brand} official", f"{brand} global europe"):
+            items += _yt("search", part="snippet", q=q, type="channel", maxResults=10).get("items", [])
+        cands, seen_ch = [], set()
+        for it in items:
+            cid, ch = it["snippet"]["channelId"], it["snippet"]["channelTitle"].strip()
+            if cid in seen_ch:
+                continue
+            seen_ch.add(cid)
+            # название канала должно НАЧИНАТЬСЯ с марки («Kia Europe» — да, «Baby Kia», «KIA TIGERS» — нет)
+            if ch.lower().startswith(brand) and not YT_NOT_OFFICIAL.search(ch) and "tigers" not in ch.lower():
+                cands.append((cid, ch))
             else:
                 print(f"     [-] не официальный канал: {ch}")
         if not cands:
@@ -1078,20 +1096,34 @@ def youtube_official(model):
             return []
         stats = _yt("channels", part="statistics", id=",".join(c for c, _ in cands))
         subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount") or 0) for c in stats.get("items", [])}
-        channels = sorted([(subs.get(c, 0), c, ch) for c, ch in cands if subs.get(c, 0) >= YT_MIN_SUBSCRIBERS],
-                          reverse=True)[:3]
-        print("[ok] YouTube: официальные каналы — " + (", ".join(f"{ch} ({n:,})" for n, _, ch in channels) or "нет"))
+        def prio(ch):  # глобальный / европейский / украинский канал марки — первым, региональные (India…) — потом
+            rest = ch.lower()[len(brand):].strip(" -")
+            if rest in ("", "official", "global", "worldwide", "international", "europe", "uk", "ukraine", "україна",
+                        "group", "deutschland", "brand", "global newsroom"):
+                return 0
+            if rest in ("usa", "us", "canada", "australia", "nederland", "france", "españa", "italia", "polska"):
+                return 1
+            return 2
+        channels = sorted([(prio(ch), -subs.get(c, 0), c, ch) for c, ch in cands if subs.get(c, 0) >= YT_MIN_SUBSCRIBERS])[:4]
+        print("[ok] YouTube: официальные каналы — " + (", ".join(f"{ch} ({-n:,})" for _, n, _, ch in channels) or "нет"))
         videos = []
-        for _, cid, ch in channels:
+        for _, _, cid, ch in channels:
             res = _yt("search", part="snippet", channelId=cid, q=" ".join(name) or model, type="video",
-                      maxResults=5, order="relevance")
+                      maxResults=8, order="relevance")
+            picked = []
             for it in res.get("items", []):
                 title = html.unescape(it["snippet"]["title"])
                 if key_word and key_word not in title.lower().replace(" ", "") and key_word not in title.lower():
                     continue  # ролик не про эту модель
-                vid = it["id"]["videoId"]
-                if vid not in {v["id"] for v in videos}:
-                    videos.append({"id": vid, "title": title, "channel": f"{ch} (офіційний канал)"})
+                if YT_BAD_TITLE.search(title):
+                    continue  # Shorts, инструкции, кнопки, сиденья
+                picked.append({"id": it["id"]["videoId"], "title": title, "channel": f"{ch} (офіційний канал)"})
+            if picked:  # длительность: от 1 до 20 минут (не Shorts и не часовые трансляции)
+                det = _yt("videos", part="contentDetails", id=",".join(v["id"] for v in picked))
+                dur = {d["id"]: _iso_seconds(d["contentDetails"].get("duration", "")) for d in det.get("items", [])}
+                for v in picked:
+                    if 60 <= dur.get(v["id"], 0) <= 1200 and v["id"] not in {x["id"] for x in videos}:
+                        videos.append(v)
             if len(videos) >= REVIEW_MAX_VIDEOS:
                 break
         videos = videos[:REVIEW_MAX_VIDEOS]
