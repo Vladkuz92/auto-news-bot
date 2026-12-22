@@ -341,15 +341,23 @@ BAD_IMG_WORDS = re.compile(r"logo|icon|avatar|sprite|favicon|placeholder|blank|p
 
 def _best_from_srcset(srcset):
     """Из srcset берём самый большой вариант картинки."""
-    best, best_w = "", -1
-    for part in srcset.split(","):
-        bits = part.strip().split()
-        if not bits:
-            continue
-        w = int(re.sub(r"\D", "", bits[1]) or 0) if len(bits) > 1 else 0
-        if w > best_w:
-            best, best_w = bits[0], w
-    return best
+    # с 22.12.2026: адреса могут содержать запятые (Car and Driver: ?crop=0.7xw:0.3xh;0,0.1xh) —
+    # поэтому ищем пары «адрес ширинаw», а не делим по запятой
+    pairs = re.findall(r"(\S+)\s+(\d+)w", srcset)
+    if pairs:
+        return max(pairs, key=lambda p: int(p[1]))[0].lstrip(",")
+    first = srcset.strip().split()
+    return first[0].rstrip(",") if first else ""
+
+
+def photo_key(u):
+    """Ключ «одно и то же фото»: без параметров, расширения и размеров в адресе
+    (у Motor1 одно фото лежит как …/s1/….jpg, …/s3/….webp и т.д.)."""
+    key = re.sub(r"\?.*$", "", u).lower()
+    key = re.sub(r"\.(jpe?g|png|webp|avif)$", "", key)
+    key = re.sub(r"/s\d/", "/s/", key)
+    key = re.sub(r"[-_]\d{2,4}x\d{2,4}(?=[-_.]|$)", "", key)
+    return key
 
 
 def article_image_urls(page, url):
@@ -375,7 +383,7 @@ def article_image_urls(page, url):
     out, seen = [], set()
     for u in found:
         u = urljoin(url, html.unescape(u.strip()))
-        key = re.sub(r"\?.*$", "", u).lower()
+        key = photo_key(u)
         if not u.startswith("http") or BAD_IMG_WORDS.search(u) or u.startswith("data:") or key in seen:
             continue
         seen.add(key)
@@ -427,12 +435,12 @@ def _same_photo(fp, hashes):
     return any(bin(fp ^ int(other)).count("1") <= 6 for other in hashes)
 
 
-def download_photos(urls, used_hashes=(), limit=PHOTOS_PER_POST):
+def download_photos(urls, used_hashes=(), limit=PHOTOS_PER_POST, max_candidates=MAX_PHOTO_CANDIDATES):
     """Скачивает картинки, отсеивает мелкие, не горизонтальные, одинаковые и уже бывшие в прошлых постах,
     перекодирует в JPEG. Возвращает список (адрес, байты JPEG, отпечаток).
     Лучше меньше фото, чем чужие: если подходящее одно — в посте будет одно."""
     photos, hashes = [], []
-    for url in urls[:MAX_PHOTO_CANDIDATES]:
+    for url in urls[:max_candidates]:
         if len(photos) >= limit:
             break
         try:
@@ -974,7 +982,8 @@ def run_review(state, slot, recent_titles, prepare, all_items):
             print(f"[..] Текст статьи короткий ({len(text)} символов) — следующий обзор")
             continue
         candidates = ([item["image"]] if item.get("image") else []) + page_images
-        photos = download_photos(candidates, state.get("photo_hashes", []), limit=REVIEW_CANDIDATE_PHOTOS)
+        photos = download_photos(candidates, state.get("photo_hashes", []), limit=REVIEW_CANDIDATE_PHOTOS,
+                                 max_candidates=40)
         if len(photos) < REVIEW_MIN_PHOTOS:
             print(f"[..] Подходящих фото {len(photos)} из {REVIEW_MIN_PHOTOS} — следующий обзор")
             continue
