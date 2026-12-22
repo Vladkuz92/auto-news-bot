@@ -1137,6 +1137,81 @@ def youtube_official(model):
 
 # ---------- мнения владельцев с Reddit (с 22.12.2026, работает только при заданном ключе) ----------
 
+# ---------- мнения владельцев: комментарии YouTube и отзывы AUTO.RIA (с 22.12.2026, бесплатно) ----------
+
+OPINION_CHARS = 2500   # на каждый источник мнений
+
+
+def youtube_comments(model, used=False):
+    """Лучшие комментарии под популярными обзорами модели на YouTube (там владельцы пишут про расход, поломки).
+    Нужен ключ YOUTUBE_API_KEY. Расход: поиск 100 + по 1 единице на ролик."""
+    if not (YOUTUBE_KEY and model):
+        return ""
+    try:
+        q = f"{model} owner review problems" if used else f"{model} review"
+        res = _yt("search", part="snippet", q=q, type="video", maxResults=6, order="relevance",
+                  relevanceLanguage="en")
+        key_word = (model.split()[1] if len(model.split()) > 1 else model).lower()
+        vids = [it for it in res.get("items", []) if key_word in html.unescape(it["snippet"]["title"]).lower()][:3]
+        lines = []
+        for it in vids:
+            vid, title = it["id"]["videoId"], html.unescape(it["snippet"]["title"])
+            try:
+                th = _yt("commentThreads", part="snippet", videoId=vid, maxResults=40, order="relevance",
+                         textFormat="plainText")
+            except Exception:
+                continue  # комментарии отключены
+            comments = []
+            for c in th.get("items", []):
+                top = c["snippet"]["topLevelComment"]["snippet"]
+                text = clean_text(top.get("textDisplay", ""), 400)
+                if len(text) >= 40 and top.get("likeCount", 0) >= 2:
+                    comments.append((top.get("likeCount", 0), text))
+            comments.sort(reverse=True)
+            if comments:
+                lines.append(f"Під відео «{title}»:")
+                lines += [f"  - ({likes} лайків) {t}" for likes, t in comments[:8]]
+        text = "\n".join(lines)[:OPINION_CHARS]
+        print(f"[ok] Комментарии YouTube: {len(vids)} роликов, {len(text)} символов")
+        return text
+    except Exception as e:
+        print(f"[!] Комментарии YouTube не получены: {e}")
+        return ""
+
+
+AUTORIA_BRANDS = {"vw": "volkswagen", "mercedes": "mercedes-benz", "mercedes-amg": "mercedes-benz",
+                  "land": "land-rover", "range": "land-rover", "alfa": "alfa-romeo", "aston": "aston-martin"}
+
+
+def autoria_reviews(model):
+    """Отзывы владельцев на AUTO.RIA (auto.ria.com/uk/reviews/<марка>/<модель>/): общий рейтинг и тексты отзывов."""
+    words = [w for w in model.split() if not re.fullmatch(r"20\d\d", w)]
+    if len(words) < 2:
+        return ""
+    brand = AUTORIA_BRANDS.get(words[0].lower(), words[0].lower())
+    if words[0].lower() == "land" and len(words) > 2:
+        words = words[1:]
+    slugs = [re.sub(r"[^a-z0-9]+", "-", "-".join(words[1:n]).lower()).strip("-") for n in (2, 3)]
+    for slug in dict.fromkeys(slugs):
+        url = f"https://auto.ria.com/uk/reviews/{brand}/{slug}/"
+        try:
+            r = requests.get(url, headers=BROWSER_HEADERS, timeout=20)
+        except Exception as e:
+            print(f"[!] AUTO.RIA не ответил: {e}")
+            return ""
+        if r.status_code != 200 or "відгук" not in r.text.lower():
+            print(f"[..] AUTO.RIA: {url} — {r.status_code}")
+            continue
+        page = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|svg)[^>]*>.*?</\1>", " ", r.text)
+        page = html.unescape(re.sub(r"<[^>]+>", "\n", page))
+        page = "\n".join(l.strip() for l in page.splitlines() if l.strip())
+        start = max(page.lower().find("знайдено"), 0)
+        text = page[start:start + OPINION_CHARS]
+        print(f"[ok] AUTO.RIA: {url} — {len(text)} символов отзывов")
+        return f"Відгуки власників на AUTO.RIA ({url}):\n{text}" if len(text) > 300 else ""
+    return ""
+
+
 def reddit_opinions(model):
     """Свежие обсуждения модели на Reddit: заголовки и лучшие комментарии. Без ключа — пусто."""
     if not (REDDIT_ID and REDDIT_SECRET and model):
@@ -1213,7 +1288,7 @@ def _tidy_lists(text):
 def _drop_reddit(text):
     """Если мнений с Reddit не было, а ИИ всё равно про них написал — убираем такие предложения."""
     parts = re.split(r"(?<=[.!?])\s+", str(text))
-    return " ".join(p for p in parts if not re.search(r"reddit|реддит|власник", p, re.I))
+    return " ".join(p for p in parts if not re.search(r"reddit|реддит|власник|коментар|auto\.ria", p, re.I))
 
 
 def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
@@ -1329,7 +1404,10 @@ def run_review(state, slot, recent_titles, prepare, all_items):
             if v["id"] not in {x["id"] for x in videos}:
                 videos.append(v)
         videos = videos[:4]
-        reddit = reddit_opinions(models.get(str(i), ""))
+        mname = models.get(str(i), "")
+        yt_c = youtube_comments(mname, is_used)
+        opinions = [reddit_opinions(mname), autoria_reviews(mname), ("Коментарі на YouTube:\n" + yt_c) if yt_c else ""]
+        reddit = "\n\n".join(t for t in opinions if t)
         last_part, last_section = LAST_USED if is_used else LAST_NEW
         video_list = ("Відео зі статті:\n" + "\n".join(f"Відео {k}: {v['title']} (канал: {v['channel']})"
                                                        for k, v in enumerate(videos))) if videos else "Відео: немає."
@@ -1337,11 +1415,13 @@ def run_review(state, slot, recent_titles, prepare, all_items):
         prompt = REVIEW_TASK.format(
             lang=LANGUAGE, source=src_name, title=item["title"], text=text,
             kind_note="Це огляд ВЖИВАНОГО (б/у) авто." if is_used else "",
-            reddit=("Думки власників з Reddit (це думки людей, не факти - подавай як «власники кажуть»):\n" + reddit)
-            if reddit else "",
-            reddit_rule=("Думки власників з Reddit є вище - вплети їх у доречні частини (особливо в останню) "
-                         "як «власники на Reddit кажуть…»." if reddit else
-                         "Думок власників НЕМАЄ: НЕ згадуй Reddit, форуми чи «власників» узагалі - тільки факти статті."),
+            reddit=("ДУМКИ ВЛАСНИКІВ І ГЛЯДАЧІВ (це думки людей, не факти; можуть бути про інші роки/версії моделі):\n"
+                    + reddit) if reddit else "",
+            reddit_rule=("Думки власників є вище - вибери 2-4 найчастіші/найкорисніші (витрата, поломки, що хвалять) і вплети "
+                         "в доречні частини (особливо в останню), чесно вказуючи джерело: «власники на AUTO.RIA пишуть…», "
+                         "«у коментарях на YouTube власники кажуть…». Не вигадуй думок, яких там немає; ігноруй жарти, "
+                         "спам і коментарі не про цю модель." if reddit else
+                         "Думок власників НЕМАЄ: НЕ згадуй Reddit, форуми, YouTube-коментарі чи «власників» узагалі - тільки факти статті."),
             videos=video_list, n=len(photos), last=len(photos) - 1, photos=REVIEW_PHOTOS,
             max_videos=REVIEW_MAX_VIDEOS, last_part=last_part, last_section=last_section)
         prompt = prompt.replace("{source}", src_name)
@@ -1393,6 +1473,12 @@ def main():
         for m in ("Renault Symbioz", "Toyota RAV4", "VW Tiguan", "Mercedes-AMG GT", "Kia EV4"):
             print(f"\n=== YouTube: {m}")
             youtube_official(m)
+        for m in ("Toyota RAV4", "Renault Symbioz", "Volkswagen Golf"):
+            print(f"\n=== Мнения: {m}")
+            a = autoria_reviews(m)
+            print(a[:700])
+            c = youtube_comments(m, used=(m == "Volkswagen Golf"))
+            print(c[:900])
         return
     slot, style = current_slot()
     if not slot:
