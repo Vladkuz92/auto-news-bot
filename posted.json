@@ -1613,10 +1613,27 @@
       "link": "https://www.thedrive.com/news/evs-with-survival-instincts-gm-patent-proposes-self-driving-away-from-fire",
       "headline": "GM запатентувала автопілот для порятунку електромобілів від пожежі",
       "source_title": "EVs With Survival Instincts? GM Patent Proposes Self-Driving Away From Fire"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.motor1.com/news/819662/slate-auto-electric-pickup-production/",
+      "headline": "Slate розпочала виробництво електричного пікапа за 24 950 доларів",
+      "source_title": "Slate Starts Production Of Its $25,000 Electric Pickup Truck"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://insideevs.com/news/819632/slate-pentagon-sell-ev-trucks/",
+      "headline": "",
+      "source_title": "Slate Wants To Sell EVs To The U.S. Military: Report"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://insideevs.com/news/819649/slate-ev-production-starts-indiana/",
+      "headline": "",
+      "source_title": "It's Official: Slate's $25,000 Electric Truck Just Went Into Production"
     }
   ],
   "slots": [
-    "2026-12-16 09:00",
     "2026-12-16 10:30",
     "2026-12-16 12:00",
     "2026-12-16 13:30",
@@ -1675,7 +1692,8 @@
     "2026-12-21 18:00",
     "2026-12-21 19:30",
     "2026-12-21 21:00",
-    "2026-12-21 21:30"
+    "2026-12-21 21:30",
+    "2026-12-22 09:00"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1817,6 +1835,9 @@
     "26922972290815",
     "18411138613616784129",
     "17938108485828281090",
-    "18429789345700627447"
+    "18429789345700627447",
+    "18445758911392122841",
+    "14956330167488806716",
+    "18411137489836736511"
   ]
 }
