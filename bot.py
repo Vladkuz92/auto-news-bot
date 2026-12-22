@@ -15,6 +15,7 @@
      и запоминает в posted.json, чтобы не повторяться.
 """
 
+import base64
 import datetime as dt
 import html
 import json
@@ -40,12 +41,14 @@ def _times(name, default):
 
 
 # Время постов (по Берлину), формат ЧЧ:ММ через запятую.
-NEWS_TIMES = _times("NEWS_TIMES", "9:00,15:00,18:00,21:00")
+NEWS_TIMES = _times("NEWS_TIMES", "9:00,18:00,21:00")
+# С 22.12.2026: в 15:00 вместо новости — серия «🚗 ТЕСТ-ДРАЙВ» из 5 сообщений с фото
+REVIEW_TIMES = _times("REVIEW_TIMES", "15:00")
 # Рубрика для украинцев: авторынок Украины и ЕС
 UKRAINE_TIMES = _times("UKRAINE_TIMES", "12:00")
 LIVELY_TIMES = _times("LIVELY_TIMES", "10:30,13:30,16:30,19:30,21:30")
-STYLES = ("news", "ukraine", "lively")
-MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: news, ukraine или lively
+STYLES = ("news", "ukraine", "lively", "review")
+MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: news, ukraine, lively или review
 SLOT_WINDOW_MIN = 90  # GitHub часто опаздывает — пост выходит, если опоздание до 1,5 часа (берётся самый поздний слот)
 LANGUAGE = os.getenv("POST_LANGUAGE", "українською мовою")
 
@@ -146,7 +149,8 @@ def current_slot(now=None):
         return now.strftime("%Y-%m-%d %H:%M manual"), style
     minutes_now = now.hour * 60 + now.minute
     best = None
-    for times, style in ((NEWS_TIMES, "news"), (UKRAINE_TIMES, "ukraine"), (LIVELY_TIMES, "lively")):
+    for times, style in ((NEWS_TIMES, "news"), (UKRAINE_TIMES, "ukraine"), (LIVELY_TIMES, "lively"),
+                         (REVIEW_TIMES, "review")):
         for t in times:
             h, m = (int(x) for x in t.split(":"))
             start = h * 60 + m
@@ -511,13 +515,18 @@ def list_gemini_models():
 _MODELS_CACHE = []
 
 
-def ask_gemini(prompt, required_field):
-    """Пробует модели по очереди; при перегрузке Google ждёт и повторяет. Возвращает JSON-ответ."""
+def ask_gemini(prompt, required_field, images=None):
+    """Пробует модели по очереди; при перегрузке Google ждёт и повторяет. Возвращает JSON-ответ.
+    images — список JPEG (байты): Gemini видит их как «Фото 0», «Фото 1»… (для серии «Тест-драйв»)."""
     if not _MODELS_CACHE:
         _MODELS_CACHE.extend(list_gemini_models())
     models = _MODELS_CACHE
+    parts = [{"text": prompt}]
+    for i, jpeg in enumerate(images or []):
+        parts.append({"text": f"Фото {i}:"})
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(jpeg).decode()}})
     body = {
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": [{"parts": parts}],
         "generationConfig": {"temperature": 0.7, "responseMimeType": "application/json"},
     }
     deadline = time.time() + GEMINI_TIME_BUDGET
@@ -827,9 +836,187 @@ def publish(text, photos):
     return True
 
 
+# ----------------------------- СЕРИЯ «ТЕСТ-ДРАЙВ» (с 22.12.2026) -----------------------------
+# Раз в день (15:00) — обзор машины серией из 4-5 сообщений подряд: у каждой части свои фото
+# (вступление, зовнішність, салон, двигун і їзда, підсумок). Gemini за один запрос пишет части
+# и раскладывает по ним фото (смотрит сами картинки). Все сообщения с меткой «🚗 ТЕСТ-ДРАЙВ · модель · 2/5».
+
+REVIEW_FEEDS = {
+    "Motor1 Reviews": "https://www.motor1.com/rss/reviews/all/",
+    "InsideEVs Reviews": "https://insideevs.com/rss/reviews/all/",
+    "Car and Driver Reviews": "https://www.caranddriver.com/rss/reviews.xml/",
+    "Carscoops Reviews": "https://www.carscoops.com/category/reviews/feed/",
+    "Autocar Reviews": "https://www.autocar.co.uk/rss/reviews",
+    "Electrek Reviews": "https://electrek.co/guides/review/feed/",
+}
+REVIEW_MAX_AGE_HOURS = 7 * 24
+REVIEW_WORDS = re.compile(r"review|first drive|test drive|driven|road test|tested|we drove|drive:|"
+                          r"тест-драйв|огляд", re.I)
+REVIEW_PHOTOS = 5            # сколько фото в серии всего
+REVIEW_MIN_PHOTOS = 5        # меньше подходящих фото в статье — берём другой обзор
+REVIEW_CANDIDATE_PHOTOS = 10 # сколько фото показать Gemini на выбор
+REVIEW_MARK = "🚗"
+REVIEW_PAUSE = 2             # секунд между сообщениями серии
+
+REVIEW_PICK = """Ти — редактор українського Telegram-каналу про автомобілі.
+Нижче — свіжі статті з автомобільних сайтів. Обери до 3 найкращих для рубрики «Тест-драйв»:
+справжній ТЕСТ-ДРАЙВ або детальний ОГЛЯД конкретної моделі (журналіст їздив на машині або детально її оглянув).
+НЕ підходять: новини, чутки, тизери, порівняння «що купити», відкликання, статті про продажі чи компанії.
+Перевага — цікаві моделі для широкої аудиторії (нові моделі, популярні марки, електромобілі).
+Не обирай модель, про яку вже був пост:
+{recent}
+
+Статті:
+{items}
+
+Поверни ТІЛЬКИ JSON: {{"order": [<номери статей від найкращої, до 3 шт., або [] якщо жодна не підходить>]}}"""
+
+REVIEW_TASK = """Ти — автор українського Telegram-каналу про автомобілі. Зроби рубрику «Тест-драйв» {lang}
+за статтею нижче: серію з 5 коротких повідомлень, які виходять одне за одним. До кожного повідомлення - свої фото.
+
+Стаття ({source}): {title}
+Текст статті:
+{text}
+
+Нижче додано {n} фото зі статті (Фото 0 … Фото {last}). Подивись на них і розклади по частинах:
+1. "Вступ" - що це за машина і чим цікава (1 найкраще фото машини зовні).
+2. "Зовнішність" - дизайн, розміри, колеса, кольори (1-2 фото машини ЗОВНІ).
+3. "Салон" - інтер'єр, екрани, місце, багажник (1-2 фото САЛОНУ; якщо фото салону немає - "photos": []).
+4. "Двигун і їзда" - мотор/батарея, потужність, розгін, витрата або запас ходу, як їде (фото в русі, мотора, керма, приладів).
+5. "Підсумок" - "Плюси:" і "Мінуси:" списками через «- », короткий висновок журналіста, ціна (якщо є в статті).
+   Фото до підсумку - тільки якщо лишилось доречне, інакше [].
+ПРАВИЛА ДЛЯ ФОТО: всього рівно {photos} фото на всю серію (якщо доречних менше - менше); кожне фото - тільки один раз;
+фото має ТОЧНО показувати те, про що частина (салон - тільки до «Салон», зовні - до «Вступ»/«Зовнішність»);
+не бери фото, де не ця машина, логотипи, людей крупним планом, графіки.
+ПРАВИЛА ДЛЯ ТЕКСТУ: кожна частина 300-650 символів; лише факти зі статті (цифри, ціни, назви - точно як у статті);
+нічого не вигадуй; якщо для частини фактів мало - пиши коротше. Назви марок і моделей - латиницею, як в оригіналі.
+""" + STYLE_RULES + """
+Поверни ТІЛЬКИ JSON:
+{{
+  "model": "<марка і модель з роком, як у статті, наприклад Toyota RAV4 2027>",
+  "headline": "<короткий заголовок вступу без емодзі, до 80 символів>",
+  "parts": [
+    {{"section": "Вступ", "text": "...", "photos": [0]}},
+    {{"section": "Зовнішність", "text": "...", "photos": [1, 2]}},
+    {{"section": "Салон", "text": "...", "photos": [3]}},
+    {{"section": "Двигун і їзда", "text": "...", "photos": [4]}},
+    {{"section": "Підсумок", "text": "...", "photos": []}}
+  ],
+  "hashtags": ["#Toyota", "#RAV4", "#TestDrive"]
+}}
+""" + TAGS_RULE
+
+
+def _small_jpeg(jpeg, side=768):
+    """Уменьшенная копия фото для Gemini (меньше трафика и быстрее)."""
+    img = Image.open(BytesIO(jpeg))
+    img.thumbnail((side, side))
+    out = BytesIO()
+    img.convert("RGB").save(out, "JPEG", quality=80)
+    return out.getvalue()
+
+
+def _fit(text, limit):
+    while tg_len(text) > limit:
+        shorter = _drop_last_sentence(text)
+        if not shorter or shorter == text:
+            return text[: max(0, limit - 1)]
+        text = shorter
+    return text
+
+
+def build_review_messages(choice, item, photos):
+    """Из ответа Gemini собирает сообщения серии: [(html-текст, [фото…]), …]."""
+    esc = lambda t: html.escape(str(t or "").strip().replace("—", "-").replace("–", "-"))
+    model = EMOJI_RE.sub("", str(choice.get("model") or "")).strip() or "огляд авто"
+    parts = [p for p in (choice.get("parts") or []) if str(p.get("text") or "").strip()][:5]
+    used, plan = set(), []
+    for p in parts:
+        idx = []
+        for j in p.get("photos") or []:
+            if isinstance(j, int) and 0 <= j < len(photos) and j not in used and len(idx) < 2 \
+                    and len(used) < REVIEW_PHOTOS:
+                used.add(j)
+                idx.append(j)
+        plan.append((p, idx))
+    total = len(plan)
+    tags = tag_line(choice.get("hashtags"))
+    source = f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(re.sub(r"\s*Reviews$", "", item["source"]))}</a>'
+    messages = []
+    for n, (p, idx) in enumerate(plan, 1):
+        section = "" if n == 1 else f" · {esc(p.get('section'))}"
+        head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total}{section}</b>"
+        if n == 1 and choice.get("headline"):
+            head += f"\n<b>{esc(EMOJI_RE.sub('', str(choice['headline'])))}</b>"
+        tail = f"\n\n{source}\n\n{esc(tags)}" if n == total else ""
+        room = CAPTION_LIMIT - tg_len(head + "\n\n" + tail) - 5
+        body = _fit(esc(p.get("text")), room)
+        messages.append((f"{head}\n\n{body}{tail}", [photos[j] for j in idx]))
+    return model, messages
+
+
+def run_review(state, slot, recent_titles, prepare, all_items):
+    """Серия «Тест-драйв». Возвращает True, если опубликовано (или показано в пробном запуске)."""
+    raw = fetch_news(REVIEW_FEEDS, REVIEW_MAX_AGE_HOURS)
+    raw += [it for it in all_items if REVIEW_WORDS.search(it["title"])]
+    pool = prepare(raw)[:40]
+    print(f"[ok] Обзоров-кандидатов: {len(pool)}")
+    if not pool:
+        return False
+    recent = "\n".join(f"- {t}" for t in recent_titles) or "- (поки нічого)"
+    pick = ask_gemini(REVIEW_PICK.format(recent=recent, items=news_list(pool)), "order")
+    order = [i for i in pick.get("order") or [] if isinstance(i, int) and 0 <= i < len(pool)][:3]
+    for i in order:
+        item = pool[i]
+        print(f"[ok] Обзор-кандидат: ({item['source']}) {item['title']}")
+        text, page_images = load_article(item["link"])
+        if len(text) < 800:
+            print(f"[..] Текст статьи короткий ({len(text)} символов) — следующий обзор")
+            continue
+        candidates = ([item["image"]] if item.get("image") else []) + page_images
+        photos = download_photos(candidates, state.get("photo_hashes", []), limit=REVIEW_CANDIDATE_PHOTOS)
+        if len(photos) < REVIEW_MIN_PHOTOS:
+            print(f"[..] Подходящих фото {len(photos)} из {REVIEW_MIN_PHOTOS} — следующий обзор")
+            continue
+        prompt = REVIEW_TASK.format(lang=LANGUAGE, source=item["source"], title=item["title"], text=text,
+                                    n=len(photos), last=len(photos) - 1, photos=REVIEW_PHOTOS)
+        choice = ask_gemini(prompt, "parts", images=[_small_jpeg(b) for _, b, _ in photos])
+        model, messages = build_review_messages(choice, item, photos)
+        if len(messages) < 3:
+            raise RuntimeError(f"ИИ вернул слишком мало частей: {len(messages)}")
+        print(f"\n===== СЕРИЯ «ТЕСТ-ДРАЙВ»: {model}, сообщений: {len(messages)} =====")
+        for text_html, ph in messages:
+            print("\n----- СООБЩЕНИЕ -----\n" + text_html)
+            print(f"[ok] Длина: {tg_len(text_html)} из {CAPTION_LIMIT}; фото: {len(ph)}")
+            for url, _b, _h in ph:
+                print(f"     {url}")
+        if DRY_RUN:
+            print("DRY_RUN: в Telegram не отправляем.")
+            return True
+        sent = []
+        for n, (text_html, ph) in enumerate(messages, 1):
+            try:
+                send_to_telegram(text_html, ph)
+                sent.extend(ph)
+            except Exception as e:
+                if n == 1:
+                    raise
+                print(f"[!] Часть {n} не отправилась: {e}")
+            time.sleep(REVIEW_PAUSE)
+        today = dt.datetime.now(TIMEZONE).strftime("%Y-%m-%d")
+        state["posted"].append({"date": today, "link": item["link"], "headline": f"Тест-драйв: {model}",
+                                "source_title": item["title"]})
+        state["slots"].append(slot)
+        state["photo_hashes"] = (state.get("photo_hashes", []) + [str(fp) for _, _, fp in sent])[-PHOTO_MEMORY:]
+        save_state(state)
+        return True
+    return False
+
+
 # ----------------------------- ГЛАВНОЕ -----------------------------
 
-STYLE_NAMES = {"news": "новость + обсуждение", "lively": "живой короткий", "ukraine": "рубрика для украинцев"}
+STYLE_NAMES = {"news": "новость + обсуждение", "lively": "живой короткий", "ukraine": "рубрика для украинцев",
+               "review": "серия «Тест-драйв»"}
 
 
 def main():
@@ -901,6 +1088,15 @@ def main():
             text = item["rss_text"]
         print(f"[ok] Текст статьи: {len(text)} символов")
         return item, related, text, page_images
+
+    if style == "review":
+        try:
+            if run_review(state, slot, recent_titles, prepare, all_items):
+                return
+        except Exception as e:
+            print(f"[!] Серия «Тест-драйв» не получилась: {e}")
+        print("[..] Публикую вместо обзора обычную новость")
+        style = "news"
 
     try:
         chosen = None
