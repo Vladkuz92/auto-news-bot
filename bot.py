@@ -1204,11 +1204,23 @@ def autoria_reviews(model):
             continue
         page = re.sub(r"(?is)<(script|style|noscript|nav|header|footer|svg)[^>]*>.*?</\1>", " ", r.text)
         page = html.unescape(re.sub(r"<[^>]+>", "\n", page))
-        page = "\n".join(l.strip() for l in page.splitlines() if l.strip())
-        start = max(page.lower().find("знайдено"), 0)
-        text = page[start:start + OPINION_CHARS]
-        print(f"[ok] AUTO.RIA: {url} — {len(text)} символов отзывов")
-        return f"Відгуки власників на AUTO.RIA ({url}):\n{text}" if len(text) > 300 else ""
+        lines = [l.strip() for l in page.splitlines() if l.strip()]
+        page = "\n".join(lines)
+        found = re.search(r"Знайдено\s+(\d+)\s+відгук", page)
+        if not found or found.group(1) == "0":
+            print(f"[..] AUTO.RIA: {url} — отзывов нет")
+            return ""
+        # сводка: общие оценки и частые плюсы/минусы
+        summary = page[page.find("Загальний рейтинг"):page.find("Середня ціна")] if "Загальний рейтинг" in page else ""
+        # сами отзывы — после «Мої відгуки», без кнопок и служебных строк
+        body = page[page.find("Мої відгуки") + 12:] if "Мої відгуки" in page else page
+        junk = re.compile(r"^(Читати (весь|короткий) відгук|Відгук був корисний\??|Так|Ні|Поскаржитися|Залишити відгук|"
+                          r"Відповісти|Показати ще|Фільтр|Сортування:?|По даті|По наповненню|За рейтингом|\d+ місце)$", re.I)
+        body = "\n".join(l for l in body.splitlines() if not junk.match(l))
+        text = (f"Оцінки власників ({found.group(1)} відгуків):\n" + summary.replace("\n", " ")[:400]
+                + "\n\nВідгуки:\n" + body)[:OPINION_CHARS + 1000]
+        print(f"[ok] AUTO.RIA: {url} — {found.group(1)} отзывов, {len(text)} символов")
+        return f"Відгуки власників на AUTO.RIA ({url}):\n{text}"
     return ""
 
 
