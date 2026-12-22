@@ -1685,10 +1685,33 @@
       "link": "https://www.motor1.com/reviews/811250/used-porsche-macan-buying-guide/",
       "headline": "Тест-драйв: Porsche Macan 2018",
       "source_title": "The Porsche Macan Once Cost $80,000. Now It's A Used-Car Bargain: Why Buy? - Motor1.com"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://fortune.com/2026/12/21/tesla-cybertruck-used-car-collectible-prices-up-18-percent-elon-musk-electric-vehicles/",
+      "headline": "Вживані Tesla Cybertruck подорожчали на 18 відсотків через припинення виробництва",
+      "source_title": "Tesla’s Cybertruck is getting a second life as a potential collector’s item with used prices up 18% - Fortune"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQNlFUcGw3SkFfTjhoOWM5cmZpUFY4MUZhZVFoVmV6RW5oMjZpOUpqWkthQ1ZmUHBxaHBiNE1RMTZ1YWdabGpzUm10RS1YX2N0eTRESkdkczFYTnE4d2t4WTZZcnkyYy1wWDFLSVFfXzdoZFp4OFRjSlNhZ2xTemxSaFc2ZHVPZ25XLWtn?oc=5",
+      "headline": "",
+      "source_title": "Used Cybertrucks Jumped 18% After Tesla Pulled the Cheaper New Ones - Business Model Analyst"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYlo0NTJ3Y0FMOV90ZXA4WlF3TlZHZjNPWFduZm8xN2lINjF4VTBXcGtRNDFjeHZ1Y1U2eFRhTEFyc2VnX2hYZ19rR3d4VlRqUDJnVEc4bVljdG1hQzRtUkZ1NDd2NExIX0tubDNIcXNWbldMcHpZNXZTSi1Cck9XeEk3UEtnbDNmTjJPMUJrOE0?oc=5",
+      "headline": "",
+      "source_title": "Tesla Cybertruck Used Prices Rise Above Past New-Car Price - JournalArta"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPUlhMbWxXYTFBcFRVSVJIOUVqSFhLNnRKNjkzaElNeUwwVnVwa1AycFhfQ1ZXV0VYS25YNnduRUVpM0RqdzhEQW5qWkpPTl9kUnZrT2ZvTUtuNkpfTlQ3Ml9nN2FmTkRMaUpBcFUxZHd5T1JSMFlsYWZVcXE0NXB1aUkwQ2x0dkR4NnhNdXdQX0NhM3c4djRqVGpmU3I?oc=5",
+      "headline": "",
+      "source_title": "Used Cybertruck asking prices up 18% since Tesla set end of production - MLQ.ai"
     }
   ],
   "slots": [
-    "2026-12-16 19:30",
     "2026-12-16 21:00",
     "2026-12-16 21:30",
     "2026-12-17 09:00",
@@ -1747,10 +1770,10 @@
     "2026-12-22 12:00",
     "2026-12-22 12:32 manual",
     "2026-12-22 13:30",
-    "2026-12-22 15:00"
+    "2026-12-22 15:00",
+    "2026-12-22 18:00"
   ],
   "photo_hashes": [
-    "506092008386838527",
     "288256868524818175",
     "559505425555135488",
     "9764227308935061407",
@@ -1899,6 +1922,7 @@
     "18433233386815604423",
     "18309410673358470655",
     "18229705693484554248",
-    "18429787136980140995"
+    "18429787136980140995",
+    "9475644398935048063"
   ]
 }
