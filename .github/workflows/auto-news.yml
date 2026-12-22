@@ -12,7 +12,7 @@ on:
       style:
         description: "Вид поста"
         type: choice
-        options: [auto, news, ukraine, lively, review]
+        options: [auto, news, ukraine, lively, review, yttest]
         default: news
       dry_run:
         description: "Пробный запуск: показать пост в логе, в канал НЕ публиковать"

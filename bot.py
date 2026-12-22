@@ -899,7 +899,7 @@ REVIEW_PAUSE = 2             # секунд между сообщениями с
 YOUTUBE_KEY = os.getenv("YOUTUBE_API_KEY", "")
 YT_MIN_SUBSCRIBERS = 50_000  # официальный канал марки — крупный; дилеры и фанаты обычно меньше
 YT_NOT_OFFICIAL = re.compile(r"\bof\b|dealer|дилер|motors\b|autohaus|sales|club|клуб|fans?\b|news|review|"
-                             r"автосалон|центр|center|centre|group|used|garage", re.I)
+                             r"автосалон|центр|center|centre|used|garage|reviews?\b|tv\b", re.I)
 REDDIT_ID = os.getenv("REDDIT_CLIENT_ID", "")
 REDDIT_SECRET = os.getenv("REDDIT_CLIENT_SECRET", "")
 REDDIT_UA = "AutoNewsBot/1.0 (Telegram channel @CarlifeAvtonov; by u/Vladkuz92)"
@@ -1061,8 +1061,10 @@ def youtube_official(model):
             sn = it.get("snippet", {})
             ch, title = sn.get("channelTitle", ""), html.unescape(sn.get("title", ""))
             if brand not in ch.lower() or YT_NOT_OFFICIAL.search(ch):
+                print(f"     [-] не официальный канал: {ch} — {title[:60]}")
                 continue
             if name and not all(w in title.lower() for w in name[:1]):
+                print(f"     [-] про другую модель: {ch} — {title[:60]}")
                 continue  # в названии ролика нет модели — это про другую машину
             found.append({"id": it["id"]["videoId"], "title": title, "channel": ch, "channel_id": sn.get("channelId")})
         if not found:
@@ -1072,6 +1074,9 @@ def youtube_official(model):
         stats = requests.get("https://www.googleapis.com/youtube/v3/channels", timeout=20,
                              params={"part": "statistics", "id": ids, "key": YOUTUBE_KEY}).json()
         subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount") or 0) for c in stats.get("items", [])}
+        for v in found:
+            if subs.get(v["channel_id"], 0) < YT_MIN_SUBSCRIBERS:
+                print(f"     [-] мало подписчиков ({subs.get(v['channel_id'], 0)}): {v['channel']} — {v['title'][:60]}")
         official = [v for v in found if subs.get(v["channel_id"], 0) >= YT_MIN_SUBSCRIBERS][:REVIEW_MAX_VIDEOS]
         for v in official:
             v["channel"] += " (офіційний канал)"
@@ -1337,6 +1342,11 @@ STYLE_NAMES = {"news": "новость + обсуждение", "lively": "жи�
 
 
 def main():
+    if MANUAL_STYLE == "yttest" and FORCE:  # проверка поиска YouTube без Gemini и без публикации
+        for m in ("Renault Symbioz", "Toyota RAV4", "Volkswagen Tiguan", "Mercedes-AMG GT"):
+            print(f"\n=== YouTube: {m}")
+            youtube_official(m)
+        return
     slot, style = current_slot()
     if not slot:
         print("Сейчас не время для поста — выходим.")
