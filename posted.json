@@ -1715,10 +1715,15 @@
       "link": "https://www.carscoops.com/2354334/bugatti-tourbillon-speakers-body-panels/",
       "headline": "Bugatti Tourbillon отримав аудіосистему без традиційних динаміків",
       "source_title": "The Bugatti Tourbillon Uses Its Body Panels To Shape Its Sound Profile, Inside And Out"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/",
+      "headline": "Британська DK Engineering будує Ferrari Enzo з механічною КПП",
+      "source_title": "This UK Firm Is Building A Ferrari Enzo With A Manual"
     }
   ],
   "slots": [
-    "2026-12-16 21:30",
     "2026-12-17 09:00",
     "2026-12-17 10:30",
     "2026-12-17 12:00",
@@ -1777,10 +1782,10 @@
     "2026-12-22 13:30",
     "2026-12-22 15:00",
     "2026-12-22 18:00",
-    "2026-12-22 19:30"
+    "2026-12-22 19:30",
+    "2026-12-22 21:30"
   ],
   "photo_hashes": [
-    "559505425555135488",
     "9764227308935061407",
     "18428941609861320959",
     "18428563511505321984",
@@ -1929,6 +1934,7 @@
     "18229705693484554248",
     "18429787136980140995",
     "9475644398935048063",
-    "9223426999490710528"
+    "9223426999490710528",
+    "653048338695837695"
   ]
 }
