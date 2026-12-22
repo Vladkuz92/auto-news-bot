@@ -855,7 +855,6 @@ REVIEW_FEEDS = {
     "InsideEVs Reviews": "https://insideevs.com/rss/reviews/all/",
     "Car and Driver Reviews": "https://www.caranddriver.com/rss/reviews.xml/",
     "Carscoops Reviews": "https://www.carscoops.com/category/reviews/feed/",
-    "Autocar Reviews": "https://www.autocar.co.uk/rss/reviews",
     "Electrek Reviews": "https://electrek.co/guides/review/feed/",
 }
 REVIEW_MAX_AGE_HOURS = 7 * 24
