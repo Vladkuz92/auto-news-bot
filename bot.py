@@ -896,6 +896,10 @@ REVIEW_MAX_VIDEOS = 2        # видео из статьи в середине 
 REVIEW_MARK = "🚗"
 REVIEW_PAUSE = 2             # секунд между сообщениями серии
 
+YOUTUBE_KEY = os.getenv("YOUTUBE_API_KEY", "")
+YT_MIN_SUBSCRIBERS = 50_000  # официальный канал марки — крупный; дилеры и фанаты обычно меньше
+YT_NOT_OFFICIAL = re.compile(r"\bof\b|dealer|дилер|motors\b|autohaus|sales|club|клуб|fans?\b|news|review|"
+                             r"автосалон|центр|center|centre|group|used|garage", re.I)
 REDDIT_ID = os.getenv("REDDIT_CLIENT_ID", "")
 REDDIT_SECRET = os.getenv("REDDIT_CLIENT_SECRET", "")
 REDDIT_UA = "AutoNewsBot/1.0 (Telegram channel @CarlifeAvtonov; by u/Vladkuz92)"
@@ -1035,6 +1039,48 @@ def article_videos(url):
             continue
     print(f"[ok] Видео в статье: {len(videos)}" + "".join(f"\n     {v['title']} ({v['channel']})" for v in videos))
     return videos
+
+
+def youtube_official(model):
+    """С 22.12.2026: ролики про модель только с ОФИЦИАЛЬНЫХ каналов марки (решение пользователя).
+    Нужен ключ YOUTUBE_API_KEY; без него — пусто. Поиск стоит 100 из 10 000 бесплатных единиц в день."""
+    if not (YOUTUBE_KEY and model):
+        return []
+    words = model.split()
+    brand = re.split(r"[-\s]", words[0])[0].lower()
+    name = [w.lower() for w in words[1:] if not re.fullmatch(r"20\d\d", w)]
+    try:
+        r = requests.get("https://www.googleapis.com/youtube/v3/search", timeout=20, params={
+            "part": "snippet", "q": model, "type": "video", "maxResults": 15, "key": YOUTUBE_KEY,
+            "safeSearch": "strict", "videoEmbeddable": "true"})
+        if r.status_code != 200:
+            print(f"[!] YouTube: {r.status_code} {r.text[:150]}")
+            return []
+        found = []
+        for it in r.json().get("items", []):
+            sn = it.get("snippet", {})
+            ch, title = sn.get("channelTitle", ""), html.unescape(sn.get("title", ""))
+            if brand not in ch.lower() or YT_NOT_OFFICIAL.search(ch):
+                continue
+            if name and not all(w in title.lower() for w in name[:1]):
+                continue  # в названии ролика нет модели — это про другую машину
+            found.append({"id": it["id"]["videoId"], "title": title, "channel": ch, "channel_id": sn.get("channelId")})
+        if not found:
+            print(f"[ok] YouTube: официальных роликов про «{model}» не найдено")
+            return []
+        ids = ",".join({v["channel_id"] for v in found})
+        stats = requests.get("https://www.googleapis.com/youtube/v3/channels", timeout=20,
+                             params={"part": "statistics", "id": ids, "key": YOUTUBE_KEY}).json()
+        subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount") or 0) for c in stats.get("items", [])}
+        official = [v for v in found if subs.get(v["channel_id"], 0) >= YT_MIN_SUBSCRIBERS][:REVIEW_MAX_VIDEOS]
+        for v in official:
+            v["channel"] += " (офіційний канал)"
+        print(f"[ok] YouTube: официальных роликов {len(official)}" +
+              "".join(f"\n     {v['title']} ({v['channel']})" for v in official))
+        return official
+    except Exception as e:
+        print(f"[!] YouTube не ответил: {e}")
+        return []
 
 
 # ---------- мнения владельцев с Reddit (с 22.12.2026, работает только при заданном ключе) ----------
@@ -1227,6 +1273,10 @@ def run_review(state, slot, recent_titles, prepare, all_items):
             print(f"[..] Подходящих фото {len(photos)} из {REVIEW_MIN_PHOTOS} — следующий обзор")
             continue
         videos = article_videos(item["link"])
+        for v in youtube_official(models.get(str(i), "")):
+            if v["id"] not in {x["id"] for x in videos}:
+                videos.append(v)
+        videos = videos[:4]
         reddit = reddit_opinions(models.get(str(i), ""))
         last_part, last_section = LAST_USED if is_used else LAST_NEW
         video_list = ("Відео зі статті:\n" + "\n".join(f"Відео {k}: {v['title']} (канал: {v['channel']})"
