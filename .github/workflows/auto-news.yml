@@ -46,6 +46,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}          # с 22.12.2026: мнения владельцев (если ключа нет — пропускается)
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.style != 'auto' }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           PYTHONUNBUFFERED: "1"

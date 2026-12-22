@@ -92,6 +92,9 @@ FEEDS = {
     "Motor Authority": "https://www.motorauthority.com/rss",
     "Jalopnik": "https://jalopnik.com/rss",
     "CarNewsChina": "https://carnewschina.com/feed/",
+    # с 22.12.2026: рынок подержанных авто (решение пользователя: «не только про новые автомобили»)
+    "Google News: used car market": _gnews("\"used car\" prices OR \"used car market\" OR \"used EV\" prices", "en", 2),
+    "Google News: вживані авто": _gnews("ринок вживаних авто OR вживані авто ціни OR пригон авто з Європи", "uk", 2),
 }
 
 # Источники для рубрики 🇺🇦. True — брать только новости с авто-словами (общие ленты).
@@ -618,7 +621,8 @@ def pick_prompt(items, recent_titles, style):
                 "рекорд, гучна заява керівника автоконцерну, несподівана ціна")
     else:
         what = ("історію, яку зараз найбільше обговорюють: її пишуть кілька різних джерел, вона важлива "
-                "або дуже цікава автомобілістам (прем'єри нових моделей, електромобілі, рішення великих "
+                "або дуже цікава автомобілістам (прем'єри нових моделей, ринок вживаних авто (ціни, попит, пригон), "
+                "електромобілі, рішення великих "
                 "автоконцернів, ціни, відкликання авто, нові технології, тренди авторинку)")
     return f"""Ти — редактор популярного Telegram-каналу про автомобілі.
 Нижче — свіжі новини з різних автомобільних сайтів за останню добу.
@@ -848,9 +852,13 @@ def publish(text, photos):
 
 
 # ----------------------------- СЕРИЯ «ТЕСТ-ДРАЙВ» (с 22.12.2026) -----------------------------
-# Раз в день (15:00) — обзор машины серией из 4-5 сообщений подряд: у каждой части свои фото
-# (вступление, зовнішність, салон, двигун і їзда, підсумок). Gemini за один запрос пишет части
-# и раскладывает по ним фото (смотрит сами картинки). Все сообщения с меткой «🚗 ТЕСТ-ДРАЙВ · модель · 2/5».
+# Раз в день (15:00) — обзор машины серией сообщений подряд: у каждой части свои фото
+# (вступ, зовнішність, салон, двигун і їзда, підсумок / що перевірити при покупці) + до 2 видео из статьи
+# в середине серии. Gemini за один запрос пишет части, раскладывает фото и ставит видео.
+# Все сообщения с меткой «🚗 ТЕСТ-ДРАЙВ · модель · 2/6 · часть».
+# Решения пользователя 22.12.2026: живой язык в манере известного британского автоведущего (ирония, яркие сравнения)
+# — ТОЛЬКО в этой рубрике; честная подача «по источникам» (не «я сам їздив»); новинки и б/у — по ситуации;
+# украинские источники — приоритет; мнения владельцев с Reddit (если задан ключ Reddit).
 
 REVIEW_FEEDS = {
     "Motor1 Reviews": "https://www.motor1.com/rss/reviews/all/",
@@ -859,83 +867,125 @@ REVIEW_FEEDS = {
     "Carscoops Reviews": "https://www.carscoops.com/category/reviews/feed/",
     "Electrek Reviews": "https://electrek.co/guides/review/feed/",
 }
-# С 22.12.2026: общие ленты (берутся только статьи с «review / first drive / test…» в заголовке)
+# Общие ленты (берутся только статьи с «review / first drive / test / used…» в заголовке)
 REVIEW_GENERAL_FEEDS = {
     "Road & Track": "https://www.roadandtrack.com/rss/all.xml/",
     "Auto Express": "https://www.autoexpress.co.uk/feeds/all",
     "Google News: Top Gear": _gnews("site:topgear.com review", "gb", 7),
     "Google News: The Drive": _gnews("site:thedrive.com review", "us", 7),
-    "Google News: Auto Bild": _gnews("site:autobild.de Test", "de", 7),
+    "Google News: Auto Bild": _gnews("site:autobild.de Test OR Gebrauchtwagen", "de", 7),
     "Google News: auto motor und sport": _gnews("site:auto-motor-und-sport.de Fahrbericht OR Test", "de", 7),
+    # б/у (с 22.12.2026)
+    "Google News: used car reviews": _gnews("used car review OR \"buying guide\" used OR \"should you buy\" used", "gb", 7),
 }
-# С 22.12.2026: украинские тест-драйвы — ПРИОРИТЕТ (решение пользователя)
+# Украинские тест-драйвы — ПРИОРИТЕТ
 REVIEW_UA_FEEDS = {
     "Google News: тест-драйв": _gnews("тест-драйв", "uk", 7),
     "Google News: огляд авто": _gnews("огляд авто OR огляд автомобіля OR тест авто", "uk", 7),
+    "Google News: вживані авто": _gnews("вживане авто огляд OR б/у авто що ламається OR вживаний автомобіль слабкі місця", "uk", 7),
 }
 REVIEW_MAX_AGE_HOURS = 7 * 24
-REVIEW_WORDS = re.compile(r"review|first drive|test drive|driven|road test|tested|we drove|drive:|"
-                          r"тест-драйв|тест|огляд|im test|fahrbericht|erste fahrt|testbericht|\btest\b", re.I)
-REVIEW_PHOTOS = 10           # с 22.12.2026: до 10 фото на всю серию (было 5)
+REVIEW_WORDS = re.compile(r"review|first drive|test drive|driven|road test|tested|we drove|drive:|buying guide|"
+                          r"should you buy|used|reliability|"
+                          r"тест-драйв|тест|огляд|вживан|б/у|слабкі місця|ламається|"
+                          r"im test|fahrbericht|erste fahrt|testbericht|gebrauchtwagen|\btest\b", re.I)
+REVIEW_PHOTOS = 10           # до 10 фото на всю серию
 REVIEW_MIN_PHOTOS = 5        # меньше подходящих фото в статье — берём другой обзор
 REVIEW_CANDIDATE_PHOTOS = 14 # сколько фото показать Gemini на выбор
+REVIEW_MAX_VIDEOS = 2        # видео из статьи в середине серии
 REVIEW_MARK = "🚗"
 REVIEW_PAUSE = 2             # секунд между сообщениями серии
 
+REDDIT_ID = os.getenv("REDDIT_CLIENT_ID", "")
+REDDIT_SECRET = os.getenv("REDDIT_CLIENT_SECRET", "")
+REDDIT_UA = "AutoNewsBot/1.0 (Telegram channel @CarlifeAvtonov; by u/Vladkuz92)"
+REDDIT_CHARS = 3500          # сколько текста мнений владельцев отдаём ИИ
+
 REVIEW_PICK = """Ти — редактор українського Telegram-каналу про автомобілі.
-Нижче — свіжі статті з автомобільних сайтів. Обери до 3 найкращих для рубрики «Тест-драйв»:
-справжній ТЕСТ-ДРАЙВ або детальний ОГЛЯД конкретної моделі (журналіст їздив на машині або детально її оглянув).
-НЕ підходять: новини, чутки, тизери, порівняння «що купити», відкликання, статті про продажі чи компанії.
-Перевага — цікаві моделі для широкої аудиторії (нові моделі, популярні марки, електромобілі).
-ПРІОРИТЕТ УКРАЇНСЬКИМ: статті з позначкою [UA] (українські сайти) став ПЕРШИМИ, якщо це справжній тест-драйв
-чи огляд конкретної моделі (не новина, не реклама автосалону, не підбірка). Статті німецькою чи англійською - теж підходять.
+Нижче — свіжі статті з автомобільних сайтів. Обери до 5 найкращих для рубрики «Тест-драйв»:
+- справжній ТЕСТ-ДРАЙВ або детальний ОГЛЯД конкретної моделі (журналіст їздив на машині або детально її оглянув), АБО
+- огляд конкретної ВЖИВАНОЇ (б/у) моделі: що ламається, на що дивитись при покупці, скільки коштує.
+Новинка чи б/у - обирай за ситуацією, найцікавіше для широкої аудиторії.
+НЕ підходять: новини, чутки, тизери, підбірки «топ-10», відкликання, статті про продажі чи компанії, реклама автосалонів.
+ПРІОРИТЕТ УКРАЇНСЬКИМ: статті з позначкою [UA] (українські сайти) став ПЕРШИМИ, якщо вони підходять.
+Статті англійською чи німецькою - теж підходять.
 Не обирай модель, про яку вже був пост:
 {recent}
 
 Статті:
 {items}
 
-Поверни ТІЛЬКИ JSON: {{"order": [<номери статей від найкращої, до 5 шт., або [] якщо жодна не підходить>]}}"""
+Поверни ТІЛЬКИ JSON:
+{{"order": [<номери статей від найкращої, до 5 шт., або []>],
+  "models": {{"<номер>": "<марка і модель англійською без року, напр. Toyota RAV4>"}},
+  "used": [<номери статей, які про вживані (б/у) авто>]}}"""
 
-REVIEW_TASK = """Ти — автор українського Telegram-каналу про автомобілі. Зроби рубрику «Тест-драйв» {lang}
-за статтею нижче: серію з 5 коротких повідомлень, які виходять одне за одним. До кожного повідомлення - свої фото.
+REVIEW_STYLE = """СТИЛЬ (тільки для цієї рубрики):
+1. Пиши ЖИВОЮ розмовною мовою, в манері відомого британського телеведучого автошоу: впевнено, з іронією,
+   яскравими порівняннями й гострими висновками. Але без імені ведучого і без цитат від його імені.
+2. ЧЕСНІСТЬ: автор каналу НЕ їздив на цій машині. Не пиши «я їздив», «я тестував». Подавай як розповідь за джерелами:
+   «журналісти {source} тиждень їздили…», «власники на Reddit скаржаться…».
+3. Факти й цифри - ТІЛЬКИ з наданих матеріалів, точно як там (розміри, потужність, витрата, ціни, роки).
+   Рік моделі пиши лише якщо він є в статті. Нічого не вигадуй.
+4. ЗАБОРОНЕНІ канцелярські звороти: «пропонує», «орієнтований на», «варто відзначити», «варто зазначити»,
+   «забезпечує», «демонструє», «характеризується», «здійснює», «є одним із», «на сьогоднішній день», «в цілому»,
+   «зберігає концепцію», «дозволяє оцінити», «компроміс між». Пиши просто: «кузов став довшим на 45 мм», а не «отримав збільшення довжини».
+5. Без «води»: кожне речення - або факт, або чіткий висновок/оцінка з фактом поруч.
+6. Не використовуй довге тире «—», пиши дефіс «-». Списки - через «- ».
+7. Назви марок, моделей, компаній - точно як у джерелі, латиницею.
+8. Не копіюй тексти джерел - пиши своїми словами."""
+
+REVIEW_TASK = """Ти — автор українського Telegram-каналу про автомобілі. Зроби рубрику «Тест-драйв» {lang}:
+серію повідомлень, які виходять одне за одним. До кожного повідомлення - свої фото.
 
 Стаття ({source}): {title}
+{kind_note}
 Текст статті:
 {text}
+
+{reddit}
+
+{videos}
 
 Нижче додано {n} фото зі статті (Фото 0 … Фото {last}). Подивись на них і розклади по частинах:
 1. "Вступ" - що це за машина і чим цікава (1 найкраще фото машини зовні).
 2. "Зовнішність" - ТІЛЬКИ дизайн, розміри, колеса, кольори, фари (до 3 фото машини ЗОВНІ з різних ракурсів).
-   Якщо в статті мало фактів про зовнішність - напиши коротко (2-3 речення) і лише про зовнішність;
-   НЕ пиши тут про батарею, мотор чи салон - для цього інші частини.
+   Якщо в статті мало фактів про зовнішність - коротко і лише про зовнішність.
 3. "Салон" - інтер'єр, екрани, місце, багажник (до 3 фото САЛОНУ; якщо фото салону немає - "photos": []).
 4. "Двигун і їзда" - мотор/батарея, потужність, розгін, витрата або запас ходу, як їде
    (до 2 фото: в русі, мотора, керма, приладів).
-5. "Підсумок" - "Плюси:" і "Мінуси:" списками через «- », короткий висновок журналіста, ціна (якщо є в статті).
-   Фото до підсумку - 1, якщо лишилось доречне, інакше [].
+5. {last_part}
+   Фото - 1, якщо лишилось доречне, інакше [].
+Якщо є думки власників з Reddit - вплети їх у доречні частини (особливо в останню), з посиланням на «власників на Reddit».
 ПРАВИЛА ДЛЯ ФОТО: використай якомога більше доречних фото, до {photos} на всю серію; кожне фото - тільки один раз;
 фото має ТОЧНО показувати те, про що частина (салон - тільки до «Салон», зовні - до «Вступ»/«Зовнішність»);
 не бери фото, де не ця машина, логотипи, людей крупним планом, графіки.
 ДУЖЕ ВАЖЛИВО: на сторінці бувають фото ІНШИХ моделей (блок «схожі статті») - вони дуже схожі, але це інша машина.
 Дивись на назву файлу поруч із фото: якщо там інша модель, інший тип кузова (SUV, coupe, wagon) або інший рік - НЕ бери це фото.
-ПРАВИЛА ДЛЯ ТЕКСТУ: кожна частина 300-650 символів; лише факти зі статті (цифри, ціни, назви - точно як у статті);
-нічого не вигадуй; якщо для частини фактів мало - пиши коротше. Назви марок і моделей - латиницею, як в оригіналі.
-""" + STYLE_RULES + """
+ВІДЕО: з наданого списку обери до {max_videos} відео саме про цю машину (не рекламу, не інші моделі) і вкажи,
+після якої частини його поставити: про салон/огляд навколо машини - "Салон", про їзду/тест - "Двигун і їзда".
+Якщо відео немає або не підходять - "videos": [].
+ДОВЖИНА: кожна частина 300-650 символів.
+""" + REVIEW_STYLE + """
 Поверни ТІЛЬКИ JSON:
 {{
-  "model": "<марка і модель з роком, як у статті, наприклад Toyota RAV4 2027>",
-  "headline": "<короткий заголовок вступу без емодзі, до 80 символів>",
+  "model": "<марка і модель; рік лише якщо він є в статті>",
+  "headline": "<короткий живий заголовок вступу без емодзі, до 80 символів>",
   "parts": [
     {{"section": "Вступ", "text": "...", "photos": [0]}},
     {{"section": "Зовнішність", "text": "...", "photos": [1, 2, 3]}},
     {{"section": "Салон", "text": "...", "photos": [4, 5, 6]}},
     {{"section": "Двигун і їзда", "text": "...", "photos": [7, 8]}},
-    {{"section": "Підсумок", "text": "...", "photos": [9]}}
+    {{"section": "{last_section}", "text": "...", "photos": [9]}}
   ],
+  "videos": [{{"index": 0, "after": "Двигун і їзда"}}],
   "hashtags": ["#Toyota", "#RAV4", "#TestDrive"]
 }}
 """ + TAGS_RULE
+
+LAST_NEW = ('"Підсумок" - "Плюси:" і "Мінуси:" списками через «- », гострий висновок, ціна (якщо є в статті).', "Підсумок")
+LAST_USED = ('"Що перевірити при покупці" - слабкі місця й типові поломки списком через «- », на що дивитись при огляді, '
+             'ціни на ринку та ремонт (якщо є в джерелах), гострий висновок.', "Що перевірити при покупці")
 
 
 def _small_jpeg(jpeg, side=768):
@@ -955,6 +1005,78 @@ def _fit(text, limit):
         text = shorter
     return text
 
+
+# ---------- видео из статьи (с 22.12.2026) ----------
+
+YT_ID_RE = re.compile(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?v=|shorts/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})")
+
+
+def article_videos(url):
+    """Ролики YouTube, вставленные в статью: [{"id","title","channel"}]. Название и канал — через oEmbed (без ключа)."""
+    try:
+        page = requests.get(url, headers=BROWSER_HEADERS, timeout=20).text
+    except Exception:
+        return []
+    ids = []
+    for vid in YT_ID_RE.findall(page):
+        if vid not in ids:
+            ids.append(vid)
+    videos = []
+    for vid in ids[:6]:
+        try:
+            r = requests.get("https://www.youtube.com/oembed",
+                             params={"url": f"https://www.youtube.com/watch?v={vid}", "format": "json"}, timeout=15)
+            if r.status_code != 200:
+                continue  # удалено, приватное или запрещено к показу
+            d = r.json()
+            videos.append({"id": vid, "title": d.get("title", ""), "channel": d.get("author_name", "")})
+        except Exception:
+            continue
+    print(f"[ok] Видео в статье: {len(videos)}" + "".join(f"\n     {v['title']} ({v['channel']})" for v in videos))
+    return videos
+
+
+# ---------- мнения владельцев с Reddit (с 22.12.2026, работает только при заданном ключе) ----------
+
+def reddit_opinions(model):
+    """Свежие обсуждения модели на Reddit: заголовки и лучшие комментарии. Без ключа — пусто."""
+    if not (REDDIT_ID and REDDIT_SECRET and model):
+        return ""
+    try:
+        tok = requests.post("https://www.reddit.com/api/v1/access_token", auth=(REDDIT_ID, REDDIT_SECRET),
+                            data={"grant_type": "client_credentials"}, headers={"User-Agent": REDDIT_UA},
+                            timeout=20).json().get("access_token")
+        if not tok:
+            print("[!] Reddit: не удалось получить доступ (проверьте ключ)")
+            return ""
+        h = {"Authorization": f"bearer {tok}", "User-Agent": REDDIT_UA}
+        found = requests.get("https://oauth.reddit.com/search", headers=h, timeout=20,
+                             params={"q": f'"{model}"', "sort": "relevance", "t": "year", "limit": 15,
+                                     "type": "link"}).json()
+        posts = [c["data"] for c in found.get("data", {}).get("children", [])]
+        posts = [p for p in posts if p.get("num_comments", 0) >= 5 and not p.get("over_18")]
+        posts.sort(key=lambda p: p.get("score", 0), reverse=True)
+        chunks = []
+        for p in posts[:4]:
+            lines = [f"Тема r/{p.get('subreddit')}: {p.get('title')}"]
+            if p.get("selftext"):
+                lines.append("  " + clean_text(p["selftext"], 300))
+            tree = requests.get(f"https://oauth.reddit.com/comments/{p['id']}", headers=h, timeout=20,
+                                params={"limit": 15, "sort": "top", "depth": 1}).json()
+            comments = [c["data"] for c in tree[1]["data"]["children"] if c.get("kind") == "t1"] if len(tree) > 1 else []
+            for c in comments[:6]:
+                if c.get("body") and c.get("score", 0) >= 3:
+                    lines.append("  - " + clean_text(c["body"], 280))
+            chunks.append("\n".join(lines))
+        text = "\n".join(chunks)[:REDDIT_CHARS]
+        print(f"[ok] Reddit: {len(posts[:4])} обсуждений, {len(text)} символов мнений")
+        return text
+    except Exception as e:
+        print(f"[!] Reddit не ответил: {e}")
+        return ""
+
+
+# ---------- сборка серии ----------
 
 def photo_name(u):
     """Имя файла фото без размеров и расширения: «2027-mercedes-amg-gt-55-4-door-coupe»."""
@@ -978,8 +1100,8 @@ def same_car_photos(photos, title):
     return out
 
 
-def build_review_messages(choice, item, photos):
-    """Из ответа Gemini собирает сообщения серии: [(html-текст, [фото…]), …]."""
+def build_review_messages(choice, item, photos, videos=()):
+    """Из ответа Gemini собирает сообщения серии: [(html-текст, [фото…], адрес видео или "")]."""
     esc = lambda t: html.escape(str(t or "").strip().replace("—", "-").replace("–", "-"))
     model = EMOJI_RE.sub("", str(choice.get("model") or "")).strip() or "огляд авто"
     parts = [p for p in (choice.get("parts") or []) if str(p.get("text") or "").strip()][:5]
@@ -991,12 +1113,34 @@ def build_review_messages(choice, item, photos):
                     and len(used) < REVIEW_PHOTOS:
                 used.add(j)
                 idx.append(j)
-        plan.append((p, idx))
+        plan.append(("part", p, idx))
+    # видео — после указанной части (по умолчанию после «Двигун і їзда»), не больше REVIEW_MAX_VIDEOS
+    taken = []
+    for v in choice.get("videos") or []:
+        i = v.get("index") if isinstance(v, dict) else None
+        if isinstance(i, int) and 0 <= i < len(videos) and i not in taken and len(taken) < REVIEW_MAX_VIDEOS:
+            taken.append(i)
+            after = str(v.get("after") or "Двигун і їзда").lower()
+            pos = next((k for k, (kind, p, _) in enumerate(plan)
+                        if kind == "part" and str(p.get("section", "")).lower() == after), None)
+            if pos is None:
+                pos = next((k for k, (kind, p, _) in enumerate(plan)
+                            if kind == "part" and "двигун" in str(p.get("section", "")).lower()), len(plan) - 2)
+            while pos + 1 < len(plan) and plan[pos + 1][0] == "video":
+                pos += 1
+            plan.insert(pos + 1, ("video", videos[i], []))
     total = len(plan)
     tags = tag_line(choice.get("hashtags"))
-    source = f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(re.sub(r"\s*Reviews$", "", item["source"]))}</a>'
+    src_name = re.sub(r"\s*Reviews$", "", re.sub(r"\s+-\s+[^-]+$", "", item["source"]))
+    source = f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(src_name)}</a>'
     messages = []
-    for n, (p, idx) in enumerate(plan, 1):
+    for n, (kind, p, idx) in enumerate(plan, 1):
+        if kind == "video":
+            url = f"https://www.youtube.com/watch?v={p['id']}"
+            head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total} · Відео</b>"
+            body = f"{esc(p['title'])}" + (f" ({esc(p['channel'])})" if p.get("channel") else "")
+            messages.append((f'{head}\n\n<a href="{url}">{body}</a>', [], url))
+            continue
         section = "" if n == 1 else f" · {esc(p.get('section'))}"
         head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total}{section}</b>"
         if n == 1 and choice.get("headline"):
@@ -1004,8 +1148,18 @@ def build_review_messages(choice, item, photos):
         tail = f"\n\n{source}\n\n{esc(tags)}" if n == total else ""
         room = CAPTION_LIMIT - tg_len(head + "\n\n" + tail) - 5
         body = _fit(esc(p.get("text")), room)
-        messages.append((f"{head}\n\n{body}{tail}", [photos[j] for j in idx]))
+        messages.append((f"{head}\n\n{body}{tail}", [photos[j] for j in idx], ""))
     return model, messages
+
+
+def send_video_message(text, url):
+    """Сообщение с плеером YouTube (большое превью видео над текстом)."""
+    data = _tg("sendMessage", json={"chat_id": TELEGRAM_CHANNEL, "text": text, "parse_mode": "HTML",
+                                    "link_preview_options": {"url": url, "prefer_large_media": True,
+                                                             "show_above_text": True}})
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram ответил ошибкой: {data}")
+    print("[ok] Видео опубликовано в канале")
 
 
 def run_review(state, slot, recent_titles, prepare, all_items):
@@ -1025,9 +1179,13 @@ def run_review(state, slot, recent_titles, prepare, all_items):
     pick = ask_gemini(REVIEW_PICK.format(recent=recent, items=listing), "order")
     order = [i for i in pick.get("order") or [] if isinstance(i, int) and 0 <= i < len(pool)][:5]
     order.sort(key=lambda i: not pool[i].get("ua"))  # украинские — первыми (приоритет), порядок ИИ внутри групп
+    models = {str(k): str(v) for k, v in (pick.get("models") or {}).items()}
+    used_set = {i for i in pick.get("used") or [] if isinstance(i, int)}
     for i in order:
         item = pool[i]
-        print(f"[ok] Обзор-кандидат: {'[UA] ' if item.get('ua') else ''}({item['source']}) {item['title']}")
+        is_used = i in used_set
+        print(f"[ok] Обзор-кандидат: {'[UA] ' if item.get('ua') else ''}{'[б/у] ' if is_used else ''}"
+              f"({item['source']}) {item['title']}")
         if "news.google.com" in item["link"]:
             item["link"] = resolve_google_link(item["link"])
             print(f"[ok] Настоящая ссылка: {item['link']}")
@@ -1045,27 +1203,42 @@ def run_review(state, slot, recent_titles, prepare, all_items):
         if len(photos) < REVIEW_MIN_PHOTOS:
             print(f"[..] Подходящих фото {len(photos)} из {REVIEW_MIN_PHOTOS} — следующий обзор")
             continue
-        prompt = REVIEW_TASK.format(lang=LANGUAGE, source=item["source"], title=item["title"], text=text,
-                                    n=len(photos), last=len(photos) - 1, photos=REVIEW_PHOTOS)
+        videos = article_videos(item["link"])
+        reddit = reddit_opinions(models.get(str(i), ""))
+        last_part, last_section = LAST_USED if is_used else LAST_NEW
+        video_list = ("Відео зі статті:\n" + "\n".join(f"Відео {k}: {v['title']} (канал: {v['channel']})"
+                                                       for k, v in enumerate(videos))) if videos else "Відео: немає."
+        src_name = re.sub(r"\s*Reviews$", "", re.sub(r"\s+-\s+[^-]+$", "", item["source"]))
+        prompt = REVIEW_TASK.format(
+            lang=LANGUAGE, source=src_name, title=item["title"], text=text,
+            kind_note="Це огляд ВЖИВАНОГО (б/у) авто." if is_used else "",
+            reddit=("Думки власників з Reddit (це думки людей, не факти - подавай як «власники кажуть»):\n" + reddit)
+            if reddit else "",
+            videos=video_list, n=len(photos), last=len(photos) - 1, photos=REVIEW_PHOTOS,
+            max_videos=REVIEW_MAX_VIDEOS, last_part=last_part, last_section=last_section)
+        prompt = prompt.replace("{source}", src_name)
         choice = ask_gemini(prompt, "parts", images=[_small_jpeg(b) for _, b, _ in photos],
                             labels=[photo_name(u) for u, _, _ in photos])
-        model, messages = build_review_messages(choice, item, photos)
+        model, messages = build_review_messages(choice, item, photos, videos)
         if len(messages) < 3:
             raise RuntimeError(f"ИИ вернул слишком мало частей: {len(messages)}")
         print(f"\n===== СЕРИЯ «ТЕСТ-ДРАЙВ»: {model}, сообщений: {len(messages)} =====")
-        for text_html, ph in messages:
+        for text_html, ph, video in messages:
             print("\n----- СООБЩЕНИЕ -----\n" + text_html)
-            print(f"[ok] Длина: {tg_len(text_html)} из {CAPTION_LIMIT}; фото: {len(ph)}")
+            print(f"[ok] Длина: {tg_len(text_html)} из {CAPTION_LIMIT}; фото: {len(ph)}" + (f"; видео: {video}" if video else ""))
             for url, _b, _h in ph:
                 print(f"     {url}")
         if DRY_RUN:
             print("DRY_RUN: в Telegram не отправляем.")
             return True
         sent = []
-        for n, (text_html, ph) in enumerate(messages, 1):
+        for n, (text_html, ph, video) in enumerate(messages, 1):
             try:
-                send_to_telegram(text_html, ph)
-                sent.extend(ph)
+                if video:
+                    send_video_message(text_html, video)
+                else:
+                    send_to_telegram(text_html, ph)
+                    sent.extend(ph)
             except Exception as e:
                 if n == 1:
                     raise
