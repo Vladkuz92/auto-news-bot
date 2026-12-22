@@ -924,7 +924,7 @@ REVIEW_STYLE = """СТИЛЬ (тільки для цієї рубрики):
 1. Пиши ЖИВОЮ розмовною мовою, в манері відомого британського телеведучого автошоу: впевнено, з іронією,
    яскравими порівняннями й гострими висновками. Але без імені ведучого і без цитат від його імені.
 2. ЧЕСНІСТЬ: автор каналу НЕ їздив на цій машині. Не пиши «я їздив», «я тестував». Подавай як розповідь за джерелами:
-   «журналісти {source} тиждень їздили…», «власники на Reddit скаржаться…».
+   «журналісти {source} тиждень їздили…».
 3. Факти й цифри - ТІЛЬКИ з наданих матеріалів, точно як там (розміри, потужність, витрата, ціни, роки).
    Рік моделі пиши лише якщо він є в статті. Нічого не вигадуй.
 4. ЗАБОРОНЕНІ канцелярські звороти: «пропонує», «орієнтований на», «варто відзначити», «варто зазначити»,
@@ -956,7 +956,7 @@ REVIEW_TASK = """Ти — автор українського Telegram-кана�
    (до 2 фото: в русі, мотора, керма, приладів).
 5. {last_part}
    Фото - 1, якщо лишилось доречне, інакше [].
-Якщо є думки власників з Reddit - вплети їх у доречні частини (особливо в останню), з посиланням на «власників на Reddit».
+{reddit_rule}
 ПРАВИЛА ДЛЯ ФОТО: використай якомога більше доречних фото, до {photos} на всю серію; кожне фото - тільки один раз;
 фото має ТОЧНО показувати те, про що частина (салон - тільки до «Салон», зовні - до «Вступ»/«Зовнішність»);
 не бери фото, де не ця машина, логотипи, людей крупним планом, графіки.
@@ -966,6 +966,7 @@ REVIEW_TASK = """Ти — автор українського Telegram-кана�
 після якої частини його поставити: про салон/огляд навколо машини - "Салон", про їзду/тест - "Двигун і їзда".
 Якщо відео немає або не підходять - "videos": [].
 ДОВЖИНА: кожна частина 300-650 символів.
+СПИСКИ: «Плюси:», «Мінуси:» (і «Слабкі місця:») - кожен пункт з НОВОГО рядка через «- », між блоками порожній рядок.
 """ + REVIEW_STYLE + """
 Поверни ТІЛЬКИ JSON:
 {{
@@ -1100,7 +1101,24 @@ def same_car_photos(photos, title):
     return out
 
 
-def build_review_messages(choice, item, photos, videos=()):
+def _tidy_lists(text):
+    """«Плюси: - а, - б Мінуси: - в» → каждый пункт с новой строки."""
+    if "\n- " in str(text):  # ИИ уже разбил по строкам — не трогаем (чтобы не ломать «5 - 6 літрів»)
+        return str(text)
+    text = re.sub(r"\s*(Плюси:|Мінуси:|Слабкі місця:|Що перевірити:)\s*", r"\n\n\1\n", str(text)).strip()
+    text = re.sub(r"[,;]?\s+-\s+(?=\S)", "\n- ", text)
+    text = re.sub(r"\n- (\S[^\n]*?)[,;]\s*(?=\n)", r"\n- \1", text)
+    text = re.sub(r"(\n- [^\n]*?\.)\s+(?=[А-ЯІЇЄҐA-Z])", r"\1\n\n", text)  # вывод после списка — отдельным абзацем
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
+def _drop_reddit(text):
+    """Если мнений с Reddit не было, а ИИ всё равно про них написал — убираем такие предложения."""
+    parts = re.split(r"(?<=[.!?])\s+", str(text))
+    return " ".join(p for p in parts if not re.search(r"reddit|реддит|власник", p, re.I))
+
+
+def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
     """Из ответа Gemini собирает сообщения серии: [(html-текст, [фото…], адрес видео или "")]."""
     esc = lambda t: html.escape(str(t or "").strip().replace("—", "-").replace("–", "-"))
     model = EMOJI_RE.sub("", str(choice.get("model") or "")).strip() or "огляд авто"
@@ -1147,7 +1165,12 @@ def build_review_messages(choice, item, photos, videos=()):
             head += f"\n<b>{esc(EMOJI_RE.sub('', str(choice['headline'])))}</b>"
         tail = f"\n\n{source}\n\n{esc(tags)}" if n == total else ""
         room = CAPTION_LIMIT - tg_len(head + "\n\n" + tail) - 5
-        body = _fit(esc(p.get("text")), room)
+        raw_text = str(p.get("text") or "")
+        if not had_reddit:
+            raw_text = _drop_reddit(raw_text)
+        if re.search(r"Плюси:|Мінуси:|Слабкі місця:", raw_text):
+            raw_text = _tidy_lists(raw_text)
+        body = _fit(esc(raw_text), room)
         messages.append((f"{head}\n\n{body}{tail}", [photos[j] for j in idx], ""))
     return model, messages
 
@@ -1214,12 +1237,15 @@ def run_review(state, slot, recent_titles, prepare, all_items):
             kind_note="Це огляд ВЖИВАНОГО (б/у) авто." if is_used else "",
             reddit=("Думки власників з Reddit (це думки людей, не факти - подавай як «власники кажуть»):\n" + reddit)
             if reddit else "",
+            reddit_rule=("Думки власників з Reddit є вище - вплети їх у доречні частини (особливо в останню) "
+                         "як «власники на Reddit кажуть…»." if reddit else
+                         "Думок власників НЕМАЄ: НЕ згадуй Reddit, форуми чи «власників» узагалі - тільки факти статті."),
             videos=video_list, n=len(photos), last=len(photos) - 1, photos=REVIEW_PHOTOS,
             max_videos=REVIEW_MAX_VIDEOS, last_part=last_part, last_section=last_section)
         prompt = prompt.replace("{source}", src_name)
         choice = ask_gemini(prompt, "parts", images=[_small_jpeg(b) for _, b, _ in photos],
                             labels=[photo_name(u) for u, _, _ in photos])
-        model, messages = build_review_messages(choice, item, photos, videos)
+        model, messages = build_review_messages(choice, item, photos, videos, had_reddit=bool(reddit))
         if len(messages) < 3:
             raise RuntimeError(f"ИИ вернул слишком мало частей: {len(messages)}")
         print(f"\n===== СЕРИЯ «ТЕСТ-ДРАЙВ»: {model}, сообщений: {len(messages)} =====")
