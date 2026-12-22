@@ -1631,10 +1631,27 @@
       "link": "https://insideevs.com/news/819649/slate-ev-production-starts-indiana/",
       "headline": "",
       "source_title": "It's Official: Slate's $25,000 Electric Truck Just Went Into Production"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.jalopnik.com/2353218/mercedes-amg-gt-4-door-coupe-one-man-one-engine-plaque/",
+      "headline": "Причина появи таблички з підписом на електричному Mercedes-AMG GT 4-Door Coupe",
+      "source_title": "Why The Mercedes-AMG GT 4-Door Coupe Has A 'One Man, One Engine' Signature Plaque Despite Not Having An Engine"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.thedrive.com/car-reviews/how-mercedes-amg-built-an-ev-that-actually-lasts-on-track-with-f1-battery-cooling",
+      "headline": "",
+      "source_title": "How Mercedes-AMG Built an EV That Actually Lasts on Track With F1 Battery Cooling"
+    },
+    {
+      "date": "2026-12-22",
+      "link": "https://www.jalopnik.com/2351835/2027-mercedes-amg-gt55-4-door-coupe-cota-track-first-drive-review/",
+      "headline": "",
+      "source_title": "2027 Mercedes-AMG GT55 4-Door Coupe Is A Jekyll And Hyde Beast Of Your Own Making"
     }
   ],
   "slots": [
-    "2026-12-16 10:30",
     "2026-12-16 12:00",
     "2026-12-16 13:30",
     "2026-12-16 15:00",
@@ -1693,7 +1710,8 @@
     "2026-12-21 19:30",
     "2026-12-21 21:00",
     "2026-12-21 21:30",
-    "2026-12-22 09:00"
+    "2026-12-22 09:00",
+    "2026-12-22 10:30"
   ],
   "photo_hashes": [
     "553530228479",
@@ -1838,6 +1856,8 @@
     "18429789345700627447",
     "18445758911392122841",
     "14956330167488806716",
-    "18411137489836736511"
+    "18411137489836736511",
+    "1141565749260480",
+    "1659514631865230060"
   ]
 }
