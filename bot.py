@@ -1359,9 +1359,10 @@ def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
         if kind == "video":
             url = f"https://www.youtube.com/watch?v={p['id']}"
             head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total} · Відео</b>"
-            body = f"▶️ {esc(p['title'])}" + (f" ({esc(p['channel'])})" if p.get("channel") else "")
-            # с 22.12.2026: ссылка ОТКРЫТЫМ текстом — так Telegram надёжнее строит плеер (под текстом-ссылкой не строил)
-            messages.append((f"{head}\n\n{body}\n{url}", [], url))
+            body = f"{esc(p['title'])}" + (f" ({esc(p['channel'])})" if p.get("channel") else "")
+            # с 22.12.2026: Telegram не строит плеер для ссылок YouTube (проверено) — поэтому обложка ролика
+            # большой картинкой (send_video_message) и ссылка «▶️ Дивитися відео»
+            messages.append((f'{head}\n\n{body}\n\n<a href="{url}">▶️ Дивитися відео</a>', [], url))
             continue
         section = "" if n == 1 else f" · {esc(p.get('section'))}"
         head = f"{REVIEW_MARK} <b>ТЕСТ-ДРАЙВ · {esc(model)} · {n}/{total}{section}</b>"
@@ -1379,8 +1380,32 @@ def build_review_messages(choice, item, photos, videos=(), had_reddit=True):
     return model, messages
 
 
+def youtube_thumbnail(url):
+    """Обложка ролика YouTube (JPEG) или пусто."""
+    vid = YT_ID_RE.search(url)
+    if not vid:
+        return b""
+    for size in ("maxresdefault", "sddefault", "hqdefault"):
+        try:
+            r = requests.get(f"https://i.ytimg.com/vi/{vid.group(1)}/{size}.jpg", timeout=20)
+            if r.status_code == 200 and len(r.content) > 5000:
+                return r.content
+        except Exception:
+            pass
+    return b""
+
+
 def send_video_message(text, url):
-    """Сообщение с плеером YouTube (большое превью видео над текстом)."""
+    """С 22.12.2026: обложка ролика картинкой + подпись со ссылкой «▶️ Дивитися відео».
+    (Плеер Telegram для ссылок YouTube не появлялся.) Нет обложки — просто текст со ссылкой."""
+    thumb = youtube_thumbnail(url)
+    if thumb:
+        data = _tg("sendPhoto", data={"chat_id": TELEGRAM_CHANNEL, "caption": text, "parse_mode": "HTML"},
+                   files={"photo": ("video.jpg", thumb, "image/jpeg")})
+        if data.get("ok"):
+            print("[ok] Видео (обложка + ссылка) опубликовано в канале")
+            return
+        print(f"[!] Обложка видео не отправилась: {data.get('description')} — отправляю текстом")
     data = _tg("sendMessage", json={"chat_id": TELEGRAM_CHANNEL, "text": text, "parse_mode": "HTML",
                                     "link_preview_options": {"url": url, "prefer_large_media": True,
                                                              "show_above_text": True}})
@@ -1508,7 +1533,8 @@ STYLE_NAMES = {"news": "новость + обсуждение", "lively": "жи�
 def main():
     if MANUAL_STYLE == "videotest" and FORCE:  # с 22.12.2026: одно тестовое сообщение с видео — проверить плеер
         url = "https://www.youtube.com/watch?v=5ioOiuE7Mow"
-        send_video_message(f"{REVIEW_MARK} <b>ТЕСТ · перевірка відео</b>\n\n▶️ Porsche (офіційний канал)\n{url}", url)
+        send_video_message(f'{REVIEW_MARK} <b>ТЕСТ · перевірка відео</b>\n\nThe new Porsche Macan (Porsche, офіційний канал)\n\n'
+                           f'<a href="{url}">▶️ Дивитися відео</a>', url)
         return
     if MANUAL_STYLE == "yttest" and FORCE:  # проверка поиска YouTube без Gemini и без публикации
         for m in ("Renault Symbioz", "Toyota RAV4", "VW Tiguan", "Mercedes-AMG GT", "Kia EV4"):
