@@ -1041,48 +1041,63 @@ def article_videos(url):
     return videos
 
 
+BRAND_ALIASES = {"vw": "volkswagen", "mercedes-amg": "mercedes", "amg": "mercedes", "chevy": "chevrolet",
+                 "land": "land rover", "alfa": "alfa romeo", "aston": "aston martin", "range": "land rover"}
+
+
+def _yt(path, **params):
+    r = requests.get(f"https://www.googleapis.com/youtube/v3/{path}", timeout=20,
+                     params={**params, "key": YOUTUBE_KEY})
+    if r.status_code != 200:
+        raise RuntimeError(f"{r.status_code} {r.text[:150]}")
+    return r.json()
+
+
 def youtube_official(model):
     """С 22.12.2026: ролики про модель только с ОФИЦИАЛЬНЫХ каналов марки (решение пользователя).
-    Нужен ключ YOUTUBE_API_KEY; без него — пусто. Поиск стоит 100 из 10 000 бесплатных единиц в день."""
+    Сначала находим официальные каналы марки (большие, с маркой в названии), потом ищем модель внутри них.
+    Нужен ключ YOUTUBE_API_KEY; без него — пусто. Расход: ~400 из 10 000 бесплатных единиц в день."""
     if not (YOUTUBE_KEY and model):
         return []
     words = model.split()
-    brand = re.split(r"[-\s]", words[0])[0].lower()
-    name = [w.lower() for w in words[1:] if not re.fullmatch(r"20\d\d", w)]
+    first = words[0].lower()
+    brand = BRAND_ALIASES.get(first, re.split(r"[-\s]", first)[0])
+    name = [w for w in words[1:] if not re.fullmatch(r"20\d\d", w)]
+    key_word = (name[0] if name else "").lower()
     try:
-        r = requests.get("https://www.googleapis.com/youtube/v3/search", timeout=20, params={
-            "part": "snippet", "q": model, "type": "video", "maxResults": 15, "key": YOUTUBE_KEY,
-            "safeSearch": "strict", "videoEmbeddable": "true"})
-        if r.status_code != 200:
-            print(f"[!] YouTube: {r.status_code} {r.text[:150]}")
+        found = _yt("search", part="snippet", q=f"{brand} official", type="channel", maxResults=10)
+        cands = []
+        for it in found.get("items", []):
+            ch = it["snippet"]["channelTitle"]
+            if brand.split()[0] in ch.lower() and not YT_NOT_OFFICIAL.search(ch):
+                cands.append((it["snippet"]["channelId"], ch))
+            else:
+                print(f"     [-] не официальный канал: {ch}")
+        if not cands:
+            print(f"[ok] YouTube: официальных каналов «{brand}» не найдено")
             return []
-        found = []
-        for it in r.json().get("items", []):
-            sn = it.get("snippet", {})
-            ch, title = sn.get("channelTitle", ""), html.unescape(sn.get("title", ""))
-            if brand not in ch.lower() or YT_NOT_OFFICIAL.search(ch):
-                print(f"     [-] не официальный канал: {ch} — {title[:60]}")
-                continue
-            if name and not all(w in title.lower() for w in name[:1]):
-                print(f"     [-] про другую модель: {ch} — {title[:60]}")
-                continue  # в названии ролика нет модели — это про другую машину
-            found.append({"id": it["id"]["videoId"], "title": title, "channel": ch, "channel_id": sn.get("channelId")})
-        if not found:
-            print(f"[ok] YouTube: официальных роликов про «{model}» не найдено")
-            return []
-        ids = ",".join({v["channel_id"] for v in found})
-        stats = requests.get("https://www.googleapis.com/youtube/v3/channels", timeout=20,
-                             params={"part": "statistics", "id": ids, "key": YOUTUBE_KEY}).json()
+        stats = _yt("channels", part="statistics", id=",".join(c for c, _ in cands))
         subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount") or 0) for c in stats.get("items", [])}
-        for v in found:
-            if subs.get(v["channel_id"], 0) < YT_MIN_SUBSCRIBERS:
-                print(f"     [-] мало подписчиков ({subs.get(v['channel_id'], 0)}): {v['channel']} — {v['title'][:60]}")
-        official = [v for v in found if subs.get(v["channel_id"], 0) >= YT_MIN_SUBSCRIBERS][:REVIEW_MAX_VIDEOS]
-        for v in official:
-            v["channel"] += " (офіційний канал)"
-        print(f"[ok] YouTube: официальных роликов {len(official)}" +
-              "".join(f"\n     {v['title']} ({v['channel']})" for v in official))
-        return official
+        channels = sorted([(subs.get(c, 0), c, ch) for c, ch in cands if subs.get(c, 0) >= YT_MIN_SUBSCRIBERS],
+                          reverse=True)[:3]
+        print("[ok] YouTube: официальные каналы — " + (", ".join(f"{ch} ({n:,})" for n, _, ch in channels) or "нет"))
+        videos = []
+        for _, cid, ch in channels:
+            res = _yt("search", part="snippet", channelId=cid, q=" ".join(name) or model, type="video",
+                      maxResults=5, order="relevance")
+            for it in res.get("items", []):
+                title = html.unescape(it["snippet"]["title"])
+                if key_word and key_word not in title.lower().replace(" ", "") and key_word not in title.lower():
+                    continue  # ролик не про эту модель
+                vid = it["id"]["videoId"]
+                if vid not in {v["id"] for v in videos}:
+                    videos.append({"id": vid, "title": title, "channel": f"{ch} (офіційний канал)"})
+            if len(videos) >= REVIEW_MAX_VIDEOS:
+                break
+        videos = videos[:REVIEW_MAX_VIDEOS]
+        print(f"[ok] YouTube: официальных роликов {len(videos)}" +
+              "".join(f"\n     {v['title']} ({v['channel']})" for v in videos))
+        return videos
     except Exception as e:
         print(f"[!] YouTube не ответил: {e}")
         return []
@@ -1343,7 +1358,7 @@ STYLE_NAMES = {"news": "новость + обсуждение", "lively": "жи�
 
 def main():
     if MANUAL_STYLE == "yttest" and FORCE:  # проверка поиска YouTube без Gemini и без публикации
-        for m in ("Renault Symbioz", "Toyota RAV4", "Volkswagen Tiguan", "Mercedes-AMG GT"):
+        for m in ("Renault Symbioz", "Toyota RAV4", "VW Tiguan", "Mercedes-AMG GT", "Kia EV4"):
             print(f"\n=== YouTube: {m}")
             youtube_official(m)
         return
