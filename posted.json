@@ -1811,10 +1811,21 @@
       "link": "https://www.autoevolution.com/news/new-bugatti-w16-mistral-royale-one-off-aims-to-capture-the-spirit-of-the-original-type-41-royale-280297.html",
       "headline": "",
       "source_title": "New Bugatti W16 Mistral Royale One-Off Aims to Capture the Spirit of the Original Type 41 'Royale'"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://insideevs.com/news/819963/tesla-delivers-its-first-cybercab/",
+      "headline": "Tesla передала перший Cybercab приватному клієнту в Техасі",
+      "source_title": "Tesla Just Delivered Its First Self-Driving Cybercab To A Customer"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.autoevolution.com/news/tesla-prepares-to-deliver-the-first-cybercab-to-a-supposed-customer-but-it-s-all-a-pr-stunt-280330.html",
+      "headline": "",
+      "source_title": "Tesla Prepares To Deliver the First Cybercab to a Supposed Customer, but It's All a PR Stunt"
     }
   ],
   "slots": [
-    "2026-12-17 19:30",
     "2026-12-17 21:00",
     "2026-12-17 21:30",
     "2026-12-18 09:00",
@@ -1873,12 +1884,10 @@
     "2026-12-23 13:30",
     "2026-12-23 15:00",
     "2026-12-23 16:30",
-    "2026-12-23 18:00"
+    "2026-12-23 18:00",
+    "2026-12-23 19:30"
   ],
   "photo_hashes": [
-    "9799620643543580672",
-    "18446465913977765888",
-    "18375781490161025024",
     "18411422829200216592",
     "16208719980843352256",
     "16204199674035371519",
@@ -2025,6 +2034,9 @@
     "4543637733309427712",
     "18442240504399397892",
     "18446462805295509744",
-    "13889663958125772799"
+    "13889663958125772799",
+    "18446681449596715008",
+    "140978006523903",
+    "18446743206126157824"
   ]
 }
