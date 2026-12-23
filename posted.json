@@ -1721,10 +1721,45 @@
       "link": "https://www.carscoops.com/2353625/ferrari-enzo-manual-swap/",
       "headline": "Британська DK Engineering будує Ferrari Enzo з механічною КПП",
       "source_title": "This UK Firm Is Building A Ferrari Enzo With A Manual"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.caranddriver.com/reviews/a74415349/2027-subaru-forester-wilderness-hybrid-drive/",
+      "headline": "Subaru представила новий 2027 Forester Wilderness Hybrid",
+      "source_title": "Tested: 2027 Subaru Forester Wilderness Hybrid Is a Successful Mash-Up"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.caranddriver.com/news/a74773461/subaru-uncharted-wilderness-teaser/",
+      "headline": "",
+      "source_title": "Subaru’s Off-Road Wilderness Trim Is Finally Coming to One of Its EVs"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.caranddriver.com/subaru/forester-hybrid",
+      "headline": "",
+      "source_title": "2027 Subaru Forester Hybrid"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.carscoops.com/2354160/subaru-wilderness-ev-teaser/",
+      "headline": "",
+      "source_title": "Subaru Is Gearing Up To Release Its First Wilderness EV"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.caranddriver.com/photos/a74440719/2027-subaru-forester-wilderness-hybrid-drive-interior-gallery/",
+      "headline": "",
+      "source_title": "View Interior Photos of the 2027 Subaru Forester Wilderness Hybrid"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.caranddriver.com/photos/a74441085/2027-subaru-forester-wilderness-hybrid-drive-exterior-gallery/",
+      "headline": "",
+      "source_title": "View Exterior Photos of the 2027 Subaru Forester Wilderness Hybrid"
     }
   ],
   "slots": [
-    "2026-12-17 09:00",
     "2026-12-17 10:30",
     "2026-12-17 12:00",
     "2026-12-17 13:30",
@@ -1783,12 +1818,10 @@
     "2026-12-22 15:00",
     "2026-12-22 18:00",
     "2026-12-22 19:30",
-    "2026-12-22 21:30"
+    "2026-12-22 21:30",
+    "2026-12-23 09:00"
   ],
   "photo_hashes": [
-    "9764227308935061407",
-    "18428941609861320959",
-    "18428563511505321984",
     "2270799379169271807",
     "18374828288722338047",
     "217024970315206407",
@@ -1935,6 +1968,9 @@
     "18429787136980140995",
     "9475644398935048063",
     "9223426999490710528",
-    "653048338695837695"
+    "653048338695837695",
+    "18248585690357907455",
+    "18438160741845503759",
+    "4504428035174880"
   ]
 }
