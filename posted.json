@@ -1757,10 +1757,15 @@
       "link": "https://www.caranddriver.com/photos/a74441085/2027-subaru-forester-wilderness-hybrid-drive-exterior-gallery/",
       "headline": "",
       "source_title": "View Exterior Photos of the 2027 Subaru Forester Wilderness Hybrid"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.caranddriver.com/news/a74774574/rimac-nevera-electric-hypercar-end-production/",
+      "headline": "Rimac припиняє виробництво гіперкара Nevera без створення наступника",
+      "source_title": "The Rimac Nevera Hypercar Is Dead, and There Won’t Be a Successor"
     }
   ],
   "slots": [
-    "2026-12-17 10:30",
     "2026-12-17 12:00",
     "2026-12-17 13:30",
     "2026-12-17 15:00",
@@ -1819,12 +1824,10 @@
     "2026-12-22 18:00",
     "2026-12-22 19:30",
     "2026-12-22 21:30",
-    "2026-12-23 09:00"
+    "2026-12-23 09:00",
+    "2026-12-23 10:30"
   ],
   "photo_hashes": [
-    "2270799379169271807",
-    "18374828288722338047",
-    "217024970315206407",
     "14952373864372695040",
     "9115002180038564864",
     "9151090623716920320",
@@ -1971,6 +1974,9 @@
     "653048338695837695",
     "18248585690357907455",
     "18438160741845503759",
-    "4504428035174880"
+    "4504428035174880",
+    "4294967166",
+    "223421399039",
+    "17348077905900007670"
   ]
 }
