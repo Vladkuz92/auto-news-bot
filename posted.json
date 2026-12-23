@@ -1799,10 +1799,21 @@
       "link": "https://electrek.co/2026/12/23/tesla-robotaxi-missing-tire-bare-rim-sparks/",
       "headline": "Tesla Robotaxi помітили під час руху без лівого заднього колеса",
       "source_title": "Tesla Robotaxi loses a tire, keeps driving on bare rim as sparks fly"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.motor1.com/news/819859/bugatti-w16-mistral-royale-type/",
+      "headline": "Bugatti створила унікальний родстер W16 Mistral Royale",
+      "source_title": "Bugatti Creates One-Off W16 Mistral Royale Inspired By A Legendary Classic"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://www.autoevolution.com/news/new-bugatti-w16-mistral-royale-one-off-aims-to-capture-the-spirit-of-the-original-type-41-royale-280297.html",
+      "headline": "",
+      "source_title": "New Bugatti W16 Mistral Royale One-Off Aims to Capture the Spirit of the Original Type 41 'Royale'"
     }
   ],
   "slots": [
-    "2026-12-17 18:00",
     "2026-12-17 19:30",
     "2026-12-17 21:00",
     "2026-12-17 21:30",
@@ -1861,12 +1872,10 @@
     "2026-12-23 12:00",
     "2026-12-23 13:30",
     "2026-12-23 15:00",
-    "2026-12-23 16:30"
+    "2026-12-23 16:30",
+    "2026-12-23 18:00"
   ],
   "photo_hashes": [
-    "18375532008669446143",
-    "18430919631661758712",
-    "144115843060400127",
     "9799620643543580672",
     "18446465913977765888",
     "18375781490161025024",
@@ -2013,6 +2022,9 @@
     "274817672453136",
     "9278192601050120000",
     "18373841984117833728",
-    "4543637733309427712"
+    "4543637733309427712",
+    "18442240504399397892",
+    "18446462805295509744",
+    "13889663958125772799"
   ]
 }
