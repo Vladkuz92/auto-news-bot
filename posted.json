@@ -1793,10 +1793,15 @@
       "link": "https://www.motor1.com/reviews/809896/used-mercedes-amg-s65-buying-guide/",
       "headline": "Тест-драйв: Mercedes-AMG S65",
       "source_title": "A Used Mercedes-AMG S65 Doesn't Make Sense. Here's Why You Should Buy One Anyway - Motor1.com"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://electrek.co/2026/12/23/tesla-robotaxi-missing-tire-bare-rim-sparks/",
+      "headline": "Tesla Robotaxi помітили під час руху без лівого заднього колеса",
+      "source_title": "Tesla Robotaxi loses a tire, keeps driving on bare rim as sparks fly"
     }
   ],
   "slots": [
-    "2026-12-17 16:30",
     "2026-12-17 18:00",
     "2026-12-17 19:30",
     "2026-12-17 21:00",
@@ -1855,11 +1860,10 @@
     "2026-12-23 10:30",
     "2026-12-23 12:00",
     "2026-12-23 13:30",
-    "2026-12-23 15:00"
+    "2026-12-23 15:00",
+    "2026-12-23 16:30"
   ],
   "photo_hashes": [
-    "18446677003501845564",
-    "17933474677578071807",
     "18375532008669446143",
     "18430919631661758712",
     "144115843060400127",
@@ -2007,6 +2011,8 @@
     "2306449318714719996",
     "13891043754764081439",
     "274817672453136",
-    "9278192601050120000"
+    "9278192601050120000",
+    "18373841984117833728",
+    "4543637733309427712"
   ]
 }
