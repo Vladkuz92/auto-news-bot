@@ -1835,10 +1835,15 @@
       "link": "https://www.thedrive.com/news/toyota-denies-nissan-investment-rumor-but-it-would-make-a-lot-of-sense-tds",
       "headline": "",
       "source_title": "Toyota Denies Nissan Investment Rumor, But It Would Make a Lot of Sense: TDS"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://carnewschina.com/2026/12/23/byd-ti-7-has-a-completely-different-face-from-land-rover-defender-dutch-judge-says-of-social-media-images/",
+      "headline": "Суд у Нідерландах відхилив позов Land Rover проти BYD щодо дизайну Ti 7",
+      "source_title": "BYD Ti 7 has “a completely different face” from Land Rover Defender, Dutch judge says of social media images"
     }
   ],
   "slots": [
-    "2026-12-17 21:30",
     "2026-12-18 09:00",
     "2026-12-18 10:30",
     "2026-12-18 12:00",
@@ -1897,10 +1902,10 @@
     "2026-12-23 16:30",
     "2026-12-23 18:00",
     "2026-12-23 19:30",
-    "2026-12-23 21:00"
+    "2026-12-23 21:00",
+    "2026-12-23 21:30"
   ],
   "photo_hashes": [
-    "7188866022881886208",
     "257758517662787102",
     "18442781674328584312",
     "18446717002664902718",
@@ -2049,6 +2054,7 @@
     "18446743206126157824",
     "4047720650924948536",
     "1952336930227919980",
-    "1081709572412083999"
+    "1081709572412083999",
+    "17401909838147484415"
   ]
 }
