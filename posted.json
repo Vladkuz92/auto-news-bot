@@ -1781,10 +1781,15 @@
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeWNPVHpSc2xvei1rWGhZV2FzcC1QUWlyc3BCeEJPcWQ0NW9GR1k3UEFxaWl2Mmh1WUNwamVMQ3UyenBhRmRBMlZRX2lGRV85eHMwcjNQWTN6U2ZmeEl2MlRxYW52NWxiSFkyNVlzT000NnkxQVNLVUwwRUZCcWVlTA?oc=5",
       "headline": "",
       "source_title": "EU nations fail to reach deal on car emissions, 'Made in Europe' - Yahoo Finance UK"
+    },
+    {
+      "date": "2026-12-23",
+      "link": "https://carnewschina.com/2026/12/23/chery-icar-03t-body-splits-near-c-pillar-in-apparent-front-end-crash-cause-unknown/",
+      "headline": "Кузов Chery iCar 03T розійшовся по швах після фронтального зіткнення",
+      "source_title": "Chery iCar 03T body splits near C-pillar in apparent front-end crash, cause unknown"
     }
   ],
   "slots": [
-    "2026-12-17 13:30",
     "2026-12-17 15:00",
     "2026-12-17 16:30",
     "2026-12-17 18:00",
@@ -1843,12 +1848,10 @@
     "2026-12-22 21:30",
     "2026-12-23 09:00",
     "2026-12-23 10:30",
-    "2026-12-23 12:00"
+    "2026-12-23 12:00",
+    "2026-12-23 13:30"
   ],
   "photo_hashes": [
-    "9115002180038564864",
-    "9151090623716920320",
-    "18346571623231396024",
     "18440385331796054015",
     "558657460039581694",
     "9153286421267554048",
@@ -1995,6 +1998,9 @@
     "4294967166",
     "223421399039",
     "17348077905900007670",
-    "18392454033995464704"
+    "18392454033995464704",
+    "13907284699216216193",
+    "18446711081834512384",
+    "9223303316245610881"
   ]
 }
