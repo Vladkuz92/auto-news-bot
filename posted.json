@@ -1865,10 +1865,21 @@
       "link": "https://www.motor1.com/news/819991/nissan-gtr-r36-electric-hybrid/",
       "headline": "",
       "source_title": "Nissan Reportedly Ditches Plans For An All-Electric GT-R"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://minfin.com.ua/ua/2026/12/24/188650227/",
+      "headline": "ЄС ускладнить маніпуляції з пробігом вживаних авто",
+      "source_title": "Скрутити пробіг автомобіля стане складніше: що зміниться для покупців авто з Європи - Мінфін"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSDZyNUIwTlZUZldJcm95NHE2cmlNZVNZeUZMbm0yWEdFQTRsWkFCeDRPaUZBTTFpejhoUWUzbFZMejNTUzl4M0xTNkcwWmhUY0trMF9Pb2RvWHdDVDJ6OE5aMFk0N1pVUFpCYWJobVBnc0FqQkNkN3ZCMzBVZzZaUWJ2bTZ3RDFiQmU1MUxBT01qR0xNZXRPX3lobFplYjJVQThzc01jQ3RiY3c0Y2hMb3JkeVlfUElfb3ZEUWxB?oc=5",
+      "headline": "",
+      "source_title": "Як перевірити пробіг авто з Європи – нові правила ЄС - Інститут досліджень авторинку"
     }
   ],
   "slots": [
-    "2026-12-18 12:00",
     "2026-12-18 13:30",
     "2026-12-18 15:00",
     "2026-12-18 16:30",
@@ -1927,10 +1938,10 @@
     "2026-12-23 21:00",
     "2026-12-23 21:30",
     "2026-12-24 09:00",
-    "2026-12-24 10:30"
+    "2026-12-24 10:30",
+    "2026-12-24 12:00"
   ],
   "photo_hashes": [
-    "4340476340978843648",
     "611363651531440128",
     "291638864354738175",
     "991734792191",
@@ -2079,6 +2090,7 @@
     "3989375691577498419",
     "217072674366426654",
     "2163719568868482352",
-    "505266796729955133"
+    "505266796729955133",
+    "27198485554911713"
   ]
 }
