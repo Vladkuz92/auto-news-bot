@@ -1889,10 +1889,15 @@
       "link": "https://www.jalopnik.com/2354567/nhtsa-proposes-hitting-pedestrians-low-speeds-false-positive-emergency-braking/",
       "headline": "",
       "source_title": "NHTSA Wants To Know If You Prefer Hitting Pedestrians At Low Speeds Or Getting False Positive Emergency Braking Events"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.caranddriver.com/news/a74776939/most-least-reliable-car-brands-survey-2027/",
+      "headline": "Honda очолила рейтинг надійності Consumer Reports 2027 року",
+      "source_title": "Survey Says Honda Is the Most Reliable Automaker, Ram Is the Least"
     }
   ],
   "slots": [
-    "2026-12-18 15:00",
     "2026-12-18 16:30",
     "2026-12-18 18:00",
     "2026-12-18 19:30",
@@ -1951,12 +1956,10 @@
     "2026-12-24 09:00",
     "2026-12-24 10:30",
     "2026-12-24 12:00",
-    "2026-12-24 13:30"
+    "2026-12-24 13:30",
+    "2026-12-24 15:00"
   ],
   "photo_hashes": [
-    "9728093367457228591",
-    "4062462031962365176",
-    "233897985417426944",
     "18392420884917649408",
     "18446465905891411462",
     "18446479091813842944",
@@ -2103,6 +2106,9 @@
     "27198485554911713",
     "17853327903457075454",
     "18446709717730250703",
-    "2323363679562891264"
+    "2323363679562891264",
+    "18375745313686101887",
+    "18437949634308916959",
+    "18429223850765913224"
   ]
 }
