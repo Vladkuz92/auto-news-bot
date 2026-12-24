@@ -1853,10 +1853,21 @@
       "link": "https://www.caranddriver.com/news/a74784856/toyota-nissan-consider-hybrid-engine-partnership/",
       "headline": "",
       "source_title": "Nissan Is Reportedly Considering Sourcing Hybrid Powertrains from Toyota"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.autoevolution.com/news/nissan-reportedly-scraps-all-electric-r36-gt-r-shifts-to-600-horsepower-twin-turbo-v6-hybrid-280346.html",
+      "headline": "Nissan розробляє гібридний R36 GT-R замість повністю електричної моделі",
+      "source_title": "Nissan Reportedly Scraps All-Electric R36 GT-R, Shifts to 600-Horsepower Twin-Turbo V6 Hybrid"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.motor1.com/news/819991/nissan-gtr-r36-electric-hybrid/",
+      "headline": "",
+      "source_title": "Nissan Reportedly Ditches Plans For An All-Electric GT-R"
     }
   ],
   "slots": [
-    "2026-12-18 10:30",
     "2026-12-18 12:00",
     "2026-12-18 13:30",
     "2026-12-18 15:00",
@@ -1915,11 +1926,10 @@
     "2026-12-23 19:30",
     "2026-12-23 21:00",
     "2026-12-23 21:30",
-    "2026-12-24 09:00"
+    "2026-12-24 09:00",
+    "2026-12-24 10:30"
   ],
   "photo_hashes": [
-    "18410435453132504698",
-    "8616544630774142260",
     "4340476340978843648",
     "611363651531440128",
     "291638864354738175",
@@ -2067,6 +2077,8 @@
     "17401909838147484415",
     "18366453953022951616",
     "3989375691577498419",
-    "217072674366426654"
+    "217072674366426654",
+    "2163719568868482352",
+    "505266796729955133"
   ]
 }
