@@ -1907,10 +1907,15 @@
       "link": "https://www.motor1.com/news/820024/honda-gm-partnership-prologue-ev/",
       "headline": "Honda припиняє співпрацю з GM та знімає з виробництва електрокросовер Prologue",
       "source_title": "Honda Ends 25-Year GM Partnership As Prologue Dies"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://carnewschina.com/2026/12/24/hong-kong-warns-saic-ev-taxi-drivers-after-phantom-acceleration-causes-fatal-crash/",
+      "headline": "Влада Гонконгу попередила таксистів на EV через аварію Maxus Mifa 7",
+      "source_title": "Hong Kong warns SAIC EV taxi drivers after “phantom acceleration” causes fatal crash"
     }
   ],
   "slots": [
-    "2026-12-18 19:30",
     "2026-12-18 21:00",
     "2026-12-18 21:30",
     "2026-12-19 09:00",
@@ -1969,12 +1974,10 @@
     "2026-12-24 13:30",
     "2026-12-24 15:00",
     "2026-12-24 16:30",
-    "2026-12-24 18:00"
+    "2026-12-24 18:00",
+    "2026-12-24 19:30"
   ],
   "photo_hashes": [
-    "6458843135",
-    "36170375277838335",
-    "18376664626810552832",
     "1119034528213614592",
     "18411559714624049151",
     "18415079788617204495",
@@ -2121,6 +2124,9 @@
     "7899159948397828",
     "17366162738134056959",
     "14087683509571348479",
-    "18446603888137134272"
+    "18446603888137134272",
+    "17472666339272112959",
+    "18374334635967397856",
+    "4521317432573502"
   ]
 }
