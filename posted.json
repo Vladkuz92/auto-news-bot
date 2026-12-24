@@ -1877,10 +1877,21 @@
       "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSDZyNUIwTlZUZldJcm95NHE2cmlNZVNZeUZMbm0yWEdFQTRsWkFCeDRPaUZBTTFpejhoUWUzbFZMejNTUzl4M0xTNkcwWmhUY0trMF9Pb2RvWHdDVDJ6OE5aMFk0N1pVUFpCYWJobVBnc0FqQkNkN3ZCMzBVZzZaUWJ2bTZ3RDFiQmU1MUxBT01qR0xNZXRPX3lobFplYjJVQThzc01jQ3RiY3c0Y2hMb3JkeVlfUElfb3ZEUWxB?oc=5",
       "headline": "",
       "source_title": "Як перевірити пробіг авто з Європи – нові правила ЄС - Інститут досліджень авторинку"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.motor1.com/news/819986/nhtsa-pedestrian-aeb-contact-rules/",
+      "headline": "NHTSA розглядає можливість допуску контакту з пішоходами у тестах AEB",
+      "source_title": "Feds May Let Cars Hit Pedestrians During Emergency Braking Tests"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.jalopnik.com/2354567/nhtsa-proposes-hitting-pedestrians-low-speeds-false-positive-emergency-braking/",
+      "headline": "",
+      "source_title": "NHTSA Wants To Know If You Prefer Hitting Pedestrians At Low Speeds Or Getting False Positive Emergency Braking Events"
     }
   ],
   "slots": [
-    "2026-12-18 13:30",
     "2026-12-18 15:00",
     "2026-12-18 16:30",
     "2026-12-18 18:00",
@@ -1939,12 +1950,10 @@
     "2026-12-23 21:30",
     "2026-12-24 09:00",
     "2026-12-24 10:30",
-    "2026-12-24 12:00"
+    "2026-12-24 12:00",
+    "2026-12-24 13:30"
   ],
   "photo_hashes": [
-    "611363651531440128",
-    "291638864354738175",
-    "991734792191",
     "9728093367457228591",
     "4062462031962365176",
     "233897985417426944",
@@ -2091,6 +2100,9 @@
     "217072674366426654",
     "2163719568868482352",
     "505266796729955133",
-    "27198485554911713"
+    "27198485554911713",
+    "17853327903457075454",
+    "18446709717730250703",
+    "2323363679562891264"
   ]
 }
