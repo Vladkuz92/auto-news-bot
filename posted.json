@@ -1919,10 +1919,15 @@
       "link": "https://www.motor1.com/news/819979/audi-level-4-autobahn-testing/",
       "headline": "Audi та Cariad отримали дозвіл на тести автопілота Level 4 на автобанах Німеччини",
       "source_title": "Audi Gets Green Light To Test Level 4 Self-Driving Cars On The Autobahn"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://carnewschina.com/2026/12/24/bmw-5-series-discounts-push-china-prices-below-34300-usd-amid-fierce-competition/",
+      "headline": "Знижки на BMW 5 Series у Китаї опустили ціни нижче 34 300 доларів",
+      "source_title": "BMW 5 Series discounts push China prices below 34,300 USD amid fierce competition"
     }
   ],
   "slots": [
-    "2026-12-18 21:30",
     "2026-12-19 09:00",
     "2026-12-19 10:30",
     "2026-12-19 12:00",
@@ -1981,10 +1986,10 @@
     "2026-12-24 16:30",
     "2026-12-24 18:00",
     "2026-12-24 19:30",
-    "2026-12-24 21:00"
+    "2026-12-24 21:00",
+    "2026-12-24 21:30"
   ],
   "photo_hashes": [
-    "18122766377175284988",
     "18446493659936457792",
     "9080642323086848",
     "259782082560",
@@ -2133,6 +2138,7 @@
     "4521317432573502",
     "218159728474258686",
     "2337645695865386750",
-    "1108098404351"
+    "1108098404351",
+    "16204164223130068734"
   ]
 }
