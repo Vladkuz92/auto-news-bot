@@ -1913,10 +1913,15 @@
       "link": "https://carnewschina.com/2026/12/24/hong-kong-warns-saic-ev-taxi-drivers-after-phantom-acceleration-causes-fatal-crash/",
       "headline": "Влада Гонконгу попередила таксистів на EV через аварію Maxus Mifa 7",
       "source_title": "Hong Kong warns SAIC EV taxi drivers after “phantom acceleration” causes fatal crash"
+    },
+    {
+      "date": "2026-12-24",
+      "link": "https://www.motor1.com/news/819979/audi-level-4-autobahn-testing/",
+      "headline": "Audi та Cariad отримали дозвіл на тести автопілота Level 4 на автобанах Німеччини",
+      "source_title": "Audi Gets Green Light To Test Level 4 Self-Driving Cars On The Autobahn"
     }
   ],
   "slots": [
-    "2026-12-18 21:00",
     "2026-12-18 21:30",
     "2026-12-19 09:00",
     "2026-12-19 10:30",
@@ -1975,12 +1980,10 @@
     "2026-12-24 15:00",
     "2026-12-24 16:30",
     "2026-12-24 18:00",
-    "2026-12-24 19:30"
+    "2026-12-24 19:30",
+    "2026-12-24 21:00"
   ],
   "photo_hashes": [
-    "1119034528213614592",
-    "18411559714624049151",
-    "18415079788617204495",
     "18122766377175284988",
     "18446493659936457792",
     "9080642323086848",
@@ -2127,6 +2130,9 @@
     "18446603888137134272",
     "17472666339272112959",
     "18374334635967397856",
-    "4521317432573502"
+    "4521317432573502",
+    "218159728474258686",
+    "2337645695865386750",
+    "1108098404351"
   ]
 }
