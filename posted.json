@@ -2009,10 +2009,21 @@
       "link": "https://www.carscoops.com/2350399/hwa-mercedes-benz-amg-hammer/",
       "headline": "HWA розробляє новий рестомод AMG Hammer потужністю 789 к.с.",
       "source_title": "HWA Is Building A New AMG Hammer With A 789 HP Twin-Turbo V8"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.motor1.com/news/820052/michael-schumacher-bugatti-eb110-auction/",
+      "headline": "Bugatti EB110 Super Sport Міхаеля Шумахера виставлять на аукціон",
+      "source_title": "Michael Schumacher's One-Of-A-Kind Bugatti EB110 Is Heading To Auction"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.thedrive.com/news/michael-schumachers-old-bugatti-eb110-is-sure-to-fetch-big-money-at-auction",
+      "headline": "",
+      "source_title": "Michael Schumacher’s Old Bugatti EB110 Is Sure to Fetch Big Money at Auction"
     }
   ],
   "slots": [
-    "2026-12-19 19:30",
     "2026-12-19 21:00",
     "2026-12-19 21:30",
     "2026-12-20 09:00",
@@ -2071,12 +2082,10 @@
     "2026-12-25 13:30",
     "2026-12-25 15:00",
     "2026-12-25 16:30",
-    "2026-12-25 18:00"
+    "2026-12-25 18:00",
+    "2026-12-25 19:30"
   ],
   "photo_hashes": [
-    "1145009040959242240",
-    "17939178720018366207",
-    "9653633478956808701",
     "18374686576282925884",
     "18415500351936364542",
     "72340306917654527",
@@ -2223,6 +2232,9 @@
     "9182627462772289668",
     "36433657816102014",
     "7036872257437696",
-    "296704345683950608"
+    "296704345683950608",
+    "18442776758536110080",
+    "18430846743970578432",
+    "449937745960008828"
   ]
 }
