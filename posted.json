@@ -1961,10 +1961,21 @@
       "link": "https://sud.ua/uk/news/ukraine/381327-piatnytsia-ta-hodyny-z-1700-do-1900-nazvano-naiavariinishi-den-i-chas-na-dorohakh-ukrainy",
       "headline": "Названо найаварійніші день та години на дорогах України",
       "source_title": "П’ятниця та години з 17:00 до 19:00: названо найаварійніші день і час на дорогах України - Судово-юридична газета"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.motor1.com/news/820055/toyota-previa-teaser-revival/",
+      "headline": "Toyota може повернути культовий мінівен Previa як електрокар",
+      "source_title": "Toyota’s Iconic Egg-Shaped Minivan Could Return As An Electric Vehicle"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://electrek.co/2026/12/24/toyotas-egg-shaped-minivan-could-return-as-an-ev/",
+      "headline": "",
+      "source_title": "Toyota’s egg-shaped minivan could be making a comeback, this time as an EV"
     }
   ],
   "slots": [
-    "2026-12-19 13:30",
     "2026-12-19 15:00",
     "2026-12-19 16:30",
     "2026-12-19 18:00",
@@ -2023,12 +2034,10 @@
     "2026-12-24 21:30",
     "2026-12-25 09:00",
     "2026-12-25 10:30",
-    "2026-12-25 12:00"
+    "2026-12-25 12:00",
+    "2026-12-25 13:30"
   ],
   "photo_hashes": [
-    "18438231387355203583",
-    "566261430353919",
-    "4634343925136621535",
     "10304517521175951135",
     "17723713126399",
     "5479768920169969916",
@@ -2175,6 +2184,9 @@
     "72073120850007679",
     "6936247665531238399",
     "16413165496977261315",
-    "4548388336135553987"
+    "4548388336135553987",
+    "9331955139830972801",
+    "18446691275676589056",
+    "141293165740031"
   ]
 }
