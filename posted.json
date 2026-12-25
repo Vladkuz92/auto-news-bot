@@ -1925,10 +1925,33 @@
       "link": "https://carnewschina.com/2026/12/24/bmw-5-series-discounts-push-china-prices-below-34300-usd-amid-fierce-competition/",
       "headline": "Знижки на BMW 5 Series у Китаї опустили ціни нижче 34 300 доларів",
       "source_title": "BMW 5 Series discounts push China prices below 34,300 USD amid fierce competition"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.autoevolution.com/news/custom-z-manual-skyline-and-new-patrol-headline-nissan-s-2027-tokyo-auto-salon-booth-280385.html",
+      "headline": "Nissan представить Skyline V38 та новий Patrol на Tokyo Auto Salon 2027",
+      "source_title": "Custom Z, Manual Skyline, and New Patrol Headline Nissan's 2027 Tokyo Auto Salon Booth"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.autoevolution.com/news/digital-nissan-grand-tourer-follows-in-skyline-s-footsteps-by-adding-a-large-coupe-to-the-cgi-family-280088.html",
+      "headline": "",
+      "source_title": "Digital Nissan Grand Tourer Follows in Skyline's Footsteps By Adding a Large Coupe to the CGI Family"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.autoevolution.com/news/2027-nissan-skyline-gets-the-virtual-2-fast-2-furious-livery-but-also-tries-other-iconic-garments-280053.html",
+      "headline": "",
+      "source_title": "2027 Nissan Skyline Gets the Virtual 2 Fast 2 Furious Livery But Also Tries Other Iconic Garments"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://electrek.co/2026/12/24/all-i-want-for-christmas-is-a-real-electric-sports-car-and-nissan-should-build-it/",
+      "headline": "",
+      "source_title": "All I want for Christmas is a REAL electric sports car, and Nissan should build it"
     }
   ],
   "slots": [
-    "2026-12-19 09:00",
     "2026-12-19 10:30",
     "2026-12-19 12:00",
     "2026-12-19 13:30",
@@ -1987,11 +2010,10 @@
     "2026-12-24 18:00",
     "2026-12-24 19:30",
     "2026-12-24 21:00",
-    "2026-12-24 21:30"
+    "2026-12-24 21:30",
+    "2026-12-25 09:00"
   ],
   "photo_hashes": [
-    "18446493659936457792",
-    "9080642323086848",
     "259782082560",
     "18445446036613783777",
     "17365804265498476544",
@@ -2139,6 +2161,8 @@
     "218159728474258686",
     "2337645695865386750",
     "1108098404351",
-    "16204164223130068734"
+    "16204164223130068734",
+    "18438723702381084671",
+    "18446675360700682239"
   ]
 }
