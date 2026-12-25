@@ -1949,10 +1949,15 @@
       "link": "https://electrek.co/2026/12/24/all-i-want-for-christmas-is-a-real-electric-sports-car-and-nissan-should-build-it/",
       "headline": "",
       "source_title": "All I want for Christmas is a REAL electric sports car, and Nissan should build it"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.carscoops.com/2350398/hyundai-nexo-hydrogen-fuel-cell-vehicle-guinness-record/",
+      "headline": "Hyundai Nexo побив рекорд Toyota з дальності ходу на водні",
+      "source_title": "Hyundai's Hydrogen Nexo Drives 912 Miles To Beat Toyota's Record"
     }
   ],
   "slots": [
-    "2026-12-19 10:30",
     "2026-12-19 12:00",
     "2026-12-19 13:30",
     "2026-12-19 15:00",
@@ -2011,12 +2016,10 @@
     "2026-12-24 19:30",
     "2026-12-24 21:00",
     "2026-12-24 21:30",
-    "2026-12-25 09:00"
+    "2026-12-25 09:00",
+    "2026-12-25 10:30"
   ],
   "photo_hashes": [
-    "259782082560",
-    "18445446036613783777",
-    "17365804265498476544",
     "36172334825928959",
     "18442173961208332287",
     "18438231387355203583",
@@ -2163,6 +2166,9 @@
     "1108098404351",
     "16204164223130068734",
     "18438723702381084671",
-    "18446675360700682239"
+    "18446675360700682239",
+    "17564462409555431423",
+    "72073120850007679",
+    "6936247665531238399"
   ]
 }
