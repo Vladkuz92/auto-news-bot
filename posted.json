@@ -1973,10 +1973,33 @@
       "link": "https://electrek.co/2026/12/24/toyotas-egg-shaped-minivan-could-return-as-an-ev/",
       "headline": "",
       "source_title": "Toyota’s egg-shaped minivan could be making a comeback, this time as an EV"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://www.limapagi.id/en/canada-us-auto-tariff-threat",
+      "headline": "Загроза автомит між США та Канадою змушує покупців відкладати придбання машин",
+      "source_title": "Canada US Auto Tariff Threat Puts Car Buyers on Hold - Limapagi"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE41NnJMRjI1bFdHUk1ZVW4wakpKUUNDc0xBZm5DeDJrY2FRcEZJYk1Ca1JZVlAweW5XVy0zNGIzY2F2cG5LazBQQlhGMVZUZm0yd3QyVC0wWHdtOERfX21QSXZTUGZldGlVQ2M4aQ?oc=5",
+      "headline": "",
+      "source_title": "Canada US Auto Tariff Threat Raises Industry Uncertainty - BeritaJejaring.co.id"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNc1JONEFQNF81NV9NSFpwdkJBS2hKM2NzMWlkYkYzNWxiT1R6eEItV2pXcWJwQzNFOFBPR3VIcF9KTWJvaFRzQk80QWJCOUZ5Nzc0M2lLZHE4Wk82N0ZJVEN3R1N0c2VUUjNtUzdqRVNkQzJRUW5zVktnMmRoN2dGVzN1WWNkRG1PU1d0MVpXblRPX0hzUVZDcXFoM28tQmlQdTNEYUFwRTJtSllSejdMV3VuV3dyTTRhT0lHeUFmWnZUTGZtUnBLd0JR?oc=5",
+      "headline": "",
+      "source_title": "As tariff hike looms over auto market, experts advise against rushing to buy new cars - Castanet"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNaXFoenRRX2tMelBTUkQ4R183cFRwSks3aWNWbGdDNE80RTBZRlFTWEFkM0ZMTjRhVEthTjhiQmFabjlvVThkRXJJSW5CYWJzbGZ6aFdQbUwtZWNZTFctb3JZa3VXX3Q2TWNSMkh4YmxYR3UtMV9jTUVlWXpwOXM5a1hiOXhoaXdvaHR1aFpHUEZJMlExNTZsQzEyQWlhbG5YUEVuM2xVSDRWNUxqMnZ0eE15QWNCZjl1MTdNek1mWWozWmpubEpuaE43dDQ2elpudE13dXBuT2lURVlZb1ROc2JUMEZZOWNhMkVoSXp4MHBrOU9GOU50VFo0dVpSQlg3Nl9z?oc=5",
+      "headline": "",
+      "source_title": "Car prices in Canada are threatened with an increa... - arabcanadanews.ca"
     }
   ],
   "slots": [
-    "2026-12-19 15:00",
     "2026-12-19 16:30",
     "2026-12-19 18:00",
     "2026-12-19 19:30",
@@ -2035,10 +2058,10 @@
     "2026-12-25 09:00",
     "2026-12-25 10:30",
     "2026-12-25 12:00",
-    "2026-12-25 13:30"
+    "2026-12-25 13:30",
+    "2026-12-25 15:00"
   ],
   "photo_hashes": [
-    "10304517521175951135",
     "17723713126399",
     "5479768920169969916",
     "168211806813693",
@@ -2187,6 +2210,7 @@
     "4548388336135553987",
     "9331955139830972801",
     "18446691275676589056",
-    "141293165740031"
+    "141293165740031",
+    "9182627462772289668"
   ]
 }
