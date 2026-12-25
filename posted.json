@@ -1997,10 +1997,15 @@
       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNaXFoenRRX2tMelBTUkQ4R183cFRwSks3aWNWbGdDNE80RTBZRlFTWEFkM0ZMTjRhVEthTjhiQmFabjlvVThkRXJJSW5CYWJzbGZ6aFdQbUwtZWNZTFctb3JZa3VXX3Q2TWNSMkh4YmxYR3UtMV9jTUVlWXpwOXM5a1hiOXhoaXdvaHR1aFpHUEZJMlExNTZsQzEyQWlhbG5YUEVuM2xVSDRWNUxqMnZ0eE15QWNCZjl1MTdNek1mWWozWmpubEpuaE43dDQ2elpudE13dXBuT2lURVlZb1ROc2JUMEZZOWNhMkVoSXp4MHBrOU9GOU50VFo0dVpSQlg3Nl9z?oc=5",
       "headline": "",
       "source_title": "Car prices in Canada are threatened with an increa... - arabcanadanews.ca"
+    },
+    {
+      "date": "2026-12-25",
+      "link": "https://carnewschina.com/2026/12/25/10-8m-china-recalls-2026-tesla-door-handle-standard/",
+      "headline": "У Китаї за 2026 рік відкликали понад 10 мільйонів авто через нові стандарти",
+      "source_title": "10.8M China auto recalls in 2026, nearly 4M above 2025, Tesla accounts for 52%"
     }
   ],
   "slots": [
-    "2026-12-19 16:30",
     "2026-12-19 18:00",
     "2026-12-19 19:30",
     "2026-12-19 21:00",
@@ -2059,10 +2064,10 @@
     "2026-12-25 10:30",
     "2026-12-25 12:00",
     "2026-12-25 13:30",
-    "2026-12-25 15:00"
+    "2026-12-25 15:00",
+    "2026-12-25 16:30"
   ],
   "photo_hashes": [
-    "17723713126399",
     "5479768920169969916",
     "168211806813693",
     "1145009040959242240",
@@ -2211,6 +2216,7 @@
     "9331955139830972801",
     "18446691275676589056",
     "141293165740031",
-    "9182627462772289668"
+    "9182627462772289668",
+    "36433657816102014"
   ]
 }
