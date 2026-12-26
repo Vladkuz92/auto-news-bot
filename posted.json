@@ -2033,10 +2033,15 @@
       "link": "https://carnewschina.com/2026/12/25/geely-battleship-700-34-tonne-load-project-ko11/",
       "headline": "Geely Battleship 700 витримав 34 тонни ваги перед дебютом у Європі",
       "source_title": "Geely Battleship 700 survives 34-tonne load ahead of Project KO11 European launch"
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.autoevolution.com/news/electrify-america-to-pilot-combined-nacs-and-ccs-800-kw-charging-stations-in-2027-279324.html",
+      "headline": "Electrify America запустить зарядні станції потужністю 800 кВт у 2027 році",
+      "source_title": "Electrify America To Pilot Combined NACS and CCS 800-kW Charging Stations in 2027"
     }
   ],
   "slots": [
-    "2026-12-20 09:00",
     "2026-12-20 10:30",
     "2026-12-20 12:00",
     "2026-12-20 13:30",
@@ -2095,10 +2100,10 @@
     "2026-12-25 18:00",
     "2026-12-25 19:30",
     "2026-12-25 21:00",
-    "2026-12-25 21:30"
+    "2026-12-25 21:30",
+    "2026-12-26 09:00"
   ],
   "photo_hashes": [
-    "18446710538604907520",
     "53318806044671",
     "15245713752431586496",
     "9147023631933267968",
@@ -2247,6 +2252,7 @@
     "72060991827296127",
     "7260879862613795058",
     "18194542564840800255",
-    "1084813393061018876"
+    "1084813393061018876",
+    "16449278"
   ]
 }
