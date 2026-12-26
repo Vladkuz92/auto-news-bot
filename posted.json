@@ -2063,10 +2063,15 @@
       "link": "https://www.roadandtrack.com/reviews/a74745565/2027-honda-passport-trailsport-drive-review/",
       "headline": "Тест-драйв: 2027 Honda Passport TrailSport",
       "source_title": "Tested: 2027 Honda Passport TrailSport Is Better Off-Road, Worse On It"
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://carnewschina.com/2026/12/26/geely-buyers-stranded-four-china-dealerships-close/",
+      "headline": "Покупці Geely у Китаї не можуть зареєструвати авто через закриття дилерів",
+      "source_title": "More than 100 Geely buyers stranded as four Chinese dealerships close, bank holds certificates"
     }
   ],
   "slots": [
-    "2026-12-20 16:30",
     "2026-12-20 18:00",
     "2026-12-20 19:30",
     "2026-12-20 21:00",
@@ -2125,12 +2130,10 @@
     "2026-12-26 10:30",
     "2026-12-26 12:00",
     "2026-12-26 13:30",
-    "2026-12-26 15:00"
+    "2026-12-26 15:00",
+    "2026-12-26 16:30"
   ],
   "photo_hashes": [
-    "18442664401010950144",
-    "18410466273822571646",
-    "17862333699329155296",
     "504721024047120383",
     "16359057395768823583",
     "1706441506226176",
@@ -2277,6 +2280,9 @@
     "13835059141857640447",
     "27487803735807",
     "18439919980548849664",
-    "17510416731316779827"
+    "17510416731316779827",
+    "16204163126255353598",
+    "17320954665515938032",
+    "18230141042725810428"
   ]
 }
