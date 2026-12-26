@@ -2039,10 +2039,15 @@
       "link": "https://www.autoevolution.com/news/electrify-america-to-pilot-combined-nacs-and-ccs-800-kw-charging-stations-in-2027-279324.html",
       "headline": "Electrify America запустить зарядні станції потужністю 800 кВт у 2027 році",
       "source_title": "Electrify America To Pilot Combined NACS and CCS 800-kW Charging Stations in 2027"
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.autoevolution.com/news/genius-brings-google-maps-navigation-to-monochrome-screen-in-2011-vw-passat-b7-280419.html",
+      "headline": "На монохромному екрані VW Passat B7 запустили навігацію Google Maps",
+      "source_title": "Genius Brings Google Maps Navigation to Monochrome Screen in 2011 VW Passat B7"
     }
   ],
   "slots": [
-    "2026-12-20 10:30",
     "2026-12-20 12:00",
     "2026-12-20 13:30",
     "2026-12-20 15:00",
@@ -2101,7 +2106,8 @@
     "2026-12-25 19:30",
     "2026-12-25 21:00",
     "2026-12-25 21:30",
-    "2026-12-26 09:00"
+    "2026-12-26 09:00",
+    "2026-12-26 10:30"
   ],
   "photo_hashes": [
     "53318806044671",
