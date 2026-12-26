@@ -2075,10 +2075,21 @@
       "link": "https://carnewschina.com/2026/12/26/2027-xiaomi-su7-ultra-q2-widebody-325-tyres/",
       "headline": "Xiaomi планує випуск оновленої версії SU7 Ultra у другому кварталі 2027 року",
       "source_title": "2027 Xiaomi SU7 Ultra expected in Q2 with widebody aero and 325 rear tyres"
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://www.jalopnik.com/2356083/707-hp-dodge-challenger-hellcat-costs-same-hyundai-santa-fe/",
+      "headline": "Вживаний Dodge Challenger Hellcat коштує як новий Hyundai Santa Fe",
+      "source_title": "707-HP Dodge Challenger Hellcat Now Costs As Little As A Hyundai Santa Fe, Terrifyingly"
+    },
+    {
+      "date": "2026-12-26",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTlZ2NmVXTWhLSVFoZlhRRHotbHRtbUNNWVhKNmc3U3VxS0pxNk05NktuWjVTT2FJeFNJSzF4VU9zS0FsVkhlMzBjNEJ6MzBjSzg3UUJNUG0tZGh2Qk4zcHZzd1FjSVVBamYtQzB4emRCV2hLNjRQVVp3ejRQZWxZNlhBa0ZYenhFbzFCc3Rqd0hrUUlhazhtdQ?oc=5",
+      "headline": "",
+      "source_title": "707-HP Dodge Challenger Hellcat Now Costs As Little As A Hyundai Santa Fe, Terrifyingly - Jalopnik"
     }
   ],
   "slots": [
-    "2026-12-20 19:30",
     "2026-12-20 21:00",
     "2026-12-20 21:30",
     "2026-12-21 09:00",
@@ -2137,12 +2148,10 @@
     "2026-12-26 13:30",
     "2026-12-26 15:00",
     "2026-12-26 16:30",
-    "2026-12-26 18:00"
+    "2026-12-26 18:00",
+    "2026-12-26 19:30"
   ],
   "photo_hashes": [
-    "9187061764876076815",
-    "97852222930104",
-    "18338816991344656384",
     "9331882304804717455",
     "16393385772301942559",
     "4611221626093823",
@@ -2289,6 +2298,9 @@
     "18230141042725810428",
     "864709781496133502",
     "23776938622751",
-    "506373750434709119"
+    "506373750434709119",
+    "53046889216240",
+    "521168494805768",
+    "1736199487711099928"
   ]
 }
