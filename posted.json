@@ -2135,10 +2135,21 @@
       "link": "https://carnewschina.com/2026/12/27/geely-completes-72-satellite-first-phase-of-its-own-starlink-but-not-for-broadband-yet/",
       "headline": "Geely завершила перший етап створення супутникової мережі GeeSATCOM",
       "source_title": "Geely completes 72-satellite first phase of its own “Starlink”, but not for broadband yet"
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://carnewschina.com/2026/12/27/byd-brings-city-navigation-to-3-million-cars-without-lidar-free-for-life/",
+      "headline": "BYD впроваджує міську навігацію для 3 мільйонів автомобілів без LiDAR",
+      "source_title": "BYD brings city navigation to 3 million cars without LiDAR, free for life"
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://www.jalopnik.com/2353334/difference-between-self-driving-autonomous-car/",
+      "headline": "",
+      "source_title": "Is There A Difference Between A Car That's Self-Driving And One That's Autonomous?"
     }
   ],
   "slots": [
-    "2026-12-21 16:30",
     "2026-12-21 18:00",
     "2026-12-21 19:30",
     "2026-12-21 21:00",
@@ -2197,11 +2208,10 @@
     "2026-12-27 09:00",
     "2026-12-27 10:30",
     "2026-12-27 12:00",
-    "2026-12-27 13:30"
+    "2026-12-27 13:30",
+    "2026-12-27 15:00"
   ],
   "photo_hashes": [
-    "1141565749260480",
-    "1659514631865230060",
     "1188667727407610171",
     "18442173957805826048",
     "9006917780321812287",
@@ -2349,6 +2359,8 @@
     "18307695988870019324",
     "273222171786878",
     "1121266081927711999",
-    "140737488355199"
+    "140737488355199",
+    "16195156332423149820",
+    "34903442543089664"
   ]
 }
