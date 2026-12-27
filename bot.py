@@ -670,11 +670,14 @@ NEWS_TASK = """Напиши пост {lang} з двох частин:
    2 короткі абзаци (розділи їх порожнім рядком), 3-4 речення разом — що ця новина
    означає для звичайних водіїв і покупців авто, на що звернути увагу.
    Не давай прямих порад «купуй/продавай» і не рекламуй конкретні магазини.
-ДОВЖИНА: "news" і "discussion" разом - НЕ БІЛЬШЕ 700 символів (пост іде підписом до фото, ліміт Telegram).
+3) "summary" — 1-2 короткі речення (до 200 символів): суть новини для тих, хто не розгортає повний текст
+   (з 27.12.2026 повна новина в каналі згорнута, видно лише заголовок і "summary"). Не повторюй дослівно перше речення "news".
+ДОВЖИНА: "news" і "discussion" разом - НЕ БІЛЬШЕ 650 символів (пост іде підписом до фото, ліміт Telegram).
 """ + STYLE_RULES + """
 Поверни ТІЛЬКИ JSON такого вигляду:
 {{
   "headline": "<короткий заголовок без емодзі, до 90 символів>",
+  "summary": "<1-2 речення суті, до 200 символів>",
   "news": "<суха новина>",
   "discussion": "<обговорення>",
   "hashtags": ["#Toyota", "..."]
@@ -687,13 +690,16 @@ LIVELY_TASK = """Напиши КОРОТКИЙ пост {lang} — як реда
 - заголовок — просто зміст події, без емодзі;
 - далі 3-4 коротких абзаци по 1-2 речення, розділених порожнім рядком:
   суть простими словами, важливі деталі, що це означає для читачів;
-- ДОВЖИНА "body" - НЕ БІЛЬШЕ 650 символів (пост іде підписом до фото, ліміт Telegram).
+- ДОВЖИНА "body" - НЕ БІЛЬШЕ 600 символів (пост іде підписом до фото, ліміт Telegram);
+- окремо "summary" — 1-2 короткі речення (до 200 символів) суті: з 27.12.2026 текст "body" в каналі згорнутий,
+  видно лише заголовок і "summary". Не повторюй дослівно перший абзац "body".
 Без хештегів у самому тексті, без посилань, без реклами.
 Не копіюй чужі пости — пиши своїми словами.
 """ + STYLE_RULES + """
 Поверни ТІЛЬКИ JSON такого вигляду:
 {{
   "headline": "<заголовок без емодзі, до 80 символів>",
+  "summary": "<1-2 речення суті, до 200 символів>",
   "body": "<короткі абзаци, розділені порожнім рядком>",
   "hashtags": ["#Tesla", "..."]
 }}
@@ -760,16 +766,39 @@ def tg_len(text_html):
     return len(plain.encode("utf-16-le")) // 2
 
 
+COLLAPSE_FULL_TEXT = True  # с 27.12.2026 (решение пользователя): видно заголовок и суть, полный текст — свёрнутая цитата
+
+
+def _summary(choice, style):
+    """1-2 предложения сути. Нет от ИИ — первое предложение текста."""
+    s = str(choice.get("summary") or "").strip()
+    if s:
+        return s
+    src = str(choice.get("body" if style == "lively" else "news") or "").strip()
+    m = re.match(r"(.+?[.!?])(\s|$)", src, re.S)
+    return (m.group(1) if m else src[:200]).strip()
+
+
 def _build_post(choice, item, style):
     esc = lambda s: html.escape(str(s or "").strip().replace("—", "-").replace("–", "-"))
     tags = tag_line(choice.get("hashtags"))
     headline = f"<b>{esc(EMOJI_RE.sub('', str(choice.get('headline') or '')))}</b>"
     if style == "lively":
-        return f"{headline}\n\n{esc(choice.get('body'))}\n\n{esc(tags)}"
+        full = esc(choice.get("body"))
+        if COLLAPSE_FULL_TEXT and full:
+            return (f"{headline}\n\n{esc(_summary(choice, style))}\n\n"
+                    f"<blockquote expandable>{full}</blockquote>\n\n{esc(tags)}")
+        return f"{headline}\n\n{full}\n\n{esc(tags)}"
+    body_parts = [esc(choice.get("news")),
+                  esc(choice.get('discussion')) if str(choice.get("discussion") or "").strip() else ""]
+    full = "\n\n".join(p for p in body_parts if p)
+    if COLLAPSE_FULL_TEXT and full:
+        middle = [esc(_summary(choice, style)), f"<blockquote expandable>{full}</blockquote>"]
+    else:
+        middle = [full]
     parts = [
         headline,
-        esc(choice.get("news")),
-        esc(choice.get('discussion')) if str(choice.get("discussion") or "").strip() else "",
+        *middle,
         f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>',
         esc(tags),
     ]
