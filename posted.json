@@ -2147,10 +2147,15 @@
       "link": "https://www.jalopnik.com/2353334/difference-between-self-driving-autonomous-car/",
       "headline": "",
       "source_title": "Is There A Difference Between A Car That's Self-Driving And One That's Autonomous?"
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://insideevs.com/news/819962/vinfast-vf8-free-ebike-deal/",
+      "headline": "VinFast дарує електробайк DrgnFly при купівлі кросовера VF8",
+      "source_title": "VinFast Will Give You A Free E-Bike If You Buy A VF8 (You Still Shouldn't)"
     }
   ],
   "slots": [
-    "2026-12-21 18:00",
     "2026-12-21 19:30",
     "2026-12-21 21:00",
     "2026-12-21 21:30",
@@ -2209,12 +2214,10 @@
     "2026-12-27 10:30",
     "2026-12-27 12:00",
     "2026-12-27 13:30",
-    "2026-12-27 15:00"
+    "2026-12-27 15:00",
+    "2026-12-27 16:30"
   ],
   "photo_hashes": [
-    "1188667727407610171",
-    "18442173957805826048",
-    "9006917780321812287",
     "14105770753869611132",
     "1736137795912498688",
     "451173908479",
@@ -2361,6 +2364,9 @@
     "1121266081927711999",
     "140737488355199",
     "16195156332423149820",
-    "34903442543089664"
+    "34903442543089664",
+    "282982456816639",
+    "9439545896065826303",
+    "72058276937661692"
   ]
 }
