@@ -2111,10 +2111,15 @@
       "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxON3hTaE1kTUNLUHpZYnhGTjNacHRCekZJWnBGUW9uc1RRYlJkOWljQ3VtdkRtZ3I3c2dWZlR4U08wQWxNRVJSeW9hX3F3Y3RreW5xM3dVQWkzU2NfVnFybDBoUkdKREJfZHM1TEZhNkNGRkY3dGRhaXpIZHlTUkNFelp4T3hJQk4xUnE4SllXRmJhS0FwUnlrcGQ4TGNEWnJMQk5ERGFtVXdNQldpQ2dRajlfT0RuZUlt?oc=5",
       "headline": "",
       "source_title": "8 Tesla Models With Double-Digit Used-Price Gains in 2026 - NewsBreak: Local News & Alerts"
+    },
+    {
+      "date": "2026-12-27",
+      "link": "https://carnewschina.com/2026/12/27/argentina-china-built-ev-ban-ford-gm-tesla/",
+      "headline": "Аргентина планує заборонити імпорт електромобілів з Китаю на 10 років",
+      "source_title": "Argentina bill would ban China-built EVs and hybrids for 10 years, hitting Ford, GM and Tesla"
     }
   ],
   "slots": [
-    "2026-12-21 10:30",
     "2026-12-21 12:00",
     "2026-12-21 13:30",
     "2026-12-21 15:00",
@@ -2173,10 +2178,10 @@
     "2026-12-26 19:30",
     "2026-12-26 21:00",
     "2026-12-26 21:30",
-    "2026-12-27 07:00 manual"
+    "2026-12-27 07:00 manual",
+    "2026-12-27 09:00"
   ],
   "photo_hashes": [
-    "26922972290815",
     "18411138613616784129",
     "17938108485828281090",
     "18429789345700627447",
@@ -2325,6 +2330,7 @@
     "4612915816411692784",
     "17906453413268291583",
     "16700406536404928263",
-    "18229511578177117184"
+    "18229511578177117184",
+    "4035506745294847999"
   ]
 }
