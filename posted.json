@@ -2207,10 +2207,15 @@
       "link": "https://www.thedrive.com/news/this-lamborghini-diablo-gt-sat-unused-in-an-italian-mountain-village-garage-for-over-20-years",
       "headline": "",
       "source_title": "This Lamborghini Diablo GT Sat Unused in an Italian Mountain Village Garage for Over 20 Years"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.motor1.com/news/820182/mini-recall-cluster-fault/",
+      "headline": "BMW відкликає понад 106 тисяч Mini через збій панелі приладів",
+      "source_title": "BMW Recalls 106,000 Minis Over Instrument Panel Failure"
     }
   ],
   "slots": [
-    "2026-12-22 12:00",
     "2026-12-22 12:32 manual",
     "2026-12-22 13:30",
     "2026-12-22 15:00",
@@ -2269,12 +2274,10 @@
     "2026-12-28 13:30",
     "2026-12-28 15:00",
     "2026-12-28 16:30",
-    "2026-12-28 18:00"
+    "2026-12-28 18:00",
+    "2026-12-28 19:30"
   ],
   "photo_hashes": [
-    "9241387595291156478",
-    "4130699731967",
-    "216199973492800664",
     "13764758847564546243",
     "18438282107282259968",
     "17940362690040104719",
@@ -2421,6 +2424,9 @@
     "18430700000052838399",
     "504701159873409280",
     "506381209849823230",
-    "9169048586623647771"
+    "9169048586623647771",
+    "61813751551",
+    "18429151924118682878",
+    "1157425520623615357"
   ]
 }
