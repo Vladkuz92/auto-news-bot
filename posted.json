@@ -2189,10 +2189,15 @@
       "link": "https://www.motor1.com/news/820134/chevy-blazer-ev-future/",
       "headline": "",
       "source_title": "Chevy Might Kill The Blazer EV After Sales Plummet"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.jalopnik.com/2357505/ford-bronco-sport-escape-owners-seek-medical-attention-carbon-monoxide-poisoning/",
+      "headline": "Ford радить власникам Bronco Sport та Escape звернутися до лікаря",
+      "source_title": "Ford Tells Bronco Sport, Escape Owners To 'Seek Medical Attention' If They Start Feeling The Effects Of Carbon Monoxide Poisoning"
     }
   ],
   "slots": [
-    "2026-12-22 10:30",
     "2026-12-22 11:31 manual",
     "2026-12-22 12:00",
     "2026-12-22 12:32 manual",
@@ -2251,11 +2256,10 @@
     "2026-12-28 10:30",
     "2026-12-28 12:00",
     "2026-12-28 13:30",
-    "2026-12-28 15:00"
+    "2026-12-28 15:00",
+    "2026-12-28 16:30"
   ],
   "photo_hashes": [
-    "1137020100168055356",
-    "966132367359",
     "71810547711",
     "360287970621652991",
     "18338658782176935935",
@@ -2403,6 +2407,8 @@
     "10342377738461115391",
     "13943567216545615809",
     "4539628424448704511",
-    "18446611035096932359"
+    "18446611035096932359",
+    "18372680970974315519",
+    "18430700000052838399"
   ]
 }
