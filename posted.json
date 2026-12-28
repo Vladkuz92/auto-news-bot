@@ -2159,10 +2159,21 @@
       "link": "https://www.motor1.com/news/820118/renault-alpine-a390-inverter-recall/",
       "headline": "Alpine відкликає 2,200 електромобілів A390 через ризик займання",
       "source_title": "Alpine Recalls 2,200 A390 EVs Over Fire Risk, Tells Owners To Stop Driving"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.obozrevatel.com/ukr/section-ekonomika-glavnaya/economy/news-ukrayintsi-masovo-kupuyut-stari-amerykanski-avtomobili-yaka-tsina-naypopulyarnishoyi-modeli-27-12-2026.html",
+      "headline": "Попит на вживані автомобілі зі США в Україні",
+      "source_title": "Українці масово купують старі \"американські\" автомобілі: яка ціна найпопулярнішої моделі - OBOZ.UA"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMlNCdnIzYmlBM2Y5dWJlb0JSYXJ0YzNPSUE0VVVkMkdYMHM5ZFdKQnAwVUhhVGpIVndDQ0doSWVEWms2QU1UcmxUQW9ETlZiT25kOGZDT19fNFRjSDZjczZoSmdLRkRWUDYwcFYzUWxNcVZXb2lBZ1ptN0RuU3dvMTZYWGJNNHJveWlQMEZhQ1FPY0EtZE5WNzVMR0RwX1lkVzBQRm4tUEtCakwyRnZDTVMzLTdSdG8?oc=5",
+      "headline": "",
+      "source_title": "Вживані авто до п’яти років: рейтинг моделей в Україні - Запорізькі Вісті"
     }
   ],
   "slots": [
-    "2026-12-21 21:00",
     "2026-12-21 21:30",
     "2026-12-22 09:00",
     "2026-12-22 10:30",
@@ -2221,10 +2232,10 @@
     "2026-12-27 13:30",
     "2026-12-27 15:00",
     "2026-12-27 16:30",
-    "2026-12-28 10:30"
+    "2026-12-28 10:30",
+    "2026-12-28 12:00"
   ],
   "photo_hashes": [
-    "8718114487059091456",
     "137389443448062",
     "18193979546837909116",
     "9223232953335553540",
@@ -2373,6 +2384,7 @@
     "72058276937661692",
     "72480914651727871",
     "9331739972035936255",
-    "9331882293981595647"
+    "9331882293981595647",
+    "10342377738461115391"
   ]
 }
