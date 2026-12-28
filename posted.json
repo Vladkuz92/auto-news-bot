@@ -2195,10 +2195,21 @@
       "link": "https://www.jalopnik.com/2357505/ford-bronco-sport-escape-owners-seek-medical-attention-carbon-monoxide-poisoning/",
       "headline": "Ford радить власникам Bronco Sport та Escape звернутися до лікаря",
       "source_title": "Ford Tells Bronco Sport, Escape Owners To 'Seek Medical Attention' If They Start Feeling The Effects Of Carbon Monoxide Poisoning"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.motor1.com/news/820122/lamborghini-diablo-gt-barn-find/",
+      "headline": "Знайдено рідкісний Lamborghini Diablo GT вартістю близько 2 мільйонів доларів",
+      "source_title": "This Forgotten Lamborghini Diablo GT Is A $2 Million Barn Find"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.thedrive.com/news/this-lamborghini-diablo-gt-sat-unused-in-an-italian-mountain-village-garage-for-over-20-years",
+      "headline": "",
+      "source_title": "This Lamborghini Diablo GT Sat Unused in an Italian Mountain Village Garage for Over 20 Years"
     }
   ],
   "slots": [
-    "2026-12-22 11:31 manual",
     "2026-12-22 12:00",
     "2026-12-22 12:32 manual",
     "2026-12-22 13:30",
@@ -2257,12 +2268,10 @@
     "2026-12-28 12:00",
     "2026-12-28 13:30",
     "2026-12-28 15:00",
-    "2026-12-28 16:30"
+    "2026-12-28 16:30",
+    "2026-12-28 18:00"
   ],
   "photo_hashes": [
-    "71810547711",
-    "360287970621652991",
-    "18338658782176935935",
     "9241387595291156478",
     "4130699731967",
     "216199973492800664",
@@ -2409,6 +2418,9 @@
     "4539628424448704511",
     "18446611035096932359",
     "18372680970974315519",
-    "18430700000052838399"
+    "18430700000052838399",
+    "504701159873409280",
+    "506381209849823230",
+    "9169048586623647771"
   ]
 }
