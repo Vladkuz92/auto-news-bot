@@ -2177,10 +2177,21 @@
       "link": "https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/",
       "headline": "Zeekr представив розкішний мінівен 009 з діамантами та нефритом",
       "source_title": "Zeekr's New 009 Has Real Diamonds And Jades"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.autoevolution.com/news/one-chevy-electric-suv-might-not-survive-to-see-a-second-generation-280470.html",
+      "headline": "General Motors може скасувати друге покоління Chevrolet Blazer EV",
+      "source_title": "One Chevy Electric SUV Might Not Survive to See a Second Generation"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.motor1.com/news/820134/chevy-blazer-ev-future/",
+      "headline": "",
+      "source_title": "Chevy Might Kill The Blazer EV After Sales Plummet"
     }
   ],
   "slots": [
-    "2026-12-22 09:00",
     "2026-12-22 10:30",
     "2026-12-22 11:31 manual",
     "2026-12-22 12:00",
@@ -2239,10 +2250,10 @@
     "2026-12-27 16:30",
     "2026-12-28 10:30",
     "2026-12-28 12:00",
-    "2026-12-28 13:30"
+    "2026-12-28 13:30",
+    "2026-12-28 15:00"
   ],
   "photo_hashes": [
-    "9223232953335553540",
     "1137020100168055356",
     "966132367359",
     "71810547711",
@@ -2391,6 +2402,7 @@
     "9331882293981595647",
     "10342377738461115391",
     "13943567216545615809",
-    "4539628424448704511"
+    "4539628424448704511",
+    "18446611035096932359"
   ]
 }
