@@ -2225,10 +2225,15 @@
       "link": "https://www.autoevolution.com/news/volkswagen-id-up-allegedly-spotted-testing-in-germany-will-be-the-first-to-use-rivian-software-280502.html",
       "headline": "",
       "source_title": "Volkswagen ID. Up Allegedly Spotted Testing in Germany, Will Be the First To Use Rivian Software"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.carscoops.com/2357868/toyota-celica-wrc-tokyo-auto-salon/",
+      "headline": "Toyota представить ралійну GR Celica Rally1 наступного місяця",
+      "source_title": "Toyota's Celica WRC Car Is Launching Next Month"
     }
   ],
   "slots": [
-    "2026-12-22 13:30",
     "2026-12-22 15:00",
     "2026-12-22 18:00",
     "2026-12-22 19:30",
@@ -2287,11 +2292,10 @@
     "2026-12-28 16:30",
     "2026-12-28 18:00",
     "2026-12-28 19:30",
-    "2026-12-28 21:00"
+    "2026-12-28 21:00",
+    "2026-12-28 21:30"
   ],
   "photo_hashes": [
-    "18446675636692975228",
-    "4611557932864597823",
     "266759585599",
     "9187766557708091263",
     "9223795906975367167",
@@ -2439,6 +2443,8 @@
     "1157425520623615357",
     "9294575902002299104",
     "2305912308763660047",
-    "18397062907163574296"
+    "18397062907163574296",
+    "18442106187315937280",
+    "18444827025525964800"
   ]
 }
