@@ -2171,10 +2171,15 @@
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNMlNCdnIzYmlBM2Y5dWJlb0JSYXJ0YzNPSUE0VVVkMkdYMHM5ZFdKQnAwVUhhVGpIVndDQ0doSWVEWms2QU1UcmxUQW9ETlZiT25kOGZDT19fNFRjSDZjczZoSmdLRkRWUDYwcFYzUWxNcVZXb2lBZ1ptN0RuU3dvMTZYWGJNNHJveWlQMEZhQ1FPY0EtZE5WNzVMR0RwX1lkVzBQRm4tUEtCakwyRnZDTVMzLTdSdG8?oc=5",
       "headline": "",
       "source_title": "Вживані авто до п’яти років: рейтинг моделей в Україні - Запорізькі Вісті"
+    },
+    {
+      "date": "2026-12-28",
+      "link": "https://www.carscoops.com/2353924/zeekr-009-china-diamonds-jades/",
+      "headline": "Zeekr представив розкішний мінівен 009 з діамантами та нефритом",
+      "source_title": "Zeekr's New 009 Has Real Diamonds And Jades"
     }
   ],
   "slots": [
-    "2026-12-21 21:30",
     "2026-12-22 09:00",
     "2026-12-22 10:30",
     "2026-12-22 11:31 manual",
@@ -2233,11 +2238,10 @@
     "2026-12-27 15:00",
     "2026-12-27 16:30",
     "2026-12-28 10:30",
-    "2026-12-28 12:00"
+    "2026-12-28 12:00",
+    "2026-12-28 13:30"
   ],
   "photo_hashes": [
-    "137389443448062",
-    "18193979546837909116",
     "9223232953335553540",
     "1137020100168055356",
     "966132367359",
@@ -2385,6 +2389,8 @@
     "72480914651727871",
     "9331739972035936255",
     "9331882293981595647",
-    "10342377738461115391"
+    "10342377738461115391",
+    "13943567216545615809",
+    "4539628424448704511"
   ]
 }
