@@ -2261,10 +2261,15 @@
       "link": "https://insideevs.com/news/789260/used-ev-hyundai-ioniq-6/",
       "headline": "Тест-драйв: Hyundai Ioniq 6",
       "source_title": "The Hyundai Ioniq 6 Is A Stunning Used EV Deal With 361 Miles Of Range - InsideEVs"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://electrek.co/2026/12/29/nhtsa-tesla-door-handle-probe-3-7-million-cars/",
+      "headline": "NHTSA розширює розслідування щодо дверних ручок Tesla до 3.7 млн авто",
+      "source_title": "NHTSA expands Tesla door handle probe to 3.7M cars, nearly every Tesla"
     }
   ],
   "slots": [
-    "2026-12-23 09:00",
     "2026-12-23 10:30",
     "2026-12-23 12:00",
     "2026-12-23 13:30",
@@ -2323,10 +2328,10 @@
     "2026-12-29 10:30",
     "2026-12-29 12:00",
     "2026-12-29 13:30",
-    "2026-12-29 15:00"
+    "2026-12-29 15:00",
+    "2026-12-29 16:30"
   ],
   "photo_hashes": [
-    "653048338695837695",
     "18248585690357907455",
     "18438160741845503759",
     "4504428035174880",
@@ -2475,6 +2480,7 @@
     "18446743530421453297",
     "18446740777322250751",
     "13889348082730072319",
-    "288229857534476545"
+    "288229857534476545",
+    "2139031424"
   ]
 }
