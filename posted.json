@@ -2267,10 +2267,27 @@
       "link": "https://electrek.co/2026/12/29/nhtsa-tesla-door-handle-probe-3-7-million-cars/",
       "headline": "NHTSA розширює розслідування щодо дверних ручок Tesla до 3.7 млн авто",
       "source_title": "NHTSA expands Tesla door handle probe to 3.7M cars, nearly every Tesla"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.thedrive.com/news/the-next-toyota-corolla-looks-pretty-wild-for-a-corolla-tds",
+      "headline": "Toyota показала можливий дизайн нового покоління Corolla",
+      "source_title": "The Next Toyota Corolla Looks Pretty Wild for a Corolla: TDS"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.autoevolution.com/news/did-toyota-accidentally-slip-the-next-gen-corolla-into-a-fan-video-contest-280513.html",
+      "headline": "",
+      "source_title": "Did Toyota Accidentally Slip the Next-Gen Corolla Into a Fan Video Contest?"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.motor1.com/news/820255/toyota-corolla-contest-video-reveal/",
+      "headline": "",
+      "source_title": "Is This Our First Glimpse Of The Next Toyota Corolla?"
     }
   ],
   "slots": [
-    "2026-12-23 10:30",
     "2026-12-23 12:00",
     "2026-12-23 13:30",
     "2026-12-23 15:00",
@@ -2329,10 +2346,10 @@
     "2026-12-29 12:00",
     "2026-12-29 13:30",
     "2026-12-29 15:00",
-    "2026-12-29 16:30"
+    "2026-12-29 16:30",
+    "2026-12-29 18:00"
   ],
   "photo_hashes": [
-    "18248585690357907455",
     "18438160741845503759",
     "4504428035174880",
     "4294967166",
@@ -2481,6 +2498,7 @@
     "18446740777322250751",
     "13889348082730072319",
     "288229857534476545",
-    "2139031424"
+    "2139031424",
+    "14739862408552498115"
   ]
 }
