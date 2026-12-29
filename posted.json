@@ -2291,10 +2291,27 @@
       "link": "https://carnewschina.com/2026/12/29/luxeed-stormax-blocks-marathon-start-in-china-ceo-blames-key-card-misuse/",
       "headline": "Luxeed Stormax заблокував старт марафону в Китаї через помилку водія",
       "source_title": "Luxeed Stormax blocks marathon start in China, CEO blames key card misuse"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.motor1.com/news/820237/ford-fseries-best-selling-truck-2026/",
+      "headline": "Ford F-Series залишається найбільш продаваним пікапом у США 50 років поспіль",
+      "source_title": "Ford F-Series Is Still America's Best-Selling Truck After 50 Years"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.autoevolution.com/news/the-blue-oval-company-already-celebrates-50-years-of-america-s-best-selling-truck-a-bit-too-early-280543.html",
+      "headline": "",
+      "source_title": "The Blue Oval Company Already Celebrates 50 Years of America's Best-Selling Truck. A Bit Too Early?"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.carscoops.com/2358573/50-years-f-series-ford-best-selling-truck/",
+      "headline": "",
+      "source_title": "Ford F-Series Celebrates 50 Years As America's Best-Selling Pickup"
     }
   ],
   "slots": [
-    "2026-12-23 13:30",
     "2026-12-23 15:00",
     "2026-12-23 16:30",
     "2026-12-23 18:00",
@@ -2353,12 +2370,10 @@
     "2026-12-29 15:00",
     "2026-12-29 16:30",
     "2026-12-29 18:00",
-    "2026-12-29 19:30"
+    "2026-12-29 19:30",
+    "2026-12-29 21:00"
   ],
   "photo_hashes": [
-    "223421399039",
-    "17348077905900007670",
-    "18392454033995464704",
     "13907284699216216193",
     "18446711081834512384",
     "9223303316245610881",
@@ -2505,6 +2520,9 @@
     "14739862408552498115",
     "18412158929544398017",
     "142420308342559",
-    "18085840893886974"
+    "18085840893886974",
+    "1152852235483930848",
+    "18219313120430586088",
+    "9133723910337200127"
   ]
 }
