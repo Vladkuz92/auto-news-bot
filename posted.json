@@ -2249,10 +2249,15 @@
       "link": "https://sud.ua/uk/news/auto/381609-vtratyly-abo-poshkodyly-tekhpasport-na-avto-iak-vidnovyty-dokument-onlain-bez-vizytu-do-servisnoho-tsentru",
       "headline": "Відновлення техпаспорта онлайн через Кабінет водія",
       "source_title": "Втратили або пошкодили техпаспорт на авто: як відновити документ онлайн без візиту до сервісного центру - Судово-юридична газета"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://carnewschina.com/2026/12/29/hong-kong-bans-huawei-mpv-from-entering-city-citing-plastic-brake-failures-and-recalls/",
+      "headline": "Гонконг заборонив в'їзд мінівену Maextro V800 через дефекти гальм",
+      "source_title": "Hong Kong bans Huawei MPV from entering city, citing “plastic brake failures” and recalls"
     }
   ],
   "slots": [
-    "2026-12-22 19:30",
     "2026-12-22 21:30",
     "2026-12-23 09:00",
     "2026-12-23 10:30",
@@ -2311,10 +2316,10 @@
     "2026-12-28 21:00",
     "2026-12-28 21:30",
     "2026-12-29 10:30",
-    "2026-12-29 12:00"
+    "2026-12-29 12:00",
+    "2026-12-29 13:30"
   ],
   "photo_hashes": [
-    "18411139143808802783",
     "18433233386815604423",
     "18309410673358470655",
     "18229705693484554248",
@@ -2463,6 +2468,7 @@
     "18444827025525964800",
     "11570023398168641728",
     "149275111587839",
-    "1132921774591064"
+    "1132921774591064",
+    "284803844800511"
   ]
 }
