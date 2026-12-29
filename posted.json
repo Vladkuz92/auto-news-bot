@@ -2231,10 +2231,21 @@
       "link": "https://www.carscoops.com/2357868/toyota-celica-wrc-tokyo-auto-salon/",
       "headline": "Toyota представить ралійну GR Celica Rally1 наступного місяця",
       "source_title": "Toyota's Celica WRC Car Is Launching Next Month"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.carscoops.com/2358565/first-tesla-cybercab-delivery/",
+      "headline": "Tesla передала перший Cybercab клієнту, але кермувати ним не можна",
+      "source_title": "First Tesla Cybercab 'Customer' Takes Delivery Of Car He Can't Drive"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.jalopnik.com/2357540/tesla-actually-delivered-cybercab-customer/",
+      "headline": "",
+      "source_title": "Tesla Actually Delivers A Cybercab To A Customer"
     }
   ],
   "slots": [
-    "2026-12-22 15:00",
     "2026-12-22 18:00",
     "2026-12-22 19:30",
     "2026-12-22 21:30",
@@ -2293,11 +2304,10 @@
     "2026-12-28 18:00",
     "2026-12-28 19:30",
     "2026-12-28 21:00",
-    "2026-12-28 21:30"
+    "2026-12-28 21:30",
+    "2026-12-29 10:30"
   ],
   "photo_hashes": [
-    "266759585599",
-    "9187766557708091263",
     "9223795906975367167",
     "18411139143808802783",
     "18433233386815604423",
@@ -2445,6 +2455,8 @@
     "2305912308763660047",
     "18397062907163574296",
     "18442106187315937280",
-    "18444827025525964800"
+    "18444827025525964800",
+    "11570023398168641728",
+    "149275111587839"
   ]
 }
