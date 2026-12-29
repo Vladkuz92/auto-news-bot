@@ -2309,10 +2309,15 @@
       "link": "https://www.carscoops.com/2358573/50-years-f-series-ford-best-selling-truck/",
       "headline": "",
       "source_title": "Ford F-Series Celebrates 50 Years As America's Best-Selling Pickup"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://www.motor1.com/news/820291/koenigsegg-sadairs-spear-lap-record/",
+      "headline": "Koenigsegg Sadair’s Spear встановив новий рекорд треку Top Gear",
+      "source_title": "Koenigsegg Sadair’s Spear Sets New Top Gear Lap Record, Beating The Valkyrie"
     }
   ],
   "slots": [
-    "2026-12-23 15:00",
     "2026-12-23 16:30",
     "2026-12-23 18:00",
     "2026-12-23 19:30",
@@ -2371,12 +2376,10 @@
     "2026-12-29 16:30",
     "2026-12-29 18:00",
     "2026-12-29 19:30",
-    "2026-12-29 21:00"
+    "2026-12-29 21:00",
+    "2026-12-29 21:30"
   ],
   "photo_hashes": [
-    "13907284699216216193",
-    "18446711081834512384",
-    "9223303316245610881",
     "18302489661039181824",
     "71997672373319536",
     "10959681889595358456",
@@ -2523,6 +2526,9 @@
     "18085840893886974",
     "1152852235483930848",
     "18219313120430586088",
-    "9133723910337200127"
+    "9133723910337200127",
+    "4540474505156360671",
+    "18374686492690743295",
+    "18338816991344656384"
   ]
 }
