@@ -2285,10 +2285,15 @@
       "link": "https://www.motor1.com/news/820255/toyota-corolla-contest-video-reveal/",
       "headline": "",
       "source_title": "Is This Our First Glimpse Of The Next Toyota Corolla?"
+    },
+    {
+      "date": "2026-12-29",
+      "link": "https://carnewschina.com/2026/12/29/luxeed-stormax-blocks-marathon-start-in-china-ceo-blames-key-card-misuse/",
+      "headline": "Luxeed Stormax заблокував старт марафону в Китаї через помилку водія",
+      "source_title": "Luxeed Stormax blocks marathon start in China, CEO blames key card misuse"
     }
   ],
   "slots": [
-    "2026-12-23 12:00",
     "2026-12-23 13:30",
     "2026-12-23 15:00",
     "2026-12-23 16:30",
@@ -2347,12 +2352,10 @@
     "2026-12-29 13:30",
     "2026-12-29 15:00",
     "2026-12-29 16:30",
-    "2026-12-29 18:00"
+    "2026-12-29 18:00",
+    "2026-12-29 19:30"
   ],
   "photo_hashes": [
-    "18438160741845503759",
-    "4504428035174880",
-    "4294967166",
     "223421399039",
     "17348077905900007670",
     "18392454033995464704",
@@ -2499,6 +2502,9 @@
     "13889348082730072319",
     "288229857534476545",
     "2139031424",
-    "14739862408552498115"
+    "14739862408552498115",
+    "18412158929544398017",
+    "142420308342559",
+    "18085840893886974"
   ]
 }
