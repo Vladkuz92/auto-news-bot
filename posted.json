@@ -2363,10 +2363,21 @@
       "link": "https://www.thedrive.com/news/michigan-is-about-to-test-a-tax-on-every-mile-you-drive-and-your-car-might-track-it-all",
       "headline": "У штаті Мічиган протестують податок на пробіг замість збору на пальне",
       "source_title": "Michigan Is About to Test a Tax on Every Mile You Drive, and Your Car Might Track It All"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://electrek.co/2026/12/30/china-ev-subsidies-2027-gas-cars-cut-off/",
+      "headline": "Китай повертає субсидії на електромобілі у 2027 році та скасовує пільги для ДВЗ",
+      "source_title": "China revives EV subsidies of nearly $2,000 and cuts off gas cars"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://carnewschina.com/2026/12/30/china-drops-petrol-cars-from-2027-subsidies-offers-up-to-2000-usd-to-nev-buyers-with-no-trade-in/",
+      "headline": "",
+      "source_title": "China drops petrol cars from 2027 subsidies, offers up to 2,000 USD to NEV buyers with no trade-in"
     }
   ],
   "slots": [
-    "2026-12-24 10:30",
     "2026-12-24 12:00",
     "2026-12-24 13:30",
     "2026-12-24 15:00",
@@ -2425,10 +2436,10 @@
     "2026-12-30 12:00",
     "2026-12-30 13:30",
     "2026-12-30 15:00",
-    "2026-12-30 16:30"
+    "2026-12-30 16:30",
+    "2026-12-30 18:00"
   ],
   "photo_hashes": [
-    "18366453953022951616",
     "3989375691577498419",
     "217072674366426654",
     "2163719568868482352",
@@ -2577,6 +2588,7 @@
     "16709312322237105158",
     "1048933833081213791",
     "4522282194435324",
-    "4503173089875749950"
+    "4503173089875749950",
+    "18445971527171047424"
   ]
 }
