@@ -440,12 +440,54 @@ def _same_photo(fp, hashes):
     return any(bin(fp ^ int(other)).count("1") <= 6 for other in hashes)
 
 
+CAR_BRANDS = ["abarth", "acura", "alfa romeo", "alpine", "aston martin", "audi", "bentley", "bmw", "bugatti", "buick",
+              "byd", "cadillac", "chery", "chevrolet", "chrysler", "citroen", "cupra", "dacia", "dodge", "ferrari", "fiat",
+              "ford", "geely", "gmc", "honda", "hyundai", "infiniti", "jaguar", "jeep", "kia", "koenigsegg", "lada",
+              "lamborghini", "lancia", "land rover", "range rover", "lexus", "lincoln", "lotus", "lucid", "maserati",
+              "mazda", "mclaren", "mercedes", "mitsubishi", "nissan", "opel", "pagani", "peugeot", "polestar", "porsche",
+              "renault", "rivian", "rolls royce", "skoda", "subaru", "suzuki", "tesla", "toyota", "vauxhall",
+              "volkswagen", "volvo", "xiaomi", "xpeng", "zeekr", "nio", "li auto", "gwm", "haval", "omoda", "jaecoo"]
+BRAND_SYNONYMS = {"vw": "volkswagen", "benz": "mercedes", "amg": "mercedes", "chevy": "chevrolet", "maybach": "mercedes",
+                  "range rover": "land rover", "škoda": "skoda", "citroën": "citroen"}
+
+
+def brands_in(text):
+    """Марки в тексте (заголовок статьи или имя файла фото)."""
+    t = " " + re.sub(r"[^a-z0-9šë]+", " ", str(text or "").lower()) + " "
+    found = {b for b in CAR_BRANDS if f" {b} " in t}
+    found |= {v for k, v in BRAND_SYNONYMS.items() if f" {k} " in t}
+    return {BRAND_SYNONYMS.get(b, b) for b in found}
+
+
+def drop_other_brand_photos(urls, title):
+    """С 30.12.2026: фото, в имени файла которого марка, которой нет в заголовке статьи, — из блока «похожие статьи»
+    (пример: Motor1, ретромод Mercedes G63 от Carlex — под статьёй Ford Ranger и Ferrari Purosangue от Carlex).
+    В заголовке нет марок — ничего не отсеиваем."""
+    want = brands_in(title)
+    if not want:
+        return urls
+    kept = []
+    for u in urls:
+        name = re.sub(r"\?.*$", "", u).rsplit("/", 1)[-1]
+        have = brands_in(name)
+        if have and not (have & want):
+            print(f"[..] Картинка пропущена — другая марка ({', '.join(sorted(have))}): {u[:90]}")
+            continue
+        kept.append(u)
+    return kept
+
+
 def download_photos(urls, used_hashes=(), limit=PHOTOS_PER_POST, max_candidates=MAX_PHOTO_CANDIDATES):
     """Скачивает картинки, отсеивает мелкие, не горизонтальные, одинаковые и уже бывшие в прошлых постах,
     перекодирует в JPEG. Возвращает список (адрес, байты JPEG, отпечаток).
     Лучше меньше фото, чем чужие: если подходящее одно — в посте будет одно."""
     photos, hashes = [], []
-    for url in urls[:max_candidates]:
+    keys, uniq = set(), []  # с 30.12.2026: одно фото по разным адресам (лента + страница статьи) — один кандидат
+    for u in urls:
+        if photo_key(u) not in keys:
+            keys.add(photo_key(u))
+            uniq.append(u)
+    for url in uniq[:max_candidates]:
         if len(photos) >= limit:
             break
         try:
@@ -1768,6 +1810,7 @@ def main():
     choice["_video"] = news_video(choice.get("video_query"))
     text = format_post(choice, item, style)
     candidates = ([item["image"]] if item.get("image") else []) + page_images
+    candidates = drop_other_brand_photos(candidates, f"{item['title']} {choice.get('headline') or ''}")
     photos = download_photos(candidates, state.get("photo_hashes", []))
     if not publish(text, photos):
         return
