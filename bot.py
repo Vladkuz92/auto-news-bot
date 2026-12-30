@@ -1118,7 +1118,7 @@ def _iso_seconds(d):
 
 
 NEWS_VIDEOS = True             # с 30.12.2026 (решение пользователя): ролик по теме к новостям, рубрике 🇺🇦 и живым постам
-NEWS_VIDEO_DAYS = 3            # ролик не старше 3 дней
+NEWS_VIDEO_DAYS = 7            # ролик не старше 7 дней (за 3 дня по точным запросам — пусто)
 NEWS_VIDEO_MIN_SUBS = 100_000  # канал СМИ / марки / крупного автоканала, не мелкий блогер
 NEWS_VIDEO_STOP = {"the", "and", "for", "with", "new", "news", "car", "cars", "2025", "2026", "2027", "from", "into"}
 
@@ -1137,8 +1137,14 @@ def news_video(query):
     need = 2  # 30.12: «половина слов» оказалась слишком строгой (Honda Nissan capital alliance NHK — 0 роликов)
     try:
         after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=NEWS_VIDEO_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        res = _yt("search", part="snippet", q=query, type="video", maxResults=15, order="relevance",
-                  publishedAfter=after, safeSearch="strict")
+        items = []
+        for q in dict.fromkeys([query, " ".join(query.split()[:3])]):  # точный запрос, потом короче (марка + модель)
+            items = _yt("search", part="snippet", q=q, type="video", maxResults=15, order="relevance",
+                        publishedAfter=after, safeSearch="strict").get("items", [])
+            print(f"[ok] YouTube «{q}»: {len(items)} роликов за {NEWS_VIDEO_DAYS} дн.")
+            if items:
+                break
+        res = {"items": items}
         cands = []
         for it in res.get("items", []):
             title = html.unescape(it["snippet"]["title"])
