@@ -1,12 +1,6 @@
 {
   "posted": [
     {
-      "date": "2026-12-06",
-      "link": "https://insideevs.com/news/817915/mercedes-patents-ev-exhaust-flames/",
-      "headline": "Mercedes запатентував імітацію вогню з вихлопних труб для електромобілів",
-      "source_title": "Mercedes Wants Its EVs To Shoot Flames. No Gas Needed"
-    },
-    {
       "date": "2026-12-07",
       "link": "https://www.autoevolution.com/news/2027-nissan-skyline-v38-gets-a-surprise-drive-through-reveal-by-ceo-ivan-espinosa-at-nismo-festival-279498.html",
       "headline": "Nissan Skyline V38",
@@ -2393,10 +2387,21 @@
       "link": "https://insideevs.com/news/820414/tesla-cybercab-top-speed-limited-weather/",
       "headline": "",
       "source_title": "The Tesla Cybercab Tops Out At 50 MPH, New Owner Claims"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://electrek.co/2026/12/30/fords-fiesta-st-comeback-electric-hot-hatch/",
+      "headline": "Ford готує випуск електричного хот-хетча Fiesta ST до 2028 року",
+      "source_title": "Ford’s Fiesta ST could make a comeback as an electric hot hatch"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.motor1.com/news/820494/ford-fiesta-st-rumored-with-200-hp/",
+      "headline": "",
+      "source_title": "Ford Fiesta ST Could Return With 200 Horsepower"
     }
   ],
   "slots": [
-    "2026-12-24 13:30",
     "2026-12-24 15:00",
     "2026-12-24 16:30",
     "2026-12-24 18:00",
@@ -2455,12 +2460,10 @@
     "2026-12-30 15:00",
     "2026-12-30 16:30",
     "2026-12-30 18:00",
-    "2026-12-30 19:30"
+    "2026-12-30 19:30",
+    "2026-12-30 21:00"
   ],
   "photo_hashes": [
-    "217072674366426654",
-    "2163719568868482352",
-    "505266796729955133",
     "27198485554911713",
     "17853327903457075454",
     "18446709717730250703",
@@ -2607,6 +2610,9 @@
     "4522282194435324",
     "4503173089875749950",
     "18445971527171047424",
-    "18429789082807574076"
+    "18429789082807574076",
+    "17429425104581820223",
+    "16267496417895636735",
+    "54255267606888447"
   ]
 }
