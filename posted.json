@@ -2375,10 +2375,27 @@
       "link": "https://carnewschina.com/2026/12/30/china-drops-petrol-cars-from-2027-subsidies-offers-up-to-2000-usd-to-nev-buyers-with-no-trade-in/",
       "headline": "",
       "source_title": "China drops petrol cars from 2027 subsidies, offers up to 2,000 USD to NEV buyers with no trade-in"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://electrek.co/2026/12/30/tesla-cybercab-mkbhd-no-highways-28-degrees/",
+      "headline": "Tesla Cybercab має обмеження швидкості та температурного режиму",
+      "source_title": "Tesla Cybercab won’t drive on highways or below 28°F, MKBHD says"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.motor1.com/news/820486/tesla-cybercab-top-speed-limited-weather/",
+      "headline": "",
+      "source_title": "The Tesla Cybercab Tops Out At 50 MPH, New Owner Claims"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://insideevs.com/news/820414/tesla-cybercab-top-speed-limited-weather/",
+      "headline": "",
+      "source_title": "The Tesla Cybercab Tops Out At 50 MPH, New Owner Claims"
     }
   ],
   "slots": [
-    "2026-12-24 12:00",
     "2026-12-24 13:30",
     "2026-12-24 15:00",
     "2026-12-24 16:30",
@@ -2437,10 +2454,10 @@
     "2026-12-30 13:30",
     "2026-12-30 15:00",
     "2026-12-30 16:30",
-    "2026-12-30 18:00"
+    "2026-12-30 18:00",
+    "2026-12-30 19:30"
   ],
   "photo_hashes": [
-    "3989375691577498419",
     "217072674366426654",
     "2163719568868482352",
     "505266796729955133",
@@ -2589,6 +2606,7 @@
     "1048933833081213791",
     "4522282194435324",
     "4503173089875749950",
-    "18445971527171047424"
+    "18445971527171047424",
+    "18429789082807574076"
   ]
 }
