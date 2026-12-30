@@ -47,7 +47,7 @@ REVIEW_TIMES = _times("REVIEW_TIMES", "15:00")
 # Рубрика для украинцев: авторынок Украины и ЕС
 UKRAINE_TIMES = _times("UKRAINE_TIMES", "12:00")
 LIVELY_TIMES = _times("LIVELY_TIMES", "10:30,13:30,16:30,19:30,21:30")
-STYLES = ("news", "ukraine", "lively", "review")
+STYLES = ("news", "ukraine", "lively", "review", "aidrive", "aitest")
 MANUAL_STYLE = os.getenv("POST_STYLE", "news")  # для ручного запуска: news, ukraine, lively или review
 SLOT_WINDOW_MIN = 90  # GitHub часто опаздывает — пост выходит, если опоздание до 1,5 часа (берётся самый поздний слот)
 LANGUAGE = os.getenv("POST_LANGUAGE", "українською мовою")
@@ -985,6 +985,7 @@ REVIEW_MAX_VIDEOS = 2        # видео из статьи в середине 
 REVIEW_VIDEOS = False
 REVIEW_MARK = "🚗"
 REVIEW_PAUSE = 2             # секунд между сообщениями серии
+AI_DRIVE = True              # с 31.12.2026: «Тест-драйв від ШІ» по нечётным числам (ai_drive.py)
 
 YOUTUBE_KEY = os.getenv("YOUTUBE_API_KEY", "")
 YT_MIN_SUBSCRIBERS = 50_000  # официальный канал марки — крупный; дилеры и фанаты обычно меньше
@@ -1679,7 +1680,8 @@ def run_review(state, slot, recent_titles, prepare, all_items):
 # ----------------------------- ГЛАВНОЕ -----------------------------
 
 STYLE_NAMES = {"news": "новость + обсуждение", "lively": "живой короткий", "ukraine": "рубрика для украинцев",
-               "review": "серия «Тест-драйв»"}
+               "review": "серия «Тест-драйв»", "aidrive": "серия «Тест-драйв від ШІ»",
+               "aitest": "проверка сбора источников «Тест-драйв від ШІ» (без ИИ и публикации)"}
 
 
 def main():
@@ -1768,6 +1770,19 @@ def main():
         print(f"[ok] Текст статьи: {len(text)} символов")
         return item, related, text, page_images
 
+    # с 31.12.2026 (решение пользователя): в 15:00 по нечётным числам — «Тест-драйв від ШІ» (ai_drive.py),
+    # по чётным — обычный «Тест-драйв». Не вышел «від ШІ» — обычный, не вышел и он — новость.
+    ai_day = dt.datetime.now(TIMEZONE).day % 2 == 1
+    if style in ("aidrive", "aitest") or (style == "review" and ai_day and AI_DRIVE):
+        import ai_drive
+        try:
+            if ai_drive.run(sys.modules[__name__], state, slot, os.getenv("AI_CAR", "").strip() or None):
+                return
+        except Exception as e:
+            print(f"[!] Серия «Тест-драйв від ШІ» не получилась: {e}")
+        if style == "aitest":
+            return
+        style = "review"
     if style == "review":
         try:
             if run_review(state, slot, recent_titles, prepare, all_items):

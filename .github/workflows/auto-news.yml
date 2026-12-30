@@ -12,8 +12,12 @@ on:
       style:
         description: "Вид поста"
         type: choice
-        options: [auto, news, ukraine, lively, review, yttest, videotest]
+        options: [auto, news, ukraine, lively, review, aidrive, aitest, yttest, videotest]
         default: news
+      car:
+        description: "Для aidrive/aitest: машина из списка (id или название, напр. golf7); пусто — следующая по очереди"
+        type: string
+        default: ""
       dry_run:
         description: "Пробный запуск: показать пост в логе, в канал НЕ публиковать"
         type: boolean
@@ -53,6 +57,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run || false }}
           PYTHONUNBUFFERED: "1"
           POST_STYLE: ${{ inputs.style || 'news' }}
+          AI_CAR: ${{ inputs.car || '' }}
         run: python bot.py
 
       - name: Запомнить опубликованные новости
