@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://www.autoevolution.com/news/2027-nissan-skyline-v38-gets-a-surprise-drive-through-reveal-by-ceo-ivan-espinosa-at-nismo-festival-279498.html",
-      "headline": "Nissan Skyline V38",
-      "source_title": "2027 Nissan Skyline V38 Gets a Surprise Drive-Through Reveal by CEO Ivan Espinosa at Nismo Festival"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://www.motor1.com/news/817946/mercedes-employees-longer-hours-same-pay/",
       "headline": "Працювати більше без доплат? У Mercedes знайшли рецепт порятунку 😅",
       "source_title": "Mercedes Employees Agree To Work More Without Extra Pay To Save Factories"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820494/ford-fiesta-st-rumored-with-200-hp/",
       "headline": "",
       "source_title": "Ford Fiesta ST Could Return With 200 Horsepower"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.motor1.com/news/820519/carlex-mercedes-amg-g63-icon-bleu/",
+      "headline": "Carlex Design створила ретромод Mercedes-AMG G63 за $700 000",
+      "source_title": "This Retro Mercedes G-Wagen Costs More Than $700,000"
     }
   ],
   "slots": [
-    "2026-12-24 15:00",
     "2026-12-24 16:30",
     "2026-12-24 18:00",
     "2026-12-24 19:30",
@@ -2461,12 +2460,10 @@
     "2026-12-30 16:30",
     "2026-12-30 18:00",
     "2026-12-30 19:30",
-    "2026-12-30 21:00"
+    "2026-12-30 21:00",
+    "2026-12-30 21:30"
   ],
   "photo_hashes": [
-    "27198485554911713",
-    "17853327903457075454",
-    "18446709717730250703",
     "2323363679562891264",
     "18375745313686101887",
     "18437949634308916959",
@@ -2613,6 +2610,9 @@
     "18429789082807574076",
     "17429425104581820223",
     "16267496417895636735",
-    "54255267606888447"
+    "54255267606888447",
+    "13233125473327899135",
+    "72495467002253328",
+    "18374968016990502911"
   ]
 }
