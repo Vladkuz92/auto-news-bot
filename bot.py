@@ -663,6 +663,13 @@ STYLE_RULES = """ПРАВИЛА СТИЛЮ (обов'язково):
     Якщо в статті цього немає - напиши «подробиці - у джерелі», а не «за спеціальним номером»."""
 
 
+VIDEO_RULE = """
+Окремо "video_query" — короткий пошуковий запит АНГЛІЙСЬКОЮ (3-6 слів) для пошуку на YouTube відео саме про цю подію
+(марка, модель, що сталося: напр. "Toyota RAV4 2027 reveal", "Tesla Cybercab production"). Якщо подія не має
+сенсу у відео (податки, статистика продажів, закони, ціни) - поверни "".
+"""
+
+
 NEWS_TASK = """Напиши пост {lang} з двох частин:
 1) "news" — сама новина СУХОЮ, ОФІЦІЙНОЮ мовою, як в інформаційному агентстві:
    2-3 речення, лише факти — що сталося, хто, коли, які цифри (ціна, потужність, запас ходу тощо). Без емоцій і оцінок.
@@ -673,13 +680,14 @@ NEWS_TASK = """Напиши пост {lang} з двох частин:
 3) "summary" — 1-2 короткі речення (до 200 символів): суть новини для тих, хто не розгортає повний текст
    (з 27.12.2026 повна новина в каналі згорнута, видно лише заголовок і "summary"). Не повторюй дослівно перше речення "news".
 ДОВЖИНА: "news" і "discussion" разом - НЕ БІЛЬШЕ 650 символів (пост іде підписом до фото, ліміт Telegram).
-""" + STYLE_RULES + """
+""" + VIDEO_RULE + STYLE_RULES + """
 Поверни ТІЛЬКИ JSON такого вигляду:
 {{
   "headline": "<короткий заголовок без емодзі, до 90 символів>",
   "summary": "<1-2 речення суті, до 200 символів>",
   "news": "<суха новина>",
   "discussion": "<обговорення>",
+  "video_query": "<запит для YouTube англійською або порожньо>",
   "hashtags": ["#Toyota", "..."]
 }}
 """ + TAGS_RULE
@@ -695,12 +703,13 @@ LIVELY_TASK = """Напиши КОРОТКИЙ пост {lang} — як реда
   видно лише заголовок і "summary". Не повторюй дослівно перший абзац "body".
 Без хештегів у самому тексті, без посилань, без реклами.
 Не копіюй чужі пости — пиши своїми словами.
-""" + STYLE_RULES + """
+""" + VIDEO_RULE + STYLE_RULES + """
 Поверни ТІЛЬКИ JSON такого вигляду:
 {{
   "headline": "<заголовок без емодзі, до 80 символів>",
   "summary": "<1-2 речення суті, до 200 символів>",
   "body": "<короткі абзаци, розділені порожнім рядком>",
+  "video_query": "<запит для YouTube англійською або порожньо>",
   "hashtags": ["#Tesla", "..."]
 }}
 """ + TAGS_RULE
@@ -783,12 +792,15 @@ def _build_post(choice, item, style):
     esc = lambda s: html.escape(str(s or "").strip().replace("—", "-").replace("–", "-"))
     tags = tag_line(choice.get("hashtags"))
     headline = f"<b>{esc(EMOJI_RE.sub('', str(choice.get('headline') or '')))}</b>"
+    v = choice.get("_video")  # с 30.12.2026: ссылка на ролик по теме новости
+    video = (f'🎬 <a href="https://youtu.be/{html.escape(v["id"], quote=True)}">Відео: {esc(v["title"][:90])}</a>\n\n'
+             if v else "")
     if style == "lively":
         full = esc(choice.get("body"))
         if COLLAPSE_FULL_TEXT and full:
             return (f"{headline}\n\n{esc(_summary(choice, style))}\n\n"
-                    f"<blockquote expandable>{full}</blockquote>\n\n{esc(tags)}")
-        return f"{headline}\n\n{full}\n\n{esc(tags)}"
+                    f"<blockquote expandable>{full}</blockquote>\n\n{video}{esc(tags)}")
+        return f"{headline}\n\n{full}\n\n{video}{esc(tags)}"
     body_parts = [esc(choice.get("news")),
                   esc(choice.get('discussion')) if str(choice.get("discussion") or "").strip() else ""]
     full = "\n\n".join(p for p in body_parts if p)
@@ -799,6 +811,7 @@ def _build_post(choice, item, style):
     parts = [
         headline,
         *middle,
+        video.strip(),
         f'🔗 <a href="{html.escape(item["link"], quote=True)}">Джерело: {esc(item["source"])}</a>',
         esc(tags),
     ]
@@ -823,6 +836,9 @@ def format_post(choice, item, style="news"):
         while tg_len(text) > CAPTION_LIMIT and str(choice.get(field) or "").strip():
             choice[field] = _drop_last_sentence(choice[field])
             text = _build_post(choice, item, style)
+    if tg_len(text) > CAPTION_LIMIT and choice.get("_video"):  # не влезает — без ролика
+        choice.pop("_video")
+        text = _build_post(choice, item, style)
     if tg_len(text) > CAPTION_LIMIT:  # крайний случай: укоротить заголовок
         choice["headline"] = str(choice.get("headline") or "")[:60]
         text = _build_post(choice, item, style)
@@ -1099,6 +1115,55 @@ def _iso_seconds(d):
         return 0
     days, h, mi, sec = (int(x or 0) for x in m.groups())
     return days * 86400 + h * 3600 + mi * 60 + sec
+
+
+NEWS_VIDEOS = True             # с 30.12.2026 (решение пользователя): ролик по теме к новостям, рубрике 🇺🇦 и живым постам
+NEWS_VIDEO_DAYS = 3            # ролик не старше 3 дней
+NEWS_VIDEO_MIN_SUBS = 100_000  # канал СМИ / марки / крупного автоканала, не мелкий блогер
+NEWS_VIDEO_STOP = {"the", "and", "for", "with", "new", "news", "car", "cars", "2025", "2026", "2027", "from", "into"}
+
+
+def news_video(query):
+    """Свежий ролик на YouTube по теме новости (не обязательно из статьи). Нет подходящего — None.
+    Условия: не старше NEWS_VIDEO_DAYS, 1-20 минут, канал от NEWS_VIDEO_MIN_SUBS подписчиков,
+    в названии ролика — хотя бы 2 значимых слова запроса (и не меньше половины). Расход: ~102 единицы из 10 000."""
+    query = str(query or "").strip()
+    if not (NEWS_VIDEOS and YOUTUBE_KEY and query):
+        return None
+    words = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) >= 3 and w not in NEWS_VIDEO_STOP]
+    if len(words) < 2:
+        print(f"[ok] Видео: запрос «{query}» слишком общий — без ролика")
+        return None
+    need = max(2, (len(words) + 1) // 2)
+    try:
+        after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=NEWS_VIDEO_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        res = _yt("search", part="snippet", q=query, type="video", maxResults=15, order="relevance",
+                  publishedAfter=after, safeSearch="strict")
+        cands = []
+        for it in res.get("items", []):
+            title = html.unescape(it["snippet"]["title"])
+            low = title.lower()
+            if sum(1 for w in words if w in low) < need or YT_BAD_TITLE.search(title):
+                continue
+            cands.append({"id": it["id"]["videoId"], "title": title, "channel": it["snippet"]["channelTitle"],
+                          "cid": it["snippet"]["channelId"]})
+        if not cands:
+            print(f"[ok] Видео по запросу «{query}»: подходящих нет")
+            return None
+        det = _yt("videos", part="contentDetails", id=",".join(c["id"] for c in cands))
+        dur = {d["id"]: _iso_seconds(d["contentDetails"].get("duration", "")) for d in det.get("items", [])}
+        st = _yt("channels", part="statistics", id=",".join({c["cid"] for c in cands}))
+        subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount") or 0) for c in st.get("items", [])}
+        for c in cands:
+            if 60 <= dur.get(c["id"], 0) <= 1200 and subs.get(c["cid"], 0) >= NEWS_VIDEO_MIN_SUBS:
+                print(f"[ok] Видео по теме: {c['title']} ({c['channel']}, {subs[c['cid']]:,} подписчиков)")
+                return c
+            print(f"     [-] {c['title'][:70]} ({c['channel']}): {dur.get(c['id'], 0)} с, {subs.get(c['cid'], 0):,} подп.")
+        print(f"[ok] Видео по запросу «{query}»: подходящих нет")
+        return None
+    except Exception as e:
+        print(f"[!] YouTube не ответил, пост без ролика: {e}")
+        return None
 
 
 def youtube_official(model):
@@ -1687,6 +1752,7 @@ def main():
         print(f"[!] ИИ не ответил, этот пост пропускаем: {e}")
         return
 
+    choice["_video"] = news_video(choice.get("video_query"))
     text = format_post(choice, item, style)
     candidates = ([item["image"]] if item.get("image") else []) + page_images
     photos = download_photos(candidates, state.get("photo_hashes", []))
