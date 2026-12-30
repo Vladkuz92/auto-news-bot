@@ -1119,13 +1119,16 @@ def _iso_seconds(d):
 
 NEWS_VIDEOS = True             # с 30.12.2026 (решение пользователя): ролик по теме к новостям, рубрике 🇺🇦 и живым постам
 NEWS_VIDEO_DAYS = 7            # ролик не старше 7 дней (за 3 дня по точным запросам — пусто)
-NEWS_VIDEO_MIN_SUBS = 100_000  # канал СМИ / марки / крупного автоканала, не мелкий блогер
+NEWS_VIDEO_MIN_SUBS = 10_000   # 30.12: канал от 10 000 подписчиков ИЛИ ролик от NEWS_VIDEO_MIN_VIEWS просмотров (решение пользователя)
+NEWS_VIDEO_MIN_VIEWS = 5_000
+NEWS_VIDEO_MIN_SEC = 10        # 30.12: Shorts тоже подходят (решение пользователя)
+NEWS_VIDEO_BAD = re.compile(YT_BAD_TITLE.pattern.replace("#shorts|", ""), re.I)
 NEWS_VIDEO_STOP = {"the", "and", "for", "with", "new", "news", "car", "cars", "2025", "2026", "2027", "from", "into"}
 
 
 def news_video(query):
     """Свежий ролик на YouTube по теме новости (не обязательно из статьи). Нет подходящего — None.
-    Условия: не старше NEWS_VIDEO_DAYS, 1-20 минут, канал от NEWS_VIDEO_MIN_SUBS подписчиков,
+    Условия: не старше NEWS_VIDEO_DAYS, 10 с - 20 минут (Shorts можно), канал от NEWS_VIDEO_MIN_SUBS подписчиков или ролик от NEWS_VIDEO_MIN_VIEWS просмотров,
     в названии ролика — хотя бы 2 значимых слова запроса. Расход: ~102 единицы из 10 000."""
     query = str(query or "").strip()
     if not (NEWS_VIDEOS and YOUTUBE_KEY and query):
@@ -1149,7 +1152,7 @@ def news_video(query):
         for it in res.get("items", []):
             title = html.unescape(it["snippet"]["title"])
             low = title.lower()
-            if sum(1 for w in words if w in low) < need or YT_BAD_TITLE.search(title):
+            if sum(1 for w in words if w in low) < need or NEWS_VIDEO_BAD.search(title):
                 print(f"     [-] не по теме: {title[:80]}")
                 continue
             cands.append({"id": it["id"]["videoId"], "title": title, "channel": it["snippet"]["channelTitle"],
@@ -1157,15 +1160,18 @@ def news_video(query):
         if not cands:
             print(f"[ok] Видео по запросу «{query}»: подходящих нет")
             return None
-        det = _yt("videos", part="contentDetails", id=",".join(c["id"] for c in cands))
+        det = _yt("videos", part="contentDetails,statistics", id=",".join(c["id"] for c in cands))
         dur = {d["id"]: _iso_seconds(d["contentDetails"].get("duration", "")) for d in det.get("items", [])}
+        views = {d["id"]: int(d.get("statistics", {}).get("viewCount") or 0) for d in det.get("items", [])}
         st = _yt("channels", part="statistics", id=",".join({c["cid"] for c in cands}))
         subs = {c["id"]: int(c.get("statistics", {}).get("subscriberCount") or 0) for c in st.get("items", [])}
         for c in cands:
-            if 60 <= dur.get(c["id"], 0) <= 1200 and subs.get(c["cid"], 0) >= NEWS_VIDEO_MIN_SUBS:
-                print(f"[ok] Видео по теме: {c['title']} ({c['channel']}, {subs[c['cid']]:,} подписчиков)")
+            big = subs.get(c["cid"], 0) >= NEWS_VIDEO_MIN_SUBS or views.get(c["id"], 0) >= NEWS_VIDEO_MIN_VIEWS
+            if NEWS_VIDEO_MIN_SEC <= dur.get(c["id"], 0) <= 1200 and big:
+                print(f"[ok] Видео по теме: {c['title']} ({c['channel']}, {subs.get(c['cid'], 0):,} подп., "
+                      f"{views.get(c['id'], 0):,} просм., {dur.get(c['id'], 0)} с)")
                 return c
-            print(f"     [-] {c['title'][:70]} ({c['channel']}): {dur.get(c['id'], 0)} с, {subs.get(c['cid'], 0):,} подп.")
+            print(f"     [-] {c['title'][:70]} ({c['channel']}): {dur.get(c['id'], 0)} с, {subs.get(c['cid'], 0):,} подп., {views.get(c['id'], 0):,} просм.")
         print(f"[ok] Видео по запросу «{query}»: подходящих нет")
         return None
     except Exception as e:
