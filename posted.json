@@ -2315,10 +2315,21 @@
       "link": "https://www.motor1.com/news/820291/koenigsegg-sadairs-spear-lap-record/",
       "headline": "Koenigsegg Sadair’s Spear встановив новий рекорд треку Top Gear",
       "source_title": "Koenigsegg Sadair’s Spear Sets New Top Gear Lap Record, Beating The Valkyrie"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.autoevolution.com/news/63-million-20132023-honda-and-acura-owners-could-get-a-free-fuel-pump-replacement-and-cash-back-280573.html",
+      "headline": "Honda та Acura розширюють гарантію на 6.3 мільйона автомобілів",
+      "source_title": "6.3 Million 2013–2023 Honda and Acura Owners Could Get a Free Fuel Pump Replacement and Cash Back"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.caranddriver.com/news/a74811099/honda-fuel-pump-lawsuit-settlement-warranty-extension/",
+      "headline": "",
+      "source_title": "Honda Fuel Pump Lawsuit Settlement Could Extend Warranty Coverage to 15 Years for More Than 6 Million Vehicles"
     }
   ],
   "slots": [
-    "2026-12-23 16:30",
     "2026-12-23 18:00",
     "2026-12-23 19:30",
     "2026-12-23 21:00",
@@ -2377,10 +2388,10 @@
     "2026-12-29 18:00",
     "2026-12-29 19:30",
     "2026-12-29 21:00",
-    "2026-12-29 21:30"
+    "2026-12-29 21:30",
+    "2026-12-30 09:00"
   ],
   "photo_hashes": [
-    "18302489661039181824",
     "71997672373319536",
     "10959681889595358456",
     "13573463496989744",
@@ -2529,6 +2540,7 @@
     "9133723910337200127",
     "4540474505156360671",
     "18374686492690743295",
-    "18338816991344656384"
+    "18338816991344656384",
+    "9286634362520993791"
   ]
 }
