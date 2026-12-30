@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://www.motor1.com/news/817946/mercedes-employees-longer-hours-same-pay/",
-      "headline": "Працювати більше без доплат? У Mercedes знайшли рецепт порятунку 😅",
-      "source_title": "Mercedes Employees Agree To Work More Without Extra Pay To Save Factories"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://insideevs.com/news/817998/tesla-spacex-merger-dead-sec/",
       "headline": "Tesla та SpaceX офіційно припинили переговори про злиття",
       "source_title": "Tesla And SpaceX Aren't Merging After All"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820519/carlex-mercedes-amg-g63-icon-bleu/",
       "headline": "Carlex Design створила ретромод Mercedes-AMG G63 за $700 000",
       "source_title": "This Retro Mercedes G-Wagen Costs More Than $700,000"
+    },
+    {
+      "date": "2026-12-30",
+      "link": "https://www.motor1.com/news/820398/honda-nissan-capital-alliance/",
+      "headline": "Honda розглядає капітальний альянс з Nissan",
+      "source_title": "Honda And Nissan Could Be Getting Back Together"
     }
   ],
   "slots": [
-    "2026-12-24 16:30",
     "2026-12-24 18:00",
     "2026-12-24 19:30",
     "2026-12-24 21:00",
@@ -2461,12 +2460,10 @@
     "2026-12-30 18:00",
     "2026-12-30 19:30",
     "2026-12-30 21:00",
-    "2026-12-30 21:30"
+    "2026-12-30 21:30",
+    "2026-12-30 21:44 manual"
   ],
   "photo_hashes": [
-    "2323363679562891264",
-    "18375745313686101887",
-    "18437949634308916959",
     "18429223850765913224",
     "14015405005911636166",
     "562961797873663",
@@ -2613,6 +2610,9 @@
     "54255267606888447",
     "13233125473327899135",
     "72495467002253328",
-    "18374968016990502911"
+    "18374968016990502911",
+    "14106333703428898815",
+    "18446102080197032063",
+    "34495029706752"
   ]
 }
