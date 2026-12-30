@@ -1126,7 +1126,7 @@ NEWS_VIDEO_STOP = {"the", "and", "for", "with", "new", "news", "car", "cars", "2
 def news_video(query):
     """Свежий ролик на YouTube по теме новости (не обязательно из статьи). Нет подходящего — None.
     Условия: не старше NEWS_VIDEO_DAYS, 1-20 минут, канал от NEWS_VIDEO_MIN_SUBS подписчиков,
-    в названии ролика — хотя бы 2 значимых слова запроса (и не меньше половины). Расход: ~102 единицы из 10 000."""
+    в названии ролика — хотя бы 2 значимых слова запроса. Расход: ~102 единицы из 10 000."""
     query = str(query or "").strip()
     if not (NEWS_VIDEOS and YOUTUBE_KEY and query):
         return None
@@ -1134,7 +1134,7 @@ def news_video(query):
     if len(words) < 2:
         print(f"[ok] Видео: запрос «{query}» слишком общий — без ролика")
         return None
-    need = max(2, (len(words) + 1) // 2)
+    need = 2  # 30.12: «половина слов» оказалась слишком строгой (Honda Nissan capital alliance NHK — 0 роликов)
     try:
         after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=NEWS_VIDEO_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
         res = _yt("search", part="snippet", q=query, type="video", maxResults=15, order="relevance",
@@ -1144,6 +1144,7 @@ def news_video(query):
             title = html.unescape(it["snippet"]["title"])
             low = title.lower()
             if sum(1 for w in words if w in low) < need or YT_BAD_TITLE.search(title):
+                print(f"     [-] не по теме: {title[:80]}")
                 continue
             cands.append({"id": it["id"]["videoId"], "title": title, "channel": it["snippet"]["channelTitle"],
                           "cid": it["snippet"]["channelId"]})
