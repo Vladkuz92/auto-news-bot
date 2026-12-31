@@ -2,18 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://carnewschina.com/2026/12/08/chery-jaecoo-6-ev-loses-rear-wheel-on-hong-kong-road-as-company-faces-scrutiny-over-axle-failures/",
-      "headline": "Колеса виявилися опцією? Chery Jaecoo 6 загубив колесо 🛞",
-      "source_title": "Chery Jaecoo 6 EV loses rear wheel on Hong Kong road as company faces scrutiny over axle failures"
-    },
-    {
-      "date": "2026-12-08",
-      "link": "https://www.motor1.com/news/818046/2026-dodge-durango-recall-engine/",
-      "headline": "У Dodge випустили кросовери не з тим двигуном 🤦‍♂️",
-      "source_title": "Dodge Recalls 15 Durangos With The Wrong Engine, Risking Sudden Power Loss"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.caranddriver.com/news/a74632781/2028-lucid-cosmos-and-earth-confirmed/",
       "headline": "Lucid анонсувала чотири нові електромобілі: седан Cosmos та кросовер Earth",
       "source_title": "2028 Lucid Cosmos and Lucid Earth Confirmed, Along with Two Other Models Yet to Be Named"
@@ -2399,10 +2387,21 @@
       "link": "https://www.autoevolution.com/news/nhtsa-widens-tesla-door-handle-probe-to-include-37-million-model-s-3-x-y-and-cybertruck-evs-280601.html",
       "headline": "NHTSA розширила розслідування щодо дверних ручок Tesla до 3,7 млн авто",
       "source_title": "NHTSA Widens Tesla Door Handle Probe To Include 3.7 Million Model S, 3, X, Y, and Cybertruck EVs"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.motor1.com/news/820564/ford-europe-bronco-platform/",
+      "headline": "Новий європейський Ford Bronco збудують на власній платформі бренду",
+      "source_title": "Ford's New European Bronco Won't Share A Platform With Geely"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.autocar.co.uk/car-news/new-cars/ford-commits-its-own-platforms-amid-tie-ups-renault-and-geely",
+      "headline": "",
+      "source_title": "Ford commits to its own platforms amid tie-ups with Renault and Geely"
     }
   ],
   "slots": [
-    "2026-12-25 12:00",
     "2026-12-25 13:30",
     "2026-12-25 15:00",
     "2026-12-25 16:30",
@@ -2461,12 +2460,10 @@
     "2026-12-31 12:00",
     "2026-12-31 13:30",
     "2026-12-31 15:00",
-    "2026-12-31 16:30"
+    "2026-12-31 16:30",
+    "2026-12-31 18:00"
   ],
   "photo_hashes": [
-    "17564462409555431423",
-    "72073120850007679",
-    "6936247665531238399",
     "16413165496977261315",
     "4548388336135553987",
     "9331955139830972801",
@@ -2613,6 +2610,9 @@
     "5641338748923",
     "10412746242288509923",
     "14739875440210420547",
-    "2169917086824924159"
+    "2169917086824924159",
+    "283156583284735",
+    "14920170504550629183",
+    "9187766559544507644"
   ]
 }
