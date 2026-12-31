@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.caranddriver.com/news/a74632781/2028-lucid-cosmos-and-earth-confirmed/",
-      "headline": "Lucid анонсувала чотири нові електромобілі: седан Cosmos та кросовер Earth",
-      "source_title": "2028 Lucid Cosmos and Lucid Earth Confirmed, Along with Two Other Models Yet to Be Named"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.thedrive.com/news/lucids-next-battery-rewires-itself-to-charge-faster-its-coming-to-sub-50000-model-y-rivals",
       "headline": "",
       "source_title": "Lucid’s Next Battery Rewires Itself to Charge Faster. It’s Coming to Sub-$50,000 Model Y Rivals"
@@ -2399,10 +2393,15 @@
       "link": "https://www.autocar.co.uk/car-news/new-cars/ford-commits-its-own-platforms-amid-tie-ups-renault-and-geely",
       "headline": "",
       "source_title": "Ford commits to its own platforms amid tie-ups with Renault and Geely"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.motor1.com/news/820571/hyundai-recall-26v825-models/",
+      "headline": "Hyundai відкликає майже 15 000 авто через ризик руйнування підвіски",
+      "source_title": "Hyundai Recalls Nearly 15,000 Vehicles Over Cracking Suspension Parts"
     }
   ],
   "slots": [
-    "2026-12-25 13:30",
     "2026-12-25 15:00",
     "2026-12-25 16:30",
     "2026-12-25 18:00",
@@ -2461,12 +2460,10 @@
     "2026-12-31 13:30",
     "2026-12-31 15:00",
     "2026-12-31 16:30",
-    "2026-12-31 18:00"
+    "2026-12-31 18:00",
+    "2026-12-31 19:30"
   ],
   "photo_hashes": [
-    "16413165496977261315",
-    "4548388336135553987",
-    "9331955139830972801",
     "18446691275676589056",
     "141293165740031",
     "9182627462772289668",
@@ -2613,6 +2610,9 @@
     "2169917086824924159",
     "283156583284735",
     "14920170504550629183",
-    "9187766559544507644"
+    "9187766559544507644",
+    "18429011695607754752",
+    "18375108695389634559",
+    "18412841107228985344"
   ]
 }
