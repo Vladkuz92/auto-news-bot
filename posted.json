@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.motor1.com/news/818007/bmw-ix-production-ends-2026/",
-      "headline": "",
-      "source_title": "BMW iX Production To 'Cease At The End Of 2026'"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://carnewschina.com/2026/12/08/chery-jaecoo-6-ev-loses-rear-wheel-on-hong-kong-road-as-company-faces-scrutiny-over-axle-failures/",
       "headline": "Колеса виявилися опцією? Chery Jaecoo 6 загубив колесо 🛞",
       "source_title": "Chery Jaecoo 6 EV loses rear wheel on Hong Kong road as company faces scrutiny over axle failures"
@@ -2399,10 +2393,15 @@
       "link": "https://www.carscoops.com/2360587/2027-dodge-charger-r-t-two-door-review/",
       "headline": "Тест-драйв: Dodge Charger R/T 2027",
       "source_title": "I'd Buy The Two-Door Dodge Charger, But Living With It Takes More Work"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.autoevolution.com/news/nhtsa-widens-tesla-door-handle-probe-to-include-37-million-model-s-3-x-y-and-cybertruck-evs-280601.html",
+      "headline": "NHTSA розширила розслідування щодо дверних ручок Tesla до 3,7 млн авто",
+      "source_title": "NHTSA Widens Tesla Door Handle Probe To Include 3.7 Million Model S, 3, X, Y, and Cybertruck EVs"
     }
   ],
   "slots": [
-    "2026-12-25 10:30",
     "2026-12-25 12:00",
     "2026-12-25 13:30",
     "2026-12-25 15:00",
@@ -2461,10 +2460,10 @@
     "2026-12-31 10:30",
     "2026-12-31 12:00",
     "2026-12-31 13:30",
-    "2026-12-31 15:00"
+    "2026-12-31 15:00",
+    "2026-12-31 16:30"
   ],
   "photo_hashes": [
-    "18446675360700682239",
     "17564462409555431423",
     "72073120850007679",
     "6936247665531238399",
@@ -2613,6 +2612,7 @@
     "2305844242393563135",
     "5641338748923",
     "10412746242288509923",
-    "14739875440210420547"
+    "14739875440210420547",
+    "2169917086824924159"
   ]
 }
