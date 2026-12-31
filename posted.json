@@ -1,12 +1,6 @@
 {
   "posted": [
     {
-      "date": "2026-12-07",
-      "link": "https://www.carscoops.com/2338517/fiat-fastback-zero-stars-brazil/",
-      "headline": "Stellantis вважає, що нуль зірок — це теж результат 🙈",
-      "source_title": "Brazilian Fiat Fastback Bombs Crash Test With Zero Stars, Stellantis Says It's Safe Anyway"
-    },
-    {
       "date": "2026-12-08",
       "link": "https://electrek.co/2026/12/07/bmw-ditching-ix-for-something-much-better/",
       "headline": "BMW офіційно знімає з виробництва електрокросовер iX",
@@ -2399,10 +2393,15 @@
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQlZMcVRka00xNEpqM1ZWNWJsd2s0SktYQzVpQWkyUVRFUERwZ3hVZWpJSzM1bHl4UWktTVoxVjNpUjZuZERTNkx3RFd0NTlJUHQxa1g0TWhEMHR4MUlWekgwMThHdzQycGktZ25XM3lhLWd3UWtwRC1iRHlWUkYtUV9FNGRyQ2VUTUZIZHQwYkVPYlpIVVhXcUdiT2tnY0M5cXNraFl5dw?oc=5",
       "headline": "",
       "source_title": "Штрафи за ПДР із пасткою: українських водіїв попередили про небезпечні СМС - Експерт"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.autoevolution.com/news/horacio-pagani-gets-stuck-in-the-snow-with-his-25-million-ferrari-people-have-to-push-it-out-280608.html",
+      "headline": "Гораціо Пагані застряг у снігу на Ferrari за 2,5 млн доларів",
+      "source_title": "Horacio Pagani Gets Stuck in the Snow With His $2.5 Million Ferrari, People Have To Push It Out"
     }
   ],
   "slots": [
-    "2026-12-24 21:30",
     "2026-12-25 09:00",
     "2026-12-25 10:30",
     "2026-12-25 12:00",
@@ -2461,10 +2460,10 @@
     "2026-12-30 21:44 manual",
     "2026-12-31 09:00",
     "2026-12-31 10:30",
-    "2026-12-31 12:00"
+    "2026-12-31 12:00",
+    "2026-12-31 13:30"
   ],
   "photo_hashes": [
-    "17472666339272112959",
     "18374334635967397856",
     "4521317432573502",
     "218159728474258686",
@@ -2613,6 +2612,7 @@
     "18429012256190103551",
     "18003987238175177983",
     "3535598394883062335",
-    "17361623888414433524"
+    "17361623888414433524",
+    "18446607199603195904"
   ]
 }
