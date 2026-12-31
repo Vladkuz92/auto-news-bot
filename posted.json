@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://electrek.co/2026/12/08/ferrari-ceo-luce-ev-wrong-color-launch/",
-      "headline": "",
-      "source_title": "Ferrari CEO says Luce’s launch colors led to the design backlash"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.motor1.com/news/818051/ferrari-boss-regrets-luce-color/",
       "headline": "",
       "source_title": "Ferrari Boss Claims They Picked The Wrong Color For The Luce"
@@ -2399,10 +2393,15 @@
       "link": "https://insideevs.com/news/820548/tesla-model-3-highland-track-wheel-pack/",
       "headline": "",
       "source_title": "Tesla Is Now Selling A Track-Optimized Wheel Option For The Refreshed Model 3 Performance"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.carscoops.com/2360092/chery-arrizo-7-sale-china-10000/",
+      "headline": "Chery випустила у Китаї седан Arrizo 7 у стилі Audi за 11 000 доларів",
+      "source_title": "Chery's Audi Fastback Impersonator Goes On Sale In China For $10K"
     }
   ],
   "slots": [
-    "2026-12-25 16:30",
     "2026-12-25 18:00",
     "2026-12-25 19:30",
     "2026-12-25 21:00",
@@ -2461,11 +2460,10 @@
     "2026-12-31 16:30",
     "2026-12-31 18:00",
     "2026-12-31 19:30",
-    "2026-12-31 21:00"
+    "2026-12-31 21:00",
+    "2026-12-31 21:30"
   ],
   "photo_hashes": [
-    "36433657816102014",
-    "7036872257437696",
     "296704345683950608",
     "18442776758536110080",
     "18430846743970578432",
@@ -2613,6 +2611,8 @@
     "18412841107228985344",
     "17357084894753200142",
     "16709414288045106151",
-    "16710579925595711463"
+    "16710579925595711463",
+    "13835198855533622271",
+    "18158299359425429764"
   ]
 }
