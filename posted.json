@@ -2,18 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://www.jalopnik.com/2337859/tesla-spacex-merger-collapses-after-valuation-deadlock/",
-      "headline": "",
-      "source_title": "Tesla, SpaceX Give Up On Merger Talks Over Valuation Deadlock"
-    },
-    {
-      "date": "2026-12-07",
-      "link": "https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/",
-      "headline": "",
-      "source_title": "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://www.carscoops.com/2338517/fiat-fastback-zero-stars-brazil/",
       "headline": "Stellantis вважає, що нуль зірок — це теж результат 🙈",
       "source_title": "Brazilian Fiat Fastback Bombs Crash Test With Zero Stars, Stellantis Says It's Safe Anyway"
@@ -2399,10 +2387,21 @@
       "link": "https://carnewschina.com/2026/12/31/chinese-auto-blogger-loses-appeal-over-xiaomi-su7-crash-test-video-20-month-sentence-stands/",
       "headline": "Китайський блогер отримав 20 місяців в'язниці за фейковий краш-тест Xiaomi SU7",
       "source_title": "Chinese auto blogger loses appeal over Xiaomi SU7 crash test video, 20-month sentence stands"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://znaj.ua/society/580254-shahraji-rozsilayut-shtrafi-vid-imeni-patrulnoji-policiji-yak-vpiznati-feyk",
+      "headline": "Шахраї розсилають фейкові SMS про штрафи від імені патрульної поліції",
+      "source_title": "Шахраї розсилають штрафи від імені патрульної поліції - Знай.ua"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQlZMcVRka00xNEpqM1ZWNWJsd2s0SktYQzVpQWkyUVRFUERwZ3hVZWpJSzM1bHl4UWktTVoxVjNpUjZuZERTNkx3RFd0NTlJUHQxa1g0TWhEMHR4MUlWekgwMThHdzQycGktZ25XM3lhLWd3UWtwRC1iRHlWUkYtUV9FNGRyQ2VUTUZIZHQwYkVPYlpIVVhXcUdiT2tnY0M5cXNraFl5dw?oc=5",
+      "headline": "",
+      "source_title": "Штрафи за ПДР із пасткою: українських водіїв попередили про небезпечні СМС - Експерт"
     }
   ],
   "slots": [
-    "2026-12-24 21:00",
     "2026-12-24 21:30",
     "2026-12-25 09:00",
     "2026-12-25 10:30",
@@ -2461,11 +2460,10 @@
     "2026-12-30 21:30",
     "2026-12-30 21:44 manual",
     "2026-12-31 09:00",
-    "2026-12-31 10:30"
+    "2026-12-31 10:30",
+    "2026-12-31 12:00"
   ],
   "photo_hashes": [
-    "14087683509571348479",
-    "18446603888137134272",
     "17472666339272112959",
     "18374334635967397856",
     "4521317432573502",
@@ -2613,6 +2611,8 @@
     "216560359962546176",
     "18010107254127763184",
     "18429012256190103551",
-    "18003987238175177983"
+    "18003987238175177983",
+    "3535598394883062335",
+    "17361623888414433524"
   ]
 }
