@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://www.autoevolution.com/news/tesla-spacex-merger-talks-end-as-abruptly-as-they-started-sending-tesla-stock-into-a-tailspin-279561.html",
-      "headline": "",
-      "source_title": "Tesla-SpaceX Merger Talks End As Abruptly as They Started, Sending Tesla Stock Into a Tailspin"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://www.jalopnik.com/2337859/tesla-spacex-merger-collapses-after-valuation-deadlock/",
       "headline": "",
       "source_title": "Tesla, SpaceX Give Up On Merger Talks Over Valuation Deadlock"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820547/connected-vehicle-security-act-ban/",
       "headline": "Трамп підписав закон про заборону китайських авто в США до 2042 року",
       "source_title": "Trump Signs Law Banning Chinese Cars From US Market Until 2042"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://carnewschina.com/2026/12/31/chinese-auto-blogger-loses-appeal-over-xiaomi-su7-crash-test-video-20-month-sentence-stands/",
+      "headline": "Китайський блогер отримав 20 місяців в'язниці за фейковий краш-тест Xiaomi SU7",
+      "source_title": "Chinese auto blogger loses appeal over Xiaomi SU7 crash test video, 20-month sentence stands"
     }
   ],
   "slots": [
-    "2026-12-24 19:30",
     "2026-12-24 21:00",
     "2026-12-24 21:30",
     "2026-12-25 09:00",
@@ -2461,11 +2460,10 @@
     "2026-12-30 21:00",
     "2026-12-30 21:30",
     "2026-12-30 21:44 manual",
-    "2026-12-31 09:00"
+    "2026-12-31 09:00",
+    "2026-12-31 10:30"
   ],
   "photo_hashes": [
-    "7899159948397828",
-    "17366162738134056959",
     "14087683509571348479",
     "18446603888137134272",
     "17472666339272112959",
@@ -2613,6 +2611,8 @@
     "34495029706752",
     "4611705199748170691",
     "216560359962546176",
-    "18010107254127763184"
+    "18010107254127763184",
+    "18429012256190103551",
+    "18003987238175177983"
   ]
 }
