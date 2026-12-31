@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-07",
-      "link": "https://insideevs.com/news/817998/tesla-spacex-merger-dead-sec/",
-      "headline": "Tesla та SpaceX офіційно припинили переговори про злиття",
-      "source_title": "Tesla And SpaceX Aren't Merging After All"
-    },
-    {
-      "date": "2026-12-07",
       "link": "https://www.autoevolution.com/news/tesla-spacex-merger-talks-end-as-abruptly-as-they-started-sending-tesla-stock-into-a-tailspin-279561.html",
       "headline": "",
       "source_title": "Tesla-SpaceX Merger Talks End As Abruptly as They Started, Sending Tesla Stock Into a Tailspin"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820398/honda-nissan-capital-alliance/",
       "headline": "Honda розглядає капітальний альянс з Nissan",
       "source_title": "Honda And Nissan Could Be Getting Back Together"
+    },
+    {
+      "date": "2026-12-31",
+      "link": "https://www.motor1.com/news/820547/connected-vehicle-security-act-ban/",
+      "headline": "Трамп підписав закон про заборону китайських авто в США до 2042 року",
+      "source_title": "Trump Signs Law Banning Chinese Cars From US Market Until 2042"
     }
   ],
   "slots": [
-    "2026-12-24 18:00",
     "2026-12-24 19:30",
     "2026-12-24 21:00",
     "2026-12-24 21:30",
@@ -2461,12 +2460,10 @@
     "2026-12-30 19:30",
     "2026-12-30 21:00",
     "2026-12-30 21:30",
-    "2026-12-30 21:44 manual"
+    "2026-12-30 21:44 manual",
+    "2026-12-31 09:00"
   ],
   "photo_hashes": [
-    "18429223850765913224",
-    "14015405005911636166",
-    "562961797873663",
     "7899159948397828",
     "17366162738134056959",
     "14087683509571348479",
@@ -2613,6 +2610,9 @@
     "18374968016990502911",
     "14106333703428898815",
     "18446102080197032063",
-    "34495029706752"
+    "34495029706752",
+    "4611705199748170691",
+    "216560359962546176",
+    "18010107254127763184"
   ]
 }
