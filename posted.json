@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.caranddriver.com/news/a74640595/maserati-new-design-language-concept-teaser/",
-      "headline": "Maserati тизерить новий концепт і оголосить нову стратегію 10 грудня",
-      "source_title": "Maserati Teases New Design Language Ahead of December 10 Reveal"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.autoevolution.com/news/mysterious-concept-car-teaser-announces-that-a-new-chapter-begins-at-maserati-emotional-modernity-279576.html",
       "headline": "",
       "source_title": "Mysterious Concept Car Teaser Announces That \"A New Chapter Begins\" at Maserati: Emotional Modernity"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820592/trump-canada-auto-tariff/",
       "headline": "США підвищують мита на канадські автомобілі до 35 відсотків",
       "source_title": "Trump Signs 35 Percent Tariff On Canadian Cars As Trade War Escalates"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://carnewschina.com/2027/01/01/byd-electronic-executive-director-held-in-criminal-custody-duties-suspended/",
+      "headline": "Виконавчого директора BYD Electronic взяли під варту в Китаї",
+      "source_title": "BYD Electronic executive director held in criminal custody, duties suspended"
     }
   ],
   "slots": [
-    "2026-12-25 19:30",
     "2026-12-25 21:00",
     "2026-12-25 21:30",
     "2026-12-26 09:00",
@@ -2461,12 +2460,10 @@
     "2026-12-31 19:30",
     "2026-12-31 21:00",
     "2026-12-31 21:30",
-    "2027-01-01 09:00"
+    "2027-01-01 09:00",
+    "2027-01-01 10:30"
   ],
   "photo_hashes": [
-    "449937745960008828",
-    "72060991827296127",
-    "7260879862613795058",
     "18194542564840800255",
     "1084813393061018876",
     "16449278",
@@ -2613,6 +2610,9 @@
     "18158299359425429764",
     "14376335813711364012",
     "14105768551180691183",
-    "27633073983"
+    "27633073983",
+    "16154446081837465599",
+    "3465835589517934591",
+    "7362891981656043070"
   ]
 }
