@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.autoevolution.com/news/mysterious-concept-car-teaser-announces-that-a-new-chapter-begins-at-maserati-emotional-modernity-279576.html",
-      "headline": "",
-      "source_title": "Mysterious Concept Car Teaser Announces That \"A New Chapter Begins\" at Maserati: Emotional Modernity"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.carscoops.com/2338993/maserati-day-teaser/",
       "headline": "",
       "source_title": "Maserati Teases Mystery Sports Car Ahead Of Crucial Reset"
@@ -2399,10 +2393,15 @@
       "link": "https://carnewschina.com/2027/01/01/byd-electronic-executive-director-held-in-criminal-custody-duties-suspended/",
       "headline": "Виконавчого директора BYD Electronic взяли під варту в Китаї",
       "source_title": "BYD Electronic executive director held in criminal custody, duties suspended"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://burgasmedia.com/news/v-es-vlizat-v-sila-novi-pravila-za-plashtane-pri-zaryadnite-stancii-na-elektromobili?lang=ua",
+      "headline": "В ЄС запроваджують нові правила оплати на зарядних станціях для електромобілів",
+      "source_title": "В ЄС набувають чинності нові правила оплати на зарядних станціях для електромобілів - BurgasMedia"
     }
   ],
   "slots": [
-    "2026-12-25 21:00",
     "2026-12-25 21:30",
     "2026-12-26 09:00",
     "2026-12-26 10:30",
@@ -2461,10 +2460,10 @@
     "2026-12-31 21:00",
     "2026-12-31 21:30",
     "2027-01-01 09:00",
-    "2027-01-01 10:30"
+    "2027-01-01 10:30",
+    "2027-01-01 12:00"
   ],
   "photo_hashes": [
-    "18194542564840800255",
     "1084813393061018876",
     "16449278",
     "13891577473002434559",
@@ -2613,6 +2612,7 @@
     "27633073983",
     "16154446081837465599",
     "3465835589517934591",
-    "7362891981656043070"
+    "7362891981656043070",
+    "1089597361611015999"
   ]
 }
