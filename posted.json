@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.motor1.com/news/818051/ferrari-boss-regrets-luce-color/",
-      "headline": "",
-      "source_title": "Ferrari Boss Claims They Picked The Wrong Color For The Luce"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.caranddriver.com/news/a74640595/maserati-new-design-language-concept-teaser/",
       "headline": "Maserati тизерить новий концепт і оголосить нову стратегію 10 грудня",
       "source_title": "Maserati Teases New Design Language Ahead of December 10 Reveal"
@@ -2399,10 +2393,15 @@
       "link": "https://www.carscoops.com/2360092/chery-arrizo-7-sale-china-10000/",
       "headline": "Chery випустила у Китаї седан Arrizo 7 у стилі Audi за 11 000 доларів",
       "source_title": "Chery's Audi Fastback Impersonator Goes On Sale In China For $10K"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.motor1.com/news/820592/trump-canada-auto-tariff/",
+      "headline": "США підвищують мита на канадські автомобілі до 35 відсотків",
+      "source_title": "Trump Signs 35 Percent Tariff On Canadian Cars As Trade War Escalates"
     }
   ],
   "slots": [
-    "2026-12-25 18:00",
     "2026-12-25 19:30",
     "2026-12-25 21:00",
     "2026-12-25 21:30",
@@ -2461,12 +2460,10 @@
     "2026-12-31 18:00",
     "2026-12-31 19:30",
     "2026-12-31 21:00",
-    "2026-12-31 21:30"
+    "2026-12-31 21:30",
+    "2027-01-01 09:00"
   ],
   "photo_hashes": [
-    "296704345683950608",
-    "18442776758536110080",
-    "18430846743970578432",
     "449937745960008828",
     "72060991827296127",
     "7260879862613795058",
@@ -2613,6 +2610,9 @@
     "16709414288045106151",
     "16710579925595711463",
     "13835198855533622271",
-    "18158299359425429764"
+    "18158299359425429764",
+    "14376335813711364012",
+    "14105768551180691183",
+    "27633073983"
   ]
 }
