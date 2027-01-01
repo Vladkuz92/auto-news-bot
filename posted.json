@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.motor1.com/news/818043/bugatti-mistral-vincero-price/",
-      "headline": "Mansory дісталися до Bugatti Mistral і просять $15 млн 💸",
-      "source_title": "Buy Mansory's $15M Bugatti Mistral, If You're Brave Enough"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.autoevolution.com/news/evs-take-almost-40-of-new-car-registrations-in-europe-s-three-biggest-markets-279615.html",
       "headline": "Частка електромобілів на трьох найбільших ринках Європи досягла майже 40%",
       "source_title": "EVs Take Almost 40% of New Car Registrations in Europe's Three Biggest Markets"
@@ -2399,10 +2393,15 @@
       "link": "https://www.carscoops.com/2360104/rocket-bunny-suzuki-kit-tokyo-auto-salon/",
       "headline": "TRA Kyoto представило проект Pocket Bunny R34 на базі Suzuki Twin",
       "source_title": "Honey, I Shrunk The GT-R: Meet The Carbon Suzuki That Thinks It's A Skyline"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.motor1.com/reviews/820523/2026-porsche-911-turbo-s-review/",
+      "headline": "Тест-драйв: 2026 Porsche 911 Turbo S",
+      "source_title": "Driven: The 2026 Porsche 911 Turbo S Is A Luxurious Railgun"
     }
   ],
   "slots": [
-    "2026-12-26 09:00",
     "2026-12-26 10:30",
     "2026-12-26 12:00",
     "2026-12-26 13:30",
@@ -2461,14 +2460,10 @@
     "2027-01-01 09:00",
     "2027-01-01 10:30",
     "2027-01-01 12:00",
-    "2027-01-01 13:30"
+    "2027-01-01 13:30",
+    "2027-01-01 15:00"
   ],
   "photo_hashes": [
-    "13891577473002434559",
-    "506390040993017631",
-    "16106178210238432256",
-    "18437877873934934016",
-    "17429424206365556607",
     "17933398712281931551",
     "18429736269505364771",
     "15909212815233332999",
@@ -2613,6 +2608,11 @@
     "7362891981656043070",
     "1089597361611015999",
     "18439392471604527104",
-    "14087542239401670911"
+    "14087542239401670911",
+    "9764649517133660159",
+    "18429716491235704536",
+    "217126106002654959",
+    "36173794641168359",
+    "18410997851246305279"
   ]
 }
