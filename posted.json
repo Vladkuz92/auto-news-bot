@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-08",
-      "link": "https://www.autoevolution.com/news/evs-take-almost-40-of-new-car-registrations-in-europe-s-three-biggest-markets-279615.html",
-      "headline": "Частка електромобілів на трьох найбільших ринках Європи досягла майже 40%",
-      "source_title": "EVs Take Almost 40% of New Car Registrations in Europe's Three Biggest Markets"
-    },
-    {
-      "date": "2026-12-08",
       "link": "https://www.motor1.com/news/818059/europe-bev-market-share-context/",
       "headline": "",
       "source_title": "Europe’s EV Boom Hits New Milestone With Record Market Share"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/reviews/820523/2026-porsche-911-turbo-s-review/",
       "headline": "Тест-драйв: 2026 Porsche 911 Turbo S",
       "source_title": "Driven: The 2026 Porsche 911 Turbo S Is A Luxurious Railgun"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.thedrive.com/news/a-ferrari-racer-bought-his-own-f1-car-for-80k-and-made-a-100x-profit",
+      "headline": "Джоді Шектер продав болід Ferrari 312 T4 з прибутком у 100 разів",
+      "source_title": "A Ferrari Racer Bought His Own F1 Car for $80K and Made a 100x Profit"
     }
   ],
   "slots": [
-    "2026-12-26 10:30",
     "2026-12-26 12:00",
     "2026-12-26 13:30",
     "2026-12-26 15:00",
@@ -2461,12 +2460,10 @@
     "2027-01-01 10:30",
     "2027-01-01 12:00",
     "2027-01-01 13:30",
-    "2027-01-01 15:00"
+    "2027-01-01 15:00",
+    "2027-01-01 16:30"
   ],
   "photo_hashes": [
-    "17933398712281931551",
-    "18429736269505364771",
-    "15909212815233332999",
     "13835059141857640447",
     "27487803735807",
     "18439919980548849664",
@@ -2613,6 +2610,9 @@
     "18429716491235704536",
     "217126106002654959",
     "36173794641168359",
-    "18410997851246305279"
+    "18410997851246305279",
+    "72931822150379775",
+    "4484507759780098298",
+    "40695124367181568"
   ]
 }
