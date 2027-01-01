@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.caranddriver.com/news/a74643693/2028-mercedes-amg-c53-ev-revealed/",
-      "headline": "",
-      "source_title": "2028 Mercedes-AMG C53 EV Packs as Much Power as the Last C63"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://www.caranddriver.com/photos/a74642314/2028-mercedes-amg-c53-ev-revealed-interior-gallery/",
       "headline": "",
       "source_title": "View Interior Photos of the 2028 Mercedes-AMG C53 EV"
@@ -2399,10 +2393,15 @@
       "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOenZIWjdFZC01LTd1YnJ0b3JRWnlycU00U013UmpPWG54RlNBZ2F5Q014NXdQRkJtR2lQMzdONVJCOEVtU2VHWlY2N3V6U3NzaUlqc2pwR2pFYXJOeFQxUEtJdC11bVBxUWt2UjlGM2FWRDV5REpnUW03NjA5ckRXUk1UbTY1M2did0k5NGVYOE9zMGNWM1dsUE9uYWhwM0ZQd2xFVmFLcFFvdzlkMXBCeEw2dVZYVFFMTlpDQ3p0UQ?oc=5",
       "headline": "",
       "source_title": "Year-end used vehicle prices sit $2,000 above January + Inside ZT Automotive’s December sprint - Car Dealership Guy News"
+    },
+    {
+      "date": "2027-01-01",
+      "link": "https://www.thedrive.com/news/this-1982-dodge-ram-bought-to-flee-nuclear-war-is-still-in-the-barn-with-239-miles",
+      "headline": "Dodge Ram 1982 року з пробігом 239 миль виставили на аукціон",
+      "source_title": "This 1982 Dodge Ram Bought to Flee Nuclear War Is Still in the Barn With 239 Miles"
     }
   ],
   "slots": [
-    "2026-12-26 13:30",
     "2026-12-26 15:00",
     "2026-12-26 16:30",
     "2026-12-26 18:00",
@@ -2461,12 +2460,10 @@
     "2027-01-01 13:30",
     "2027-01-01 15:00",
     "2027-01-01 16:30",
-    "2027-01-01 18:00"
+    "2027-01-01 18:00",
+    "2027-01-01 19:30"
   ],
   "photo_hashes": [
-    "13835059141857640447",
-    "27487803735807",
-    "18439919980548849664",
     "17510416731316779827",
     "16204163126255353598",
     "17320954665515938032",
@@ -2613,6 +2610,9 @@
     "18410997851246305279",
     "72931822150379775",
     "4484507759780098298",
-    "40695124367181568"
+    "40695124367181568",
+    "1659311613646145282",
+    "8000088454276905471",
+    "18446454012837400592"
   ]
 }
