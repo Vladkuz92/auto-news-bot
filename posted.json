@@ -2,18 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.caranddriver.com/news/a74645203/2028-hyundai-santa-fe-revealed/",
-      "headline": "",
-      "source_title": "Hyundai Shows Refreshed 2028 Santa Fe with a Completely Different Rear End"
-    },
-    {
-      "date": "2026-12-09",
-      "link": "https://www.autoevolution.com/news/volkswagen-to-pay-non-production-employees-up-to-50000-extra-to-leave-by-february-28-2027-279665.html",
-      "headline": "Volkswagen доплачує €50 000 за швидке звільнення 🏃‍♂️",
-      "source_title": "Volkswagen To Pay Non-Production Employees up to €50,000 Extra To Leave by February 28, 2027"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://www.motor1.com/news/818169/volkswagen-ag-sprint-bonus-program/",
       "headline": "",
       "source_title": "Volkswagen Offers Employees $54,000 Bonus To Quit"
@@ -2399,10 +2387,21 @@
       "link": "https://www.motor1.com/news/820603/koenigsegg-regera-miata-swap/",
       "headline": "У Mazda Miata встановлюють V8 на 1100 к.с. від Koenigsegg Regera",
       "source_title": "A Mazda Miata Is Getting A 1,100-HP Koenigsegg V8"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://electrek.co/2027/01/02/tesla-q4-2026-deliveries-511037-record/",
+      "headline": "Tesla встановила рекорд поставок у четвертому кварталі 2026 року",
+      "source_title": "Tesla (TSLA) Q4 2026 deliveries hit record 511,037, beating estimates"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://insideevs.com/news/820633/tesla-2026-ev-sales-record/",
+      "headline": "",
+      "source_title": "Tesla Set An All-Time EV Sales Record In 2026"
     }
   ],
   "slots": [
-    "2026-12-27 13:30",
     "2026-12-27 15:00",
     "2026-12-27 16:30",
     "2026-12-28 10:30",
@@ -2461,10 +2460,10 @@
     "2027-01-02 15:00",
     "2027-01-02 16:30",
     "2027-01-02 18:00",
-    "2027-01-02 19:30"
+    "2027-01-02 19:30",
+    "2027-01-02 21:00"
   ],
   "photo_hashes": [
-    "18307695988870019324",
     "273222171786878",
     "1121266081927711999",
     "140737488355199",
@@ -2613,6 +2612,7 @@
     "74045028036771839",
     "9851862282959814911",
     "13970486017282523039",
-    "7017172269042565119"
+    "7017172269042565119",
+    "506390110919665420"
   ]
 }
