@@ -2,18 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.caranddriver.com/mercedes-amg/c53-ev-2028",
-      "headline": "",
-      "source_title": "2028 Mercedes-AMG C53 EV"
-    },
-    {
-      "date": "2026-12-09",
-      "link": "https://insideevs.com/news/818128/c53-amg-launch-ev-sedan/",
-      "headline": "",
-      "source_title": "The Mercedes-AMG C 53 Electric Is A 671-HP Rocket"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://www.jalopnik.com/2340241/2028-mercedes-amg-c53-electric-reveal-specs-details/",
       "headline": "",
       "source_title": "2028 Mercedes-AMG C53 Electric Will Hit 60 MPH Quicker Than Any C-Class Before It"
@@ -2399,10 +2387,21 @@
       "link": "https://www.autoevolution.com/news/gordon-ramsay-handed-600k-ferrari-keys-to-car-spotter-in-london-the-man-has-a-ferrari-of-his-own-280642.html",
       "headline": "Гордон Рамзі передав ключі від Ferrari за $600 000 спотеру в Лондоні",
       "source_title": "Gordon Ramsay Handed $600K Ferrari Keys to Car Spotter in London, the Man Has a Ferrari of His Own"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.motor1.com/news/820561/gm-steering-wheel-patent-wheelchair/",
+      "headline": "GM запатентувала кермо зі змінними модулями керування",
+      "source_title": "GM Envisions A Steering Wheel With Interchangeable Controls"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.caranddriver.com/news/a74819395/gm-interchangeable-steering-wheel-control-patent/",
+      "headline": "",
+      "source_title": "GM Wants to Let Drivers Customize Their Steering Wheel Controls"
     }
   ],
   "slots": [
-    "2026-12-26 18:00",
     "2026-12-26 19:30",
     "2026-12-26 21:00",
     "2026-12-26 21:30",
@@ -2461,12 +2460,10 @@
     "2027-01-01 18:00",
     "2027-01-01 19:30",
     "2027-01-01 21:00",
-    "2027-01-01 21:30"
+    "2027-01-01 21:30",
+    "2027-01-02 09:00"
   ],
   "photo_hashes": [
-    "864709781496133502",
-    "23776938622751",
-    "506373750434709119",
     "53046889216240",
     "521168494805768",
     "1736199487711099928",
@@ -2613,6 +2610,9 @@
     "72340183692083199",
     "18429152388011061488",
     "18446604994011463680",
-    "8174440077494091972"
+    "8174440077494091972",
+    "72058700056756046",
+    "18122979680764137947",
+    "18438796545022740479"
   ]
 }
