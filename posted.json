@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.motor1.com/news/818169/volkswagen-ag-sprint-bonus-program/",
-      "headline": "",
-      "source_title": "Volkswagen Offers Employees $54,000 Bonus To Quit"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://electrek.co/2026/12/09/rivian-unveils-d2-its-lidar-equipped-uber-set-to-debut-in-2028/",
       "headline": "Rivian представила роботаксі D2 та систему автономного водіння Point to Point",
       "source_title": "Rivian unveils D2, its lidar-equipped Uber set to debut in 2028"
@@ -2399,10 +2393,15 @@
       "link": "https://insideevs.com/news/820633/tesla-2026-ev-sales-record/",
       "headline": "",
       "source_title": "Tesla Set An All-Time EV Sales Record In 2026"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://insideevs.com/news/820615/norway-december-ev-sales-record/",
+      "headline": "У Норвегії за місяць зареєстрували понад 40 тисяч авто, з них лише 331 не EV",
+      "source_title": "Norway Registered Over 40,000 New Cars Last Month. Only 331 Weren't EVs"
     }
   ],
   "slots": [
-    "2026-12-27 15:00",
     "2026-12-27 16:30",
     "2026-12-28 10:30",
     "2026-12-28 12:00",
@@ -2461,12 +2460,10 @@
     "2027-01-02 16:30",
     "2027-01-02 18:00",
     "2027-01-02 19:30",
-    "2027-01-02 21:00"
+    "2027-01-02 21:00",
+    "2027-01-02 21:30"
   ],
   "photo_hashes": [
-    "273222171786878",
-    "1121266081927711999",
-    "140737488355199",
     "16195156332423149820",
     "34903442543089664",
     "282982456816639",
@@ -2613,6 +2610,9 @@
     "9851862282959814911",
     "13970486017282523039",
     "7017172269042565119",
-    "506390110919665420"
+    "506390110919665420",
+    "17564531681014903008",
+    "13943567616581711888",
+    "71347996721151"
   ]
 }
