@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.jalopnik.com/2340241/2028-mercedes-amg-c53-electric-reveal-specs-details/",
-      "headline": "",
-      "source_title": "2028 Mercedes-AMG C53 Electric Will Hit 60 MPH Quicker Than Any C-Class Before It"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://www.motor1.com/news/818147/hyundai-nexo-hydrogen-range-record/",
       "headline": "1468 км на одному баку: Hyundai встановила рекорд! 🤯",
       "source_title": "Hyundai Nexo Sets Hydrogen Range Record By Driving 912 Miles On A Single Tank"
@@ -2399,10 +2393,15 @@
       "link": "https://www.caranddriver.com/news/a74819395/gm-interchangeable-steering-wheel-control-patent/",
       "headline": "",
       "source_title": "GM Wants to Let Drivers Customize Their Steering Wheel Controls"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.motor1.com/news/820604/voyah-taishan-x8-snow-climb/",
+      "headline": "Електрокросовер Voyah Taishan X8 заявив про підйом на схил у 45 градусів",
+      "source_title": "Chinese Electric SUV Claims First 45-Degree Snow Slope Climb"
     }
   ],
   "slots": [
-    "2026-12-26 19:30",
     "2026-12-26 21:00",
     "2026-12-26 21:30",
     "2026-12-27 07:00 manual",
@@ -2461,12 +2460,10 @@
     "2027-01-01 19:30",
     "2027-01-01 21:00",
     "2027-01-01 21:30",
-    "2027-01-02 09:00"
+    "2027-01-02 09:00",
+    "2027-01-02 10:30"
   ],
   "photo_hashes": [
-    "53046889216240",
-    "521168494805768",
-    "1736199487711099928",
     "1819313511440842752",
     "216596651378475006",
     "4051015326792220931",
@@ -2613,6 +2610,9 @@
     "8174440077494091972",
     "72058700056756046",
     "18122979680764137947",
-    "18438796545022740479"
+    "18438796545022740479",
+    "18446602267026984719",
+    "18411702091729990655",
+    "4354211839"
   ]
 }
