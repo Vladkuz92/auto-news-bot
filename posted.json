@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUmc3WjFvYThwTzNlY1dPTFB0OG1mRjhsZDZjVDAycDZOMVFOZ3RsOFo4UUkxeThNUm10ZlR6NkJoQ05NOGtIVFlRUmVwUXNwVV9Scy1wOWxEYnROVjlLTGxCcmNtZmNHelJNaFMyQmxqOWRON2pyeHowel84Z0c1cWFLRGJDN0NsTUVtcDd5UFE1bVJQbk1xZ3RDdXZ2dDdNeVZSSElzUDVvZVNjRFk1eUNDS1NKRWxuMlHSAb8BQVVfeXFMT05BM1Nwa25ZUzJIZy11aVBmaGRyd0FFRWRmT3R5N09QQnNrbVlfVDRTWVkzZElRX2JFSGlnTm9XQTNPY1k4YWctejExZFdsSVgwc3FVN1NwdXNjOTR6OGg5NTJuTHVkVkc0T0FjS2VJRmlGSjNaeE5adWpYeFVMdUJ5ODN6WXR1bkVxRWdQLWxBdmhheEpWMUdyMTUzY283eU9wNTNyLUdHZW9MSWJpR09Ec1paeklwcGNUcUh2STQ?oc=5",
-      "headline": "",
-      "source_title": "Нові правила розмитнення авто: які зміни готують | Новини Дніпра | Дніпро Оперативний - Дніпро Оперативний"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1zNHZTX1JINlh6ZTlSTlpJVllsa0JFUWYtZV9KRVZxZkNfMVFvMUlSQTUyclQyRDBLOUdWQWoyOTc4dTNsdVpEd29odWotQ3VwQkVBWnhGT0FmeVowQ0h30gFfQVVfeXFMTXM0dlNfUkg2WHplOVJOWklWWWxrQkVRZi1lX0pFVnFmQ18xUW8xSVJBNTJyVDJEMEs5R1ZBajI5Nzh1M2x1WkR3b2h1ai1DdXBCRUFaeEZPQWZ5WjBDSHc?oc=5",
       "headline": "",
       "source_title": "Українцям готують нові правила розмитнення авто: що потрібно знати покупцям машин із США та Європи - Мінфін"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820609/man-rips-wing-off-lamborghini-video/",
       "headline": "Чоловік відірвав спойлер у Lamborghini Huracán через гучний вихлоп",
       "source_title": "Man Rips Rear Wing Off Lamborghini Huracán In Heated New Year's Eve Confrontation"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.carscoops.com/2357665/2026-bmw-m135-review/",
+      "headline": "Тест-драйв: BMW M135",
+      "source_title": "The BMW M135 May Have Gone Soft, But It's Still Fun"
     }
   ],
   "slots": [
-    "2026-12-27 07:00 manual",
     "2026-12-27 09:00",
     "2026-12-27 10:30",
     "2026-12-27 12:00",
@@ -2461,13 +2460,10 @@
     "2027-01-02 09:00",
     "2027-01-02 10:30",
     "2027-01-02 12:00",
-    "2027-01-02 13:30"
+    "2027-01-02 13:30",
+    "2027-01-02 15:00"
   ],
   "photo_hashes": [
-    "8070455720011038462",
-    "64596304185343",
-    "4612915816411692784",
-    "17906453413268291583",
     "16700406536404928263",
     "18229511578177117184",
     "4035506745294847999",
@@ -2613,6 +2609,10 @@
     "4354211839",
     "6600575676415",
     "4548388336135553987",
-    "18005338449588387840"
+    "18005338449588387840",
+    "9225637157501032512",
+    "9187061764865904511",
+    "13871095027769079809",
+    "9338776544337657868"
   ]
 }
