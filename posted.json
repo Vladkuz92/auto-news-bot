@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.carscoops.com/2340448/hyundai-santa-fe-facelift/",
-      "headline": "",
-      "source_title": "2028 Hyundai Santa Fe Ditches Its Weirdest Design Quirk And Adds More Tech"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://www.caranddriver.com/news/a74645203/2028-hyundai-santa-fe-revealed/",
       "headline": "",
       "source_title": "Hyundai Shows Refreshed 2028 Santa Fe with a Completely Different Rear End"
@@ -2399,10 +2393,15 @@
       "link": "https://carnewschina.com/2027/01/01/byd-sold-nearly-1-9-million-vehicles-outside-china-in-2026-up-from-50000-in-2022/",
       "headline": "",
       "source_title": "BYD sold nearly 1.9 million cars outside China in 2026, up from 50,000 in 2022"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.motor1.com/news/820603/koenigsegg-regera-miata-swap/",
+      "headline": "У Mazda Miata встановлюють V8 на 1100 к.с. від Koenigsegg Regera",
+      "source_title": "A Mazda Miata Is Getting A 1,100-HP Koenigsegg V8"
     }
   ],
   "slots": [
-    "2026-12-27 12:00",
     "2026-12-27 13:30",
     "2026-12-27 15:00",
     "2026-12-27 16:30",
@@ -2461,12 +2460,10 @@
     "2027-01-02 13:30",
     "2027-01-02 15:00",
     "2027-01-02 16:30",
-    "2027-01-02 18:00"
+    "2027-01-02 18:00",
+    "2027-01-02 19:30"
   ],
   "photo_hashes": [
-    "4035506745294847999",
-    "841410936831",
-    "10430336739154329599",
     "18307695988870019324",
     "273222171786878",
     "1121266081927711999",
@@ -2613,6 +2610,9 @@
     "13871095027769079809",
     "9338776544337657868",
     "9331635367670653822",
-    "74045028036771839"
+    "74045028036771839",
+    "9851862282959814911",
+    "13970486017282523039",
+    "7017172269042565119"
   ]
 }
