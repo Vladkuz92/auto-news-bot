@@ -2,24 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.motor1.com/news/818139/2028-hyundai-santa-fe-photos/",
-      "headline": "Hyundai представила оновлений Santa Fe з новим дизайном та версією EREV",
-      "source_title": "2028 Hyundai Santa Fe Revealed With Massive Design Changes"
-    },
-    {
-      "date": "2026-12-09",
-      "link": "https://www.autocar.co.uk/car-news/new-cars/hyundai-santa-fe-gets-chunky-new-look-major-update",
-      "headline": "",
-      "source_title": "Hyundai Santa Fe gets chunky new look in major update"
-    },
-    {
-      "date": "2026-12-09",
-      "link": "https://www.autoevolution.com/news/2028-hyundai-santa-fe-breaks-cover-erev-version-confirmed-for-the-us-279636.html",
-      "headline": "",
-      "source_title": "2028 Hyundai Santa Fe Breaks Cover, EREV Version Confirmed for the U.S."
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://www.carscoops.com/2340448/hyundai-santa-fe-facelift/",
       "headline": "",
       "source_title": "2028 Hyundai Santa Fe Ditches Its Weirdest Design Quirk And Adds More Tech"
@@ -2399,10 +2381,27 @@
       "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rYU96TlJ5YUJnNlZYd1E2UllKMDZKSGdZc3pSdE1WazNVVUltazAwYng1UkxBSm9KMlh6cG83alhkR19ZMHVXVUxZNGZ1dFIxTkFRbXZONkgzYVdIZjVWRW5PZUtGUWJlSlc3dXQ0T2g?oc=5",
       "headline": "",
       "source_title": "Man Trades In Lexus. Then He Realizes It’ll Sell For More Used Than It Did Brand-New: 'It's Disgusting' - Motor1.com"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://carnewschina.com/2027/01/02/china-vows-countermeasures-after-trump-signs-15-year-ban-on-chinese-cars/",
+      "headline": "Китай запровадить заходи у відповідь на 15-річну заборону авто в США",
+      "source_title": "China vows countermeasures after Trump signs 15-year ban on Chinese cars"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://www.carscoops.com/2360110/china-ev-hybrid-subsidies/",
+      "headline": "",
+      "source_title": "The Chinese Government Is Bringing Back Subsidies To Combat Slowing EV Sales"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://carnewschina.com/2027/01/01/byd-sold-nearly-1-9-million-vehicles-outside-china-in-2026-up-from-50000-in-2022/",
+      "headline": "",
+      "source_title": "BYD sold nearly 1.9 million cars outside China in 2026, up from 50,000 in 2022"
     }
   ],
   "slots": [
-    "2026-12-27 10:30",
     "2026-12-27 12:00",
     "2026-12-27 13:30",
     "2026-12-27 15:00",
@@ -2461,10 +2460,10 @@
     "2027-01-02 12:00",
     "2027-01-02 13:30",
     "2027-01-02 15:00",
-    "2027-01-02 16:30"
+    "2027-01-02 16:30",
+    "2027-01-02 18:00"
   ],
   "photo_hashes": [
-    "18229511578177117184",
     "4035506745294847999",
     "841410936831",
     "10430336739154329599",
@@ -2613,6 +2612,7 @@
     "9187061764865904511",
     "13871095027769079809",
     "9338776544337657868",
-    "9331635367670653822"
+    "9331635367670653822",
+    "74045028036771839"
   ]
 }
