@@ -2,12 +2,6 @@
   "posted": [
     {
       "date": "2026-12-09",
-      "link": "https://www.motor1.com/news/818147/hyundai-nexo-hydrogen-range-record/",
-      "headline": "1468 км на одному баку: Hyundai встановила рекорд! 🤯",
-      "source_title": "Hyundai Nexo Sets Hydrogen Range Record By Driving 912 Miles On A Single Tank"
-    },
-    {
-      "date": "2026-12-09",
       "link": "https://radiotrek.rv.ua/amp/rozmitnennya-avto-zi-ssha-chi-ievropi-shcho-zminit-noviy-mitniy-kodeks-i-chi-dovedetsya-platiti-bilshe_376632.html",
       "headline": "Новий Митний кодекс: що зміниться для імпорту авто зі США та ЄС",
       "source_title": "Розмитнення авто зі США чи Європи: що змінить новий Митний кодекс і чи доведеться платити більше - Радіо ТРЕК"
@@ -2399,10 +2393,15 @@
       "link": "https://www.motor1.com/news/820604/voyah-taishan-x8-snow-climb/",
       "headline": "Електрокросовер Voyah Taishan X8 заявив про підйом на схил у 45 градусів",
       "source_title": "Chinese Electric SUV Claims First 45-Degree Snow Slope Climb"
+    },
+    {
+      "date": "2027-01-02",
+      "link": "https://sud.ua/uk/news/laws/381939-pryhnaty-avto-z-za-kordonu-lyshe-piv-spravy-mashyny-zi-ssha-ta-ievropy-proponuiut-reiestruvaty-pislia-tekhohliadu",
+      "headline": "Реєстрація вживаних авто з-за кордону: Кабмін пропонує техогляд замість сертифікації",
+      "source_title": "Пригнати авто з-за кордону — лише пів справи: машини зі США та Європи пропонують реєструвати після техогляду - Судово-юридична газета"
     }
   ],
   "slots": [
-    "2026-12-26 21:00",
     "2026-12-26 21:30",
     "2026-12-27 07:00 manual",
     "2026-12-27 09:00",
@@ -2461,11 +2460,10 @@
     "2027-01-01 21:00",
     "2027-01-01 21:30",
     "2027-01-02 09:00",
-    "2027-01-02 10:30"
+    "2027-01-02 10:30",
+    "2027-01-02 12:00"
   ],
   "photo_hashes": [
-    "1819313511440842752",
-    "216596651378475006",
     "4051015326792220931",
     "8070455720011038462",
     "64596304185343",
@@ -2613,6 +2611,8 @@
     "18438796545022740479",
     "18446602267026984719",
     "18411702091729990655",
-    "4354211839"
+    "4354211839",
+    "6600575676415",
+    "4548388336135553987"
   ]
 }
